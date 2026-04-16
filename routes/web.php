@@ -9,44 +9,67 @@ use App\Http\Controllers\ServiceController;
 use App\Http\Controllers\TeamController;
 use App\Http\Controllers\TestimonialController;
 use App\Http\Controllers\ContactPageController;
+use App\Http\Controllers\Admin\AdminDashboardController;
+use App\Http\Controllers\Admin\Auth\AdminAuthController;
+use App\Http\Controllers\Admin\AdminRegisterController;
+use app\Http\Controllers\Admin\UserManagementController;
 
 // =============================================
-// MAIN PAGES ROUTES
+// PUBLIC ROUTES (Everyone can access)
 // =============================================
 
-// Home Page (in root views folder)
 Route::get('/', function () {
     return view('home');
 })->name('home');
 
-// About Page (in users subfolder)
 Route::get('/about', [AboutController::class, 'about'])->name('about');
-
-// Services Page (in users subfolder)
 Route::get('/services', [ServiceController::class, 'service'])->name('services');
-
-// Projects Page (in users subfolder)
 Route::get('/projects', [ProjectController::class, 'project'])->name('projects');
-
-// Blog Page (in users subfolder)
 Route::get('/blog', [BlogController::class, 'blog'])->name('blog');
-
-// Team Page (in users subfolder)
 Route::get('/team', [TeamController::class, 'team'])->name('team');
-
-// Testimonial Page (in users subfolder)
 Route::get('/testimonial', [TestimonialController::class, 'index'])->name('testimonial');
-
-// Contact Page (in users subfolder)
 Route::get('/contact', [ContactPageController::class, 'contact'])->name('contact');
+Route::post('/contact/submit', [ContactController::class, 'submit'])->name('contact.submit');
 
-// 404 Page (in users subfolder) - catch-all route
 Route::fallback(function () {
     return view('users.404');
 })->name('404');
 
 // =============================================
-// CONTACT FORM SUBMISSION
+// ADMIN AUTHENTICATION ROUTES
 // =============================================
 
-Route::post('/contact/submit', [ContactController::class, 'submit'])->name('contact.submit');
+Route::prefix('admin')->name('admin.')->group(function () {
+    
+    // Guest routes (not logged in)
+    Route::middleware('guest')->group(function () {
+        // Registration routes
+        Route::get('/register', [AdminRegisterController::class, 'showRegistrationForm'])->name('register');
+        Route::post('/register', [AdminRegisterController::class, 'register'])->name('register.submit');
+        
+        // Login routes
+        Route::get('/login', [AdminAuthController::class, 'showLoginForm'])->name('login');
+        Route::post('/login', [AdminAuthController::class, 'login'])->name('login.submit');
+        
+        // Password reset routes
+        Route::get('/forgot-password', [AdminAuthController::class, 'showForgotForm'])->name('password.request');
+        Route::post('/forgot-password', [AdminAuthController::class, 'sendResetLink'])->name('password.email');
+        Route::get('/reset-password/{token}', [AdminAuthController::class, 'showResetForm'])->name('password.reset');
+        Route::post('/reset-password', [AdminAuthController::class, 'resetPassword'])->name('password.update');
+    });
+    
+    // Protected admin routes (require login)
+    Route::middleware('auth')->group(function () {
+        Route::get('/dashboard', [AdminDashboardController::class, 'index'])->name('dashboard');
+        Route::post('/logout', [AdminAuthController::class, 'logout'])->name('logout');
+        
+        // User management routes (only for Super Admin)
+        Route::middleware('auth')->group(function () {
+           Route::get('/users', [UserManagementController::class, 'index'])->name('users.index');
+           Route::get('/users/{user}/edit', [UserManagementController::class, 'edit'])->name('users.edit');
+           Route::post('/users', [UserManagementController::class, 'store'])->name('users.store');
+           Route::put('/users/{user}', [UserManagementController::class, 'update'])->name('users.update');
+           Route::delete('/users/{user}', [UserManagementController::class, 'destroy'])->name('users.destroy');
+        });
+    });
+});
