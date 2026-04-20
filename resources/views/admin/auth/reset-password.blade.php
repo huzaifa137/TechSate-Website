@@ -32,6 +32,18 @@
         .btn-reset:hover {
             background: #0052CC;
         }
+        .alert-success {
+            background: #d4edda;
+            color: #155724;
+            border: none;
+            border-radius: 10px;
+        }
+        .alert-danger {
+            background: #f8d7da;
+            color: #721c24;
+            border: none;
+            border-radius: 10px;
+        }
     </style>
 </head>
 <body>
@@ -50,20 +62,22 @@
             <form method="POST" action="{{ route('admin.password.update') }}">
                 @csrf
                 <input type="hidden" name="token" value="{{ $token }}">
-                
-                <div class="mb-3">
-                    <label class="form-label">Email Address</label>
-                    <input type="email" name="email" class="form-control" placeholder="admin@techsate.com" required>
-                </div>
+                <input type="hidden" name="email" value="{{ $email }}">
                 
                 <div class="mb-3">
                     <label class="form-label">New Password</label>
-                    <input type="password" name="password" class="form-control" placeholder="Enter new password" required>
+                    <input type="password" name="password" class="form-control @error('password') is-invalid @enderror" 
+                           placeholder="Enter new password" required>
+                    @error('password')
+                        <div class="invalid-feedback">{{ $message }}</div>
+                    @enderror
+                    <small class="text-muted">Minimum 8 characters with 1 uppercase, 1 lowercase, and 1 number</small>
                 </div>
                 
                 <div class="mb-3">
                     <label class="form-label">Confirm Password</label>
-                    <input type="password" name="password_confirmation" class="form-control" placeholder="Confirm new password" required>
+                    <input type="password" name="password_confirmation" class="form-control" 
+                           placeholder="Confirm new password" required>
                 </div>
                 
                 <button type="submit" class="btn btn-primary btn-reset w-100">
@@ -72,7 +86,9 @@
             </form>
             
             <div class="text-center mt-4">
-                <a href="{{ route('admin.login') }}" class="text-muted">Back to Login</a>
+                <a href="{{ route('admin.login') }}" class="text-muted">
+                    <i class="fas fa-arrow-left me-1"></i> Back to Login
+                </a>
             </div>
         </div>
     </div>

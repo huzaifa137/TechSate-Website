@@ -122,7 +122,7 @@
         </div>
         <!-- Topbar End -->
 
-      <!-- Navbar Start -->
+             <!-- Navbar Start -->
 <div class="container-fluid bg-primary">
     <div class="container">
         <nav class="navbar navbar-dark navbar-expand-lg py-0">
@@ -150,10 +150,13 @@
                     <a href="{{ url('/contact') }}" class="nav-item nav-link">Contact</a>
                     
                     <!-- ============================================= -->
-                    <!-- ADMIN MENU - ONLY SHOWS WHEN ADMIN IS LOGGED IN -->
+                    <!-- LOGIN LINK - After Contact -->
                     <!-- ============================================= -->
-                    @auth
-                        {{-- Only show admin menu if user is logged in and is an admin --}}
+                    @guest
+                        <a href="{{ route('admin.login') }}" class="nav-item nav-link">
+                            <i class="fas fa-user-shield me-1"></i> Login
+                        </a>
+                    @else
                         @if(Auth::user()->isAdmin())
                             <div class="nav-item dropdown">
                                 <a href="#" class="nav-link dropdown-toggle" data-bs-toggle="dropdown">
@@ -169,20 +172,17 @@
                                         </a>
                                     @endif
                                     <div class="dropdown-divider"></div>
-                                    <a href="{{ route('admin.logout') }}" class="dropdown-item"
-                                       onclick="event.preventDefault(); document.getElementById('logout-form').submit();">
+                                    <a href="#" class="dropdown-item"
+                                       onclick="event.preventDefault(); document.getElementById('admin-logout-form').submit();">
                                         <i class="fas fa-sign-out-alt me-2"></i> Logout
                                     </a>
-                                    <form id="logout-form" action="{{ route('admin.logout') }}" method="POST" class="d-none">
+                                    <form id="admin-logout-form" action="{{ route('admin.logout') }}" method="POST" class="d-none">
                                         @csrf
                                     </form>
                                 </div>
                             </div>
                         @endif
-                    @endauth
-                    <!-- ============================================= -->
-                    <!-- NO ADMIN LOGIN LINK FOR GUESTS -->
-                    <!-- ============================================= -->
+                    @endguest
                 </div>
             </div>
             <div class="d-none d-xl-flex flex-shirink-0">

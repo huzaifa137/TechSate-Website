@@ -35,39 +35,57 @@ class User extends Authenticatable
         3 => 'Staff',
     ];
 
-    // Check if user is Super Admin
+    /**
+     * Check if user is Super Admin
+     */
     public function isSuperAdmin()
     {
         return $this->role == self::ROLE_SUPER_ADMIN;
     }
 
-    // Check if user is Admin (including Super Admin)
+    /**
+     * Check if user is Admin (including Super Admin)
+     */
     public function isAdmin()
     {
         return $this->role == self::ROLE_SUPER_ADMIN || $this->role == self::ROLE_ADMIN;
     }
 
-    // Check if user is Staff
+    /**
+     * Check if user is Staff
+     */
     public function isStaff()
     {
         return $this->role == self::ROLE_STAFF;
     }
 
-    // Check if user is Active
+    /**
+     * Check if user is Active
+     */
     public function isActive()
     {
         return $this->is_active == true;
     }
 
-    // Get Role Name
+    /**
+     * Get Role Name
+     */
     public function getRoleNameAttribute()
     {
         return self::ROLES[$this->role] ?? 'Unknown';
     }
     
-    // Find user by username or email (for login)
+    /**
+     * Find user by username or email (for login)
+     */
     public function findForPassport($username)
     {
         return $this->where('username', $username)->orWhere('email', $username)->first();
     }
+
+    // Add this method to your User model
+public function blogs()
+{
+    return $this->hasMany(Blog::class, 'author_id');
+}
 }

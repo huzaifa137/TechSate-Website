@@ -32,6 +32,18 @@
         .btn-submit:hover {
             background: #0052CC;
         }
+        .alert-success {
+            background: #d4edda;
+            color: #155724;
+            border: none;
+            border-radius: 10px;
+        }
+        .alert-danger {
+            background: #f8d7da;
+            color: #721c24;
+            border: none;
+            border-radius: 10px;
+        }
     </style>
 </head>
 <body>
@@ -44,18 +56,26 @@
             </div>
             
             @if(session('error'))
-                <div class="alert alert-danger">{{ session('error') }}</div>
+                <div class="alert alert-danger">
+                    <i class="fas fa-exclamation-circle me-2"></i> {{ session('error') }}
+                </div>
             @endif
             
             @if(session('success'))
-                <div class="alert alert-success">{{ session('success') }}</div>
+                <div class="alert alert-success">
+                    <i class="fas fa-check-circle me-2"></i> {{ session('success') }}
+                </div>
             @endif
             
             <form method="POST" action="{{ route('admin.password.email') }}">
                 @csrf
                 <div class="mb-3">
                     <label class="form-label">Email Address</label>
-                    <input type="email" name="email" class="form-control" placeholder="admin@techsate.com" required>
+                    <input type="email" name="email" class="form-control @error('email') is-invalid @enderror" 
+                           placeholder="admin@techsate.com" value="{{ old('email') }}" required>
+                    @error('email')
+                        <div class="invalid-feedback">{{ $message }}</div>
+                    @enderror
                 </div>
                 
                 <button type="submit" class="btn btn-primary btn-submit w-100">
@@ -64,7 +84,9 @@
             </form>
             
             <div class="text-center mt-4">
-                <a href="{{ route('admin.login') }}" class="text-muted">Back to Login</a>
+                <a href="{{ route('admin.login') }}" class="text-muted">
+                    <i class="fas fa-arrow-left me-1"></i> Back to Login
+                </a>
             </div>
         </div>
     </div>
