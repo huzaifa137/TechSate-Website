@@ -12,8 +12,12 @@
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
     
     <style>
-        * { font-family: 'Inter', sans-serif; }
-        body { background: #f5f7fb; }
+        * { 
+            font-family: 'Inter', sans-serif; 
+        }
+        body { 
+            background: #f5f7fb; 
+        }
         
         .sidebar {
             position: fixed;
@@ -28,12 +32,29 @@
             overflow-y: auto;
         }
         
-        .sidebar-header { padding: 25px 20px; text-align: center; border-bottom: 1px solid rgba(255,255,255,0.15); }
-        .sidebar-header img { height: 45px; margin-bottom: 10px; }
-        .sidebar-header h4 { font-size: 18px; font-weight: 700; margin: 0; }
+        .sidebar-header { 
+            padding: 25px 20px; 
+            text-align: center; 
+            border-bottom: 1px solid rgba(255,255,255,0.15); 
+        }
+        .sidebar-header img { 
+            height: 45px; 
+            margin-bottom: 10px; 
+        }
+        .sidebar-header h4 { 
+            font-size: 18px; 
+            font-weight: 700; 
+            margin: 0; 
+        }
         
-        .sidebar-menu { list-style: none; padding: 20px 0; margin: 0; }
-        .sidebar-menu li { margin: 5px 15px; }
+        .sidebar-menu { 
+            list-style: none; 
+            padding: 20px 0; 
+            margin: 0; 
+        }
+        .sidebar-menu li { 
+            margin: 5px 15px; 
+        }
         .sidebar-menu a {
             display: flex;
             align-items: center;
@@ -44,10 +65,20 @@
             text-decoration: none;
             transition: all 0.3s;
         }
-        .sidebar-menu a:hover, .sidebar-menu li.active a { background: rgba(255,255,255,0.2); color: white; }
-        .sidebar-menu i { width: 22px; font-size: 18px; }
+        .sidebar-menu a:hover, .sidebar-menu li.active a { 
+            background: rgba(255,255,255,0.2); 
+            color: white; 
+        }
+        .sidebar-menu i { 
+            width: 22px; 
+            font-size: 18px; 
+        }
         
-        .main-content { margin-left: 260px; padding: 20px; transition: all 0.3s; }
+        .main-content { 
+            margin-left: 260px; 
+            padding: 20px; 
+            transition: all 0.3s; 
+        }
         
         .navbar-custom {
             background: white;
@@ -72,9 +103,19 @@
             font-weight: 600;
         }
         
-        .btn-primary { background: #0066FF; border: none; padding: 10px 24px; }
-        .btn-primary:hover { background: #0052CC; }
-        .btn-secondary { background: #6c757d; border: none; padding: 10px 24px; }
+        .btn-primary { 
+            background: #0066FF; 
+            border: none; 
+            padding: 10px 24px; 
+        }
+        .btn-primary:hover { 
+            background: #0052CC; 
+        }
+        .btn-secondary { 
+            background: #6c757d; 
+            border: none; 
+            padding: 10px 24px; 
+        }
         
         .form-control:focus, .form-select:focus {
             border-color: #0066FF;
@@ -82,12 +123,24 @@
         }
         
         @media (max-width: 992px) {
-            .sidebar { transform: translateX(-100%); }
-            .main-content { margin-left: 0; }
-            .sidebar.show { transform: translateX(0); }
-            .menu-toggle { display: block; }
+            .sidebar { 
+                transform: translateX(-100%); 
+            }
+            .main-content { 
+                margin-left: 0; 
+            }
+            .sidebar.show { 
+                transform: translateX(0); 
+            }
+            .menu-toggle { 
+                display: block; 
+            }
         }
-        @media (min-width: 993px) { .menu-toggle { display: none; } }
+        @media (min-width: 993px) { 
+            .menu-toggle { 
+                display: none; 
+            } 
+        }
         
         .footer {
             background: white;
@@ -146,7 +199,8 @@
                 <span><i class="fas fa-edit me-2 text-primary"></i> Edit Project: {{ $project->name }}</span>
             </div>
             <div class="card-body p-4">
-                <form method="POST" action="{{ route('admin.projects.update', $project->id) }}">
+                <!-- CRITICAL: Added enctype for file upload -->
+                <form method="POST" action="{{ route('admin.projects.update', $project->id) }}" enctype="multipart/form-data">
                     @csrf
                     @method('PUT')
                     
@@ -170,7 +224,7 @@
                         </div>
                         <div class="col-md-6 mb-3">
                             <label class="form-label">Due Date <span class="text-danger">*</span></label>
-                            <input type="date" name="due_date" class="form-control @error('due_date') is-invalid @enderror" value="{{ old('due_date', $project->due_date->format('Y-m-d')) }}" required>
+                            <input type="date" name="due_date" class="form-control @error('due_date') is-invalid @enderror" value="{{ old('due_date', $project->due_date instanceof \Carbon\Carbon ? $project->due_date->format('Y-m-d') : $project->due_date) }}" required>
                             @error('due_date')<div class="invalid-feedback">{{ $message }}</div>@enderror
                         </div>
                     </div>
@@ -202,6 +256,22 @@
                         <label class="form-label">Technologies Used</label>
                         <input type="text" name="technologies" class="form-control" value="{{ old('technologies', $project->technologies) }}" placeholder="e.g., Laravel, Vue.js, MySQL">
                     </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Featured Image</label>
+                        @if($project->featured_image)
+                            <div class="mb-2">
+                                <img src="{{ asset('storage/' . $project->featured_image) }}" alt="Current Image" style="max-width: 150px; border-radius: 8px;">
+                                <br>
+                                <small class="text-muted">Current image</small>
+                            </div>
+                        @endif
+                        <input type="file" name="featured_image" class="form-control" accept="image/*" onchange="previewImage(this)">
+                        <small class="text-muted">Leave empty to keep current image. Recommended size: 800x600px</small>
+                        <div class="mt-2" id="imagePreview" style="display: none;">
+                            <img id="preview" src="#" alt="Preview" style="max-width: 200px; border-radius: 8px;">
+                        </div>
+                    </div>
                     
                     <hr>
                     <div class="d-flex justify-content-end gap-2">
@@ -223,6 +293,20 @@
         document.getElementById('menuToggle')?.addEventListener('click', function() { 
             document.getElementById('sidebar').classList.toggle('show'); 
         });
+        
+        function previewImage(input) {
+            const preview = document.getElementById('preview');
+            const previewDiv = document.getElementById('imagePreview');
+            
+            if (input.files && input.files[0]) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    preview.src = e.target.result;
+                    previewDiv.style.display = 'block';
+                }
+                reader.readAsDataURL(input.files[0]);
+            }
+        }
     </script>
 </body>
 </html>

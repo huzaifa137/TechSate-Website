@@ -24,6 +24,7 @@
     
     <!-- DataTables CSS -->
     <link href="https://cdn.datatables.net/1.13.4/css/dataTables.bootstrap5.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
     
     <style>
         * {
@@ -357,6 +358,110 @@
                 box-shadow: none;
             }
         }
+        
+        /* Responsive Action Buttons */
+        .action-buttons {
+            gap: 8px;
+        }
+        
+        .reply-btn, .view-btn {
+            padding: 6px 12px;
+            font-size: 13px;
+            white-space: nowrap;
+            transition: all 0.3s ease;
+        }
+        
+        .reply-btn:hover, .view-btn:hover {
+            transform: translateY(-2px);
+        }
+        
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            .action-buttons {
+                flex-direction: column;
+                gap: 6px !important;
+            }
+            
+            .reply-btn, .view-btn {
+                width: 100%;
+                padding: 8px 12px;
+                font-size: 12px;
+                white-space: nowrap;
+            }
+            
+            .table td[data-label] {
+                display: block;
+                width: 100%;
+                padding-left: 45% !important;
+                position: relative;
+            }
+            
+            .table td[data-label]:before {
+                content: attr(data-label);
+                position: absolute;
+                left: 12px;
+                width: 40%;
+                font-weight: 600;
+                color: #0066FF;
+            }
+            
+            .table thead {
+                display: none;
+            }
+            
+            .table tbody tr {
+                display: block;
+                margin-bottom: 15px;
+                border: 1px solid #e9ecef;
+                border-radius: 12px;
+                background: white;
+            }
+            
+            .table tbody td {
+                display: block;
+                text-align: right;
+                border: none;
+                padding: 10px 12px;
+            }
+            
+            .table tbody td:before {
+                content: attr(data-label);
+                float: left;
+                font-weight: 600;
+                color: #0066FF;
+            }
+        }
+        
+        /* Badge Styles */
+        .badge-new {
+            background: #dc3545;
+            color: white;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 500;
+            display: inline-block;
+        }
+        
+        .badge-read {
+            background: #6c757d;
+            color: white;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 500;
+            display: inline-block;
+        }
+        
+        .badge-replied {
+            background: #28a745;
+            color: white;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 500;
+            display: inline-block;
+        }
     </style>
 </head>
 <body>
@@ -514,85 +619,86 @@
                         </div>
                     </div>
                     
-                   <!-- Stats Cards -->
-<div class="row g-4 mb-4">
-    <div class="col-md-3">
-        <div class="card stat-card">
-            <div class="card-body">
-                <div class="d-flex justify-content-between align-items-center">
-                    <div>
-                        <h6 class="text-white opacity-75 mb-1">Total Visitors</h6>
-                        <h3 class="text-white mb-0">{{ number_format($totalVisitors ?? 12580) }}</h3>
-                        <small class="text-white opacity-75">
-                            <i class="fas fa-arrow-up me-1"></i> {{ $visitorsGrowth ?? '+12.5%' }}
-                        </small>
+                    <!-- Stats Cards -->
+                    <div class="row g-4 mb-4">
+                        <div class="col-md-3">
+                            <div class="card stat-card">
+                                <div class="card-body">
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <div>
+                                            <h6 class="text-white opacity-75 mb-1">Total Visitors</h6>
+                                            <h3 class="text-white mb-0">{{ number_format($totalVisitors ?? 12580) }}</h3>
+                                            <small class="text-white opacity-75">
+                                                <i class="fas fa-arrow-up me-1"></i> {{ $visitorsGrowth ?? '+12.5%' }}
+                                            </small>
+                                        </div>
+                                        <div class="card-icon">
+                                            <i class="fas fa-chart-line"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="col-md-3">
+                            <div class="card stat-card" style="background: linear-gradient(135deg, #28a745 0%, #1e7e34 100%);">
+                                <div class="card-body">
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <div>
+                                            <h6 class="text-white opacity-75 mb-1">Active Users</h6>
+                                            <h3 class="text-white mb-0">{{ number_format($activeUsers ?? 0) }}</h3>
+                                            <small class="text-white opacity-75">
+                                                <i class="fas fa-users me-1"></i> Total: {{ number_format($totalUsers ?? 0) }}
+                                            </small>
+                                        </div>
+                                        <div class="card-icon">
+                                            <i class="fas fa-users"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="col-md-3">
+                            <div class="card stat-card" style="background: linear-gradient(135deg, #ffc107 0%, #e0a800 100%);">
+                                <div class="card-body">
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <div>
+                                            <h6 class="text-white opacity-75 mb-1">Projects</h6>
+                                            <h3 class="text-white mb-0">{{ number_format($totalProjects ?? 0) }}</h3>
+                                            <small class="text-white opacity-75">
+                                                <i class="fas fa-check-circle me-1"></i> {{ $completedProjects ?? 0 }} completed
+                                            </small>
+                                        </div>
+                                        <div class="card-icon">
+                                            <i class="fas fa-project-diagram"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="col-md-3">
+                            <div class="card stat-card" style="background: linear-gradient(135deg, #dc3545 0%, #b02a37 100%);">
+                                <div class="card-body">
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <div>
+                                            <h6 class="text-white opacity-75 mb-1">Messages</h6>
+                                            <h3 class="text-white mb-0">{{ number_format($totalMessages ?? 0) }}</h3>
+                                            <small class="text-white opacity-75">
+                                                <i class="fas fa-clock me-1"></i> {{ $newMessages ?? 0 }} unread
+                                            </small>
+                                        </div>
+                                        <div class="card-icon">
+                                            <i class="fas fa-envelope"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
                     </div>
-                    <div class="card-icon">
-                        <i class="fas fa-chart-line"></i>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-    
-    <div class="col-md-3">
-        <div class="card stat-card" style="background: linear-gradient(135deg, #28a745 0%, #1e7e34 100%);">
-            <div class="card-body">
-                <div class="d-flex justify-content-between align-items-center">
-                    <div>
-                        <h6 class="text-white opacity-75 mb-1">Active Users</h6>
-                        <h3 class="text-white mb-0">{{ number_format($activeUsers ?? 0) }}</h3>
-                        <small class="text-white opacity-75">
-                            <i class="fas fa-users me-1"></i> Total: {{ number_format($totalUsers ?? 0) }}
-                        </small>
-                    </div>
-                    <div class="card-icon">
-                        <i class="fas fa-users"></i>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-    
-    <div class="col-md-3">
-        <div class="card stat-card" style="background: linear-gradient(135deg, #ffc107 0%, #e0a800 100%);">
-            <div class="card-body">
-                <div class="d-flex justify-content-between align-items-center">
-                    <div>
-                        <h6 class="text-white opacity-75 mb-1">Projects</h6>
-                        <h3 class="text-white mb-0">{{ number_format($totalProjects ?? 0) }}</h3>
-                        <small class="text-white opacity-75">
-                            <i class="fas fa-check-circle me-1"></i> {{ $completedProjects ?? 0 }} completed
-                        </small>
-                    </div>
-                    <div class="card-icon">
-                        <i class="fas fa-project-diagram"></i>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-    
-    <div class="col-md-3">
-        <div class="card stat-card" style="background: linear-gradient(135deg, #dc3545 0%, #b02a37 100%);">
-            <div class="card-body">
-                <div class="d-flex justify-content-between align-items-center">
-                    <div>
-                        <h6 class="text-white opacity-75 mb-1">Messages</h6>
-                        <h3 class="text-white mb-0">{{ number_format($totalMessages ?? 0) }}</h3>
-                        <small class="text-white opacity-75">
-                            <i class="fas fa-clock me-1"></i> {{ $newMessages ?? 0 }} unread
-                        </small>
-                    </div>
-                    <div class="card-icon">
-                        <i class="fas fa-envelope"></i>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-    </div>
                     
+                    <!-- Recent Projects & Quick Actions Row -->
                     <div class="row g-4">
                         <!-- Recent Projects -->
                         <div class="col-xl-7">
@@ -601,9 +707,9 @@
                                     <h5 class="card-title mb-0">
                                         <i class="fas fa-project-diagram me-2 text-primary"></i> Recent Projects
                                     </h5>
-                                    <button class="btn btn-sm btn-primary" data-bs-toggle="modal" data-bs-target="#newProjectModal">
+                                    <a href="{{ route('admin.projects.create') }}" class="btn btn-sm btn-primary">
                                         <i class="fas fa-plus me-1"></i> New Project
-                                    </button>
+                                    </a>
                                 </div>
                                 <div class="card-body p-0">
                                     <div class="table-responsive">
@@ -619,66 +725,42 @@
                                                 </tr>
                                             </thead>
                                             <tbody>
+                                                @forelse($recentProjects as $project)
                                                 <tr>
-                                                    <td><strong>E-Commerce Platform</strong></td>
-                                                    <td>Mukasa Enterprises</td>
-                                                    <td><span class="badge-completed">Completed</span></td>
+                                                    <td><strong>{{ $project->name }}</strong></td>
+                                                    <td>{{ $project->client_name }}</td>
+                                                    <td>
+                                                        @if($project->status == 'Completed')
+                                                            <span class="badge-completed">Completed</span>
+                                                        @elseif($project->status == 'In Progress')
+                                                            <span class="badge-progress">In Progress</span>
+                                                        @elseif($project->status == 'Planning')
+                                                            <span class="badge-planning">Planning</span>
+                                                        @else
+                                                            <span class="badge-secondary">On Hold</span>
+                                                        @endif
+                                                    </td>
                                                     <td>
                                                         <div class="progress" style="width: 100px;">
-                                                            <div class="progress-bar" style="width: 100%"></div>
+                                                            <div class="progress-bar" style="width: {{ $project->progress }}%"></div>
                                                         </div>
+                                                        <small>{{ $project->progress }}%</small>
                                                     </td>
-                                                    <td>Dec 15, 2024</td>
-                                                    <td><button class="btn btn-sm btn-outline-primary"><i class="fas fa-eye"></i></button></td>
-                                                </tr>
-                                                <tr>
-                                                    <td><strong>Banking Security System</strong></td>
-                                                    <td>Uganda Bank</td>
-                                                    <td><span class="badge-progress">In Progress</span></td>
+                                                    <td>{{ $project->due_date->format('M d, Y') }}</td>
                                                     <td>
-                                                        <div class="progress" style="width: 100px;">
-                                                            <div class="progress-bar" style="width: 75%"></div>
-                                                        </div>
+                                                        <a href="{{ route('admin.projects.edit', $project->id) }}" class="btn btn-sm btn-outline-primary">
+                                                            <i class="fas fa-edit"></i>
+                                                        </a>
                                                     </td>
-                                                    <td>Jan 20, 2025</td>
-                                                    <td><button class="btn btn-sm btn-outline-primary"><i class="fas fa-edit"></i></button></td>
                                                 </tr>
+                                                @empty
                                                 <tr>
-                                                    <td><strong>Mobile Banking App</strong></td>
-                                                    <td>FinTech Solutions</td>
-                                                    <td><span class="badge-progress">In Progress</span></td>
-                                                    <td>
-                                                        <div class="progress" style="width: 100px;">
-                                                            <div class="progress-bar" style="width: 60%"></div>
-                                                        </div>
+                                                    <td colspan="6" class="text-center py-4">
+                                                        <i class="fas fa-inbox me-2"></i> No projects found. 
+                                                        <a href="{{ route('admin.projects.create') }}">Create your first project</a>
                                                     </td>
-                                                    <td>Feb 10, 2025</td>
-                                                    <td><button class="btn btn-sm btn-outline-primary"><i class="fas fa-edit"></i></button></td>
                                                 </tr>
-                                                <tr>
-                                                    <td><strong>Healthcare Portal</strong></td>
-                                                    <td>MediCare Uganda</td>
-                                                    <td><span class="badge-completed">Completed</span></td>
-                                                    <td>
-                                                        <div class="progress" style="width: 100px;">
-                                                            <div class="progress-bar" style="width: 100%"></div>
-                                                        </div>
-                                                    </td>
-                                                    <td>Nov 30, 2024</td>
-                                                    <td><button class="btn btn-sm btn-outline-primary"><i class="fas fa-eye"></i></button></td>
-                                                </tr>
-                                                <tr>
-                                                    <td><strong>CRM Software</strong></td>
-                                                    <td>TechStart Inc.</td>
-                                                    <td><span class="badge-planning">Planning</span></td>
-                                                    <td>
-                                                        <div class="progress" style="width: 100px;">
-                                                            <div class="progress-bar" style="width: 25%"></div>
-                                                        </div>
-                                                    </td>
-                                                    <td>Mar 5, 2025</td>
-                                                    <td><button class="btn btn-sm btn-outline-primary"><i class="fas fa-edit"></i></button></td>
-                                                </tr>
+                                                @endforelse
                                             </tbody>
                                         </table>
                                     </div>
@@ -695,42 +777,36 @@
                                     </h5>
                                 </div>
                                 <div class="card-body">
-                                    <!-- Add New Project -->
-                                    <button class="quick-action-btn w-100 text-start" data-bs-toggle="modal" data-bs-target="#newProjectModal">
+                                    <a href="{{ route('admin.projects.create') }}" class="quick-action-btn w-100 text-start">
                                         <i class="fas fa-plus-circle text-primary"></i>
                                         <span>Add New Project</span>
                                         <i class="fas fa-arrow-right ms-auto"></i>
-                                    </button>
+                                    </a>
                                     
-                                    <!-- Add New User -->
                                     <a href="{{ route('admin.users.create') }}" class="quick-action-btn w-100 text-start">
                                         <i class="fas fa-user-plus text-success"></i>
                                         <span>Add New Staff Member</span>
                                         <i class="fas fa-arrow-right ms-auto"></i>
                                     </a>
                                     
-                                    <!-- Write Blog Post -->
-                                    <button class="quick-action-btn w-100 text-start" data-bs-toggle="modal" data-bs-target="#newBlogModal">
+                                    <a href="{{ route('admin.blogs.create') }}" class="quick-action-btn w-100 text-start">
                                         <i class="fas fa-blog text-info"></i>
                                         <span>Write Blog Post</span>
                                         <i class="fas fa-arrow-right ms-auto"></i>
-                                    </button>
+                                    </a>
                                     
-                                    <!-- View Messages -->
-                                    <button class="quick-action-btn w-100 text-start" data-bs-toggle="modal" data-bs-target="#messagesModal">
+                                    <a href="{{ route('admin.messages.index') }}" class="quick-action-btn w-100 text-start">
                                         <i class="fas fa-envelope text-warning"></i>
                                         <span>View Messages</span>
                                         <i class="fas fa-arrow-right ms-auto"></i>
-                                    </button>
+                                    </a>
                                     
-                                    <!-- Generate Receipt -->
                                     <a href="{{ route('admin.receipts.create') }}" class="quick-action-btn w-100 text-start">
                                         <i class="fas fa-receipt text-danger"></i>
                                         <span>Generate Receipt</span>
                                         <i class="fas fa-arrow-right ms-auto"></i>
                                     </a>
                                     
-                                    <!-- View Website -->
                                     <a href="{{ url('/') }}" class="quick-action-btn w-100 text-start" target="_blank">
                                         <i class="fas fa-globe text-secondary"></i>
                                         <span>View Website</span>
@@ -749,9 +825,9 @@
                                     <h5 class="card-title mb-0">
                                         <i class="fas fa-envelope me-2 text-primary"></i> Recent Contact Messages
                                     </h5>
-                                    <button class="btn btn-sm btn-outline-primary" data-bs-toggle="modal" data-bs-target="#messagesModal">
+                                    <a href="{{ route('admin.messages.index') }}" class="btn btn-sm btn-outline-primary">
                                         View All
-                                    </button>
+                                    </a>
                                 </div>
                                 <div class="card-body p-0">
                                     <div class="table-responsive">
@@ -763,34 +839,47 @@
                                                     <th>Subject</th>
                                                     <th>Date</th>
                                                     <th>Status</th>
-                                                    <th>Action</th>
+                                                    <th class="text-center">Action</th>
                                                 </tr>
                                             </thead>
                                             <tbody>
+                                                @forelse($recentMessages as $message)
                                                 <tr>
-                                                    <td><strong>John Mukasa</strong></td>
-                                                    <td>john@mukasa.com</td>
-                                                    <td>Web Development Inquiry</td>
-                                                    <td>Dec 10, 2024</td>
-                                                    <td><span class="badge-new">New</span></td>
-                                                    <td><button class="btn btn-sm btn-outline-primary"><i class="fas fa-reply"></i> Reply</button></td>
+                                                    <td data-label="Name"><strong>{{ $message->name }}</strong></td>
+                                                    <td data-label="Email">{{ $message->email }}</td>
+                                                    <td data-label="Subject">{{ $message->subject }}</td>
+                                                    <td data-label="Date">{{ $message->created_at->format('M d, Y') }}</td>
+                                                    <td data-label="Status">
+                                                        @if($message->status == 'New')
+                                                            <span class="badge-new">New</span>
+                                                        @elseif($message->status == 'Read')
+                                                            <span class="badge-read">Read</span>
+                                                        @else
+                                                            <span class="badge-replied">Replied</span>
+                                                        @endif
+                                                    </td>
+                                                    <td data-label="Action" class="text-center">
+                                                        <div class="d-flex gap-2 justify-content-center flex-wrap action-buttons">
+                                                            @if($message->status == 'New' || $message->status == 'Read')
+                                                                <button onclick="openReplyModal({{ $message->id }}, '{{ addslashes($message->name) }}', '{{ addslashes($message->message) }}')" 
+                                                                        class="btn btn-sm btn-primary reply-btn">
+                                                                    <i class="fas fa-reply me-1"></i> Reply
+                                                                </button>
+                                                            @else
+                                                                <a href="{{ route('admin.messages.show', $message->id) }}" class="btn btn-sm btn-outline-secondary view-btn">
+                                                                    <i class="fas fa-eye me-1"></i> View
+                                                                </a>
+                                                            @endif
+                                                        </div>
+                                                    </td>
                                                 </tr>
+                                                @empty
                                                 <tr>
-                                                    <td><strong>Sarah Namutebi</strong></td>
-                                                    <td>sarah@namutebi.com</td>
-                                                    <td>Cybersecurity Consultation</td>
-                                                    <td>Dec 9, 2024</td>
-                                                    <td><span class="badge-read">Read</span></td>
-                                                    <td><button class="btn btn-sm btn-outline-secondary"><i class="fas fa-eye"></i> View</button></td>
+                                                    <td colspan="6" class="text-center py-4">
+                                                        <i class="fas fa-inbox me-2"></i> No messages found.
+                                                    </td>
                                                 </tr>
-                                                <tr>
-                                                    <td><strong>James Okello</strong></td>
-                                                    <td>james@okello.com</td>
-                                                    <td>Digital Marketing Quote</td>
-                                                    <td>Dec 8, 2024</td>
-                                                    <td><span class="badge-new">New</span></td>
-                                                    <td><button class="btn btn-sm btn-outline-primary"><i class="fas fa-reply"></i> Reply</button></td>
-                                                </tr>
+                                                @endforelse
                                             </tbody>
                                         </table>
                                     </div>
@@ -799,6 +888,39 @@
                         </div>
                     </div>
                     
+                </div>
+                
+                <!-- Reply Modal -->
+                <div class="modal fade" id="replyModal" tabindex="-1">
+                    <div class="modal-dialog modal-dialog-centered">
+                        <div class="modal-content">
+                            <div class="modal-header">
+                                <h5 class="modal-title">
+                                    <i class="fas fa-reply me-2 text-primary"></i> Reply to Message
+                                </h5>
+                                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                            </div>
+                            <div class="modal-body">
+                                <div class="mb-3">
+                                    <label class="form-label">Replying to: <strong id="replyToName"></strong></label>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">Original Message</label>
+                                    <div class="alert alert-light" id="originalMessage" style="max-height: 150px; overflow-y: auto; background: #f8f9fa;"></div>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">Your Reply <span class="text-danger">*</span></label>
+                                    <textarea id="replyMessage" class="form-control" rows="5" placeholder="Type your reply here..."></textarea>
+                                </div>
+                            </div>
+                            <div class="modal-footer">
+                                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                                <button type="button" class="btn btn-primary" onclick="sendReply()">
+                                    <i class="fas fa-paper-plane me-2"></i> Send Reply
+                                </button>
+                            </div>
+                        </div>
+                    </div>
                 </div>
                 
                 <!-- Footer -->
@@ -826,40 +948,63 @@
     <div class="modal fade" id="newProjectModal" tabindex="-1">
         <div class="modal-dialog modal-dialog-centered">
             <div class="modal-content">
-                <div class="modal-header">
-                    <h5 class="modal-title">
-                        <i class="fas fa-plus-circle me-2 text-primary"></i> Add New Project
-                    </h5>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
-                </div>
-                <div class="modal-body">
-                    <form>
+                <form method="POST" action="{{ route('admin.projects.store') }}" enctype="multipart/form-data">
+                    @csrf
+                    <div class="modal-header">
+                        <h5 class="modal-title">
+                            <i class="fas fa-plus-circle me-2 text-primary"></i> Add New Project
+                        </h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                    </div>
+                    <div class="modal-body">
                         <div class="mb-3">
-                            <label class="form-label">Project Name</label>
-                            <input type="text" class="form-control" placeholder="Enter project name">
+                            <label class="form-label">Project Name <span class="text-danger">*</span></label>
+                            <input type="text" name="name" class="form-control" placeholder="Enter project name" required>
                         </div>
                         <div class="mb-3">
-                            <label class="form-label">Client Name</label>
-                            <input type="text" class="form-control" placeholder="Enter client name">
+                            <label class="form-label">Client Name <span class="text-danger">*</span></label>
+                            <input type="text" name="client_name" class="form-control" placeholder="Enter client name" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Client Email</label>
+                            <input type="email" name="client_email" class="form-control" placeholder="client@example.com">
                         </div>
                         <div class="mb-3">
                             <label class="form-label">Status</label>
-                            <select class="form-select">
-                                <option>Planning</option>
-                                <option>In Progress</option>
-                                <option>Completed</option>
+                            <select name="status" class="form-select">
+                                <option value="Planning">Planning</option>
+                                <option value="In Progress">In Progress</option>
+                                <option value="Completed">Completed</option>
+                                <option value="On Hold">On Hold</option>
                             </select>
                         </div>
                         <div class="mb-3">
-                            <label class="form-label">Due Date</label>
-                            <input type="date" class="form-control">
+                            <label class="form-label">Progress (%)</label>
+                            <input type="number" name="progress" class="form-control" value="0" min="0" max="100">
                         </div>
-                    </form>
-                </div>
-                <div class="modal-footer">
-                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
-                    <button type="button" class="btn btn-primary">Create Project</button>
-                </div>
+                        <div class="mb-3">
+                            <label class="form-label">Due Date <span class="text-danger">*</span></label>
+                            <input type="date" name="due_date" class="form-control" value="{{ date('Y-m-d') }}" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Description</label>
+                            <textarea name="description" class="form-control" rows="3" placeholder="Project description..."></textarea>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Technologies Used</label>
+                            <input type="text" name="technologies" class="form-control" placeholder="e.g., Laravel, Vue.js, MySQL">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Featured Image</label>
+                            <input type="file" name="featured_image" class="form-control" accept="image/*">
+                            <small class="text-muted">Optional. Recommended size: 800x600px</small>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                        <button type="submit" class="btn btn-primary">Create Project</button>
+                    </div>
+                </form>
             </div>
         </div>
     </div>
@@ -924,9 +1069,9 @@
                                 <tr><th>Name</th><th>Email</th><th>Subject</th><th>Date</th><th>Status</th></tr>
                             </thead>
                             <tbody>
-                                <tr><td>John Mukasa</td><td>john@mukasa.com</td><td>Web Development</td><td>Dec 10, 2024</td><td>New</td></tr>
-                                <tr><td>Sarah Namutebi</td><td>sarah@namutebi.com</td><td>Cybersecurity</td><td>Dec 9, 2024</td><td>Read</td></tr>
-                                <tr><td>James Okello</td><td>james@okello.com</td><td>Digital Marketing</td><td>Dec 8, 2024</td><td>New</td></tr>
+                                <tr><td>John Mukasa</td><td>john@mukasa.com</td><td>Web Development</td><td>Dec 10, 2024</td><td><span class="badge-new">New</span></td></tr>
+                                <tr><td>Sarah Namutebi</td><td>sarah@namutebi.com</td><td>Cybersecurity</td><td>Dec 9, 2024</td><td><span class="badge-read">Read</span></td></tr>
+                                <tr><td>James Okello</td><td>james@okello.com</td><td>Digital Marketing</td><td>Dec 8, 2024</td><td><span class="badge-new">New</span></td></tr>
                             </tbody>
                         </table>
                     </div>
@@ -973,6 +1118,57 @@
                 }
             }
         });
+        
+        let currentMessageId = null;
+        
+        function openReplyModal(id, name, message) {
+            currentMessageId = id;
+            document.getElementById('replyToName').innerText = name;
+            document.getElementById('originalMessage').innerText = message;
+            document.getElementById('replyMessage').value = '';
+            new bootstrap.Modal(document.getElementById('replyModal')).show();
+        }
+        
+        function sendReply() {
+            const reply = document.getElementById('replyMessage').value.trim();
+            
+            if (!reply) {
+                Swal.fire({
+                    icon: 'error',
+                    title: 'Empty Reply',
+                    text: 'Please enter a reply message.',
+                    confirmButtonColor: '#0066FF'
+                });
+                return;
+            }
+            
+            $.ajax({
+                url: '{{ url("admin/messages") }}/' + currentMessageId + '/reply',
+                type: 'POST',
+                data: {
+                    _token: '{{ csrf_token() }}',
+                    reply: reply
+                },
+                success: function(response) {
+                    Swal.fire({
+                        icon: 'success',
+                        title: 'Reply Sent!',
+                        text: 'Your reply has been sent successfully.',
+                        confirmButtonColor: '#0066FF'
+                    }).then(() => {
+                        location.reload();
+                    });
+                },
+                error: function(xhr) {
+                    Swal.fire({
+                        icon: 'error',
+                        title: 'Error',
+                        text: 'Failed to send reply. Please try again.',
+                        confirmButtonColor: '#0066FF'
+                    });
+                }
+            });
+        }
     </script>
 </body>
 </html>

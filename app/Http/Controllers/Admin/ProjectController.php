@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use App\Models\Project;
+use Illuminate\Support\Facades\Storage;
 
 class ProjectController extends Controller
 {
@@ -37,7 +38,14 @@ class ProjectController extends Controller
             'due_date' => 'required|date',
             'status' => 'required|in:Planning,In Progress,Completed,On Hold',
             'progress' => 'required|integer|min:0|max:100',
+            'featured_image' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048',
         ]);
+
+         // Handle image upload
+        $imagePath = null;
+        if ($request->hasFile('featured_image')) {
+            $imagePath = $request->file('featured_image')->store('projects', 'public');
+        }
 
         Project::create([
             'name' => $request->name,
@@ -48,6 +56,7 @@ class ProjectController extends Controller
             'progress' => $request->progress,
             'due_date' => $request->due_date,
             'technologies' => $request->technologies,
+            'featured_image' => $imagePath,
             'created_by' => Auth::id(),
         ]);
 
@@ -70,9 +79,21 @@ class ProjectController extends Controller
             'due_date' => 'required|date',
             'status' => 'required|in:Planning,In Progress,Completed,On Hold',
             'progress' => 'required|integer|min:0|max:100',
+            'featured_image' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048',
         ]);
 
-        $project->update($request->all());
+         $data = $request->all();
+        
+        // Handle image upload
+        if ($request->hasFile('featured_image')) {
+            // Delete old image if exists
+            if ($project->featured_image) {
+                Storage::disk('public')->delete($project->featured_image);
+            }
+            $data['featured_image'] = $request->file('featured_image')->store('projects', 'public');
+        }
+
+        $project->update($data);
 
         return redirect()->route('admin.projects.index')->with('success', 'Project updated successfully!');
     }
@@ -80,6 +101,11 @@ class ProjectController extends Controller
     public function destroy($id)
     {
         $project = Project::findOrFail($id);
+
+        // Delete the image file if exists
+        if ($project->featured_image) {
+            Storage::disk('public')->delete($project->featured_image);
+        }
         $project->delete();
         return redirect()->route('admin.projects.index')->with('success', 'Project deleted successfully!');
     }

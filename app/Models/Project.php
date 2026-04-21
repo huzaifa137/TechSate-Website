@@ -11,7 +11,7 @@ class Project extends Model
 
     protected $fillable = [
         'name', 'client_name', 'client_email', 'description', 'status', 
-        'progress', 'start_date', 'due_date', 'budget', 'technologies', 
+        'progress', 'start_date', 'due_date', 'budget', 'technologies', 'featured_image', 
         'assigned_to', 'created_by'
     ];
 

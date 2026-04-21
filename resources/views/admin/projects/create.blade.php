@@ -146,7 +146,8 @@
                 <span><i class="fas fa-plus-circle me-2 text-primary"></i> Create New Project</span>
             </div>
             <div class="card-body p-4">
-                <form method="POST" action="{{ route('admin.projects.store') }}">
+                <!-- IMPORTANT: Added enctype="multipart/form-data" for file upload -->
+                <form method="POST" action="{{ route('admin.projects.store') }}" enctype="multipart/form-data">
                     @csrf
                     
                     <div class="row">
@@ -201,6 +202,15 @@
                         <label class="form-label">Technologies Used</label>
                         <input type="text" name="technologies" class="form-control" value="{{ old('technologies') }}" placeholder="e.g., Laravel, Vue.js, MySQL">
                     </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Featured Image</label>
+                        <input type="file" name="featured_image" class="form-control" accept="image/*" onchange="previewImage(this)">
+                        <small class="text-muted">Recommended size: 800x600px. Max size: 2MB</small>
+                        <div class="mt-2" id="imagePreview" style="display: none;">
+                            <img id="preview" src="#" alt="Preview" style="max-width: 200px; border-radius: 8px;">
+                        </div>
+                    </div>
                     
                     <hr>
                     <div class="d-flex justify-content-end gap-2">
@@ -217,7 +227,23 @@
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
     <script>
-        document.getElementById('menuToggle')?.addEventListener('click', function() { document.getElementById('sidebar').classList.toggle('show'); });
+        document.getElementById('menuToggle')?.addEventListener('click', function() { 
+            document.getElementById('sidebar').classList.toggle('show'); 
+        });
+        
+        function previewImage(input) {
+            const preview = document.getElementById('preview');
+            const previewDiv = document.getElementById('imagePreview');
+            
+            if (input.files && input.files[0]) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    preview.src = e.target.result;
+                    previewDiv.style.display = 'block';
+                }
+                reader.readAsDataURL(input.files[0]);
+            }
+        }
     </script>
 </body>
 </html>

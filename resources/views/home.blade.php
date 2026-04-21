@@ -396,96 +396,43 @@
         </div>
         <!-- Services End -->
 
-        <!-- Project Start -->
-        <div class="container-fluid project py-5 mb-5">
-            <div class="container">
-                <div class="text-center mx-auto pb-5 wow fadeIn" data-wow-delay=".3s" style="max-width: 600px;">
-                    <h5 class="text-primary">Our Projects</h5>
-                    <h1>Our Recently Completed Projects</h1>
-                </div>
-                <div class="row g-5">
-                    <div class="col-md-6 col-lg-4 wow fadeIn" data-wow-delay=".3s">
-                        <div class="project-item">
-                            <div class="project-img">
-                                <img src="{{ asset('img/project-1.jpg') }}" class="img-fluid w-100 rounded" alt="">
-                                <div class="project-content">
-                                    <a href="{{ url('/projects') }}" class="text-center">
-                                        <h4 class="text-secondary">E-Commerce Platform</h4>
-                                        <p class="m-0 text-white">Web Development</p>
-                                    </a>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-md-6 col-lg-4 wow fadeIn" data-wow-delay=".5s">
-                        <div class="project-item">
-                            <div class="project-img">
-                                <img src="{{ asset('img/project-2.jpg') }}" class="img-fluid w-100 rounded" alt="">
-                                <div class="project-content">
-                                    <a href="{{ url('/projects') }}" class="text-center">
-                                        <h4 class="text-secondary">Banking Security System</h4>
-                                        <p class="m-0 text-white">Cybersecurity</p>
-                                    </a>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-md-6 col-lg-4 wow fadeIn" data-wow-delay=".7s">
-                        <div class="project-item">
-                            <div class="project-img">
-                                <img src="{{ asset('img/project-3.jpg') }}" class="img-fluid w-100 rounded" alt="">
-                                <div class="project-content">
-                                    <a href="{{ url('/projects') }}" class="text-center">
-                                        <h4 class="text-secondary">Mobile Banking App</h4>
-                                        <p class="m-0 text-white">Mobile Development</p>
-                                    </a>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-md-6 col-lg-4 wow fadeIn" data-wow-delay=".3s">
-                        <div class="project-item">
-                            <div class="project-img">
-                                <img src="{{ asset('img/project-4.jpg') }}" class="img-fluid w-100 rounded" alt="">
-                                <div class="project-content">
-                                    <a href="{{ url('/projects') }}" class="text-center">
-                                        <h4 class="text-secondary">MediCare Portal</h4>
-                                        <p class="m-0 text-white">Web Application</p>
-                                    </a>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-md-6 col-lg-4 wow fadeIn" data-wow-delay=".5s">
-                        <div class="project-item">
-                            <div class="project-img">
-                                <img src="{{ asset('img/project-5.jpg') }}" class="img-fluid w-100 rounded" alt="">
-                                <div class="project-content">
-                                    <a href="{{ url('/projects') }}" class="text-center">
-                                        <h4 class="text-secondary">SEO Campaign</h4>
-                                        <p class="m-0 text-white">Digital Marketing</p>
-                                    </a>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-md-6 col-lg-4 wow fadeIn" data-wow-delay=".7s">
-                        <div class="project-item">
-                            <div class="project-img">
-                                <img src="{{ asset('img/project-6.jpg') }}" class="img-fluid w-100 rounded" alt="">
-                                <div class="project-content">
-                                    <a href="{{ url('/projects') }}" class="text-center">
-                                        <h4 class="text-secondary">CRM Software</h4>
-                                        <p class="m-0 text-white">Custom Development</p>
-                                    </a>
-                                </div>
-                            </div>
+       <!-- Project Start -->
+<div class="container-fluid project py-5 mb-5">
+    <div class="container">
+        <div class="text-center mx-auto pb-5 wow fadeIn" data-wow-delay=".3s" style="max-width: 600px;">
+            <h5 class="text-primary">Our Projects</h5>
+            <h1>Our Recently Completed Projects</h1>
+        </div>
+        <div class="row g-5">
+            @forelse($completedProjects as $project)
+            <div class="col-md-6 col-lg-4 wow fadeIn" data-wow-delay=".3s">
+                <div class="project-item">
+                    <div class="project-img">
+                        @if($project->featured_image && Storage::disk('public')->exists($project->featured_image))
+                            <img src="{{ asset('storage/' . $project->featured_image) }}" class="img-fluid w-100 rounded" alt="{{ $project->name }}" style="height: 250px; object-fit: cover;">
+                        @else
+                            <img src="{{ asset('img/project-placeholder.jpg') }}" class="img-fluid w-100 rounded" alt="{{ $project->name }}" style="height: 250px; object-fit: cover;">
+                        @endif
+                        <div class="project-content">
+                            <a href="{{ url('/projects/' . $project->id) }}" class="text-center">
+                                <h4 class="text-secondary">{{ $project->name }}</h4>
+                                <p class="m-0 text-white">{{ $project->client_name }}</p>
+                            </a>
                         </div>
                     </div>
                 </div>
             </div>
+            @empty
+            <div class="col-12 text-center">
+                <div class="alert alert-info">
+                    <i class="fas fa-info-circle me-2"></i> No completed projects yet. Check back soon!
+                </div>
+            </div>
+            @endforelse
         </div>
-        <!-- Project End -->
+    </div>
+</div>
+<!-- Project End -->
 
         <!-- Blog Start -->
         <div class="container-fluid blog py-5 mb-5">
