@@ -19,6 +19,9 @@ use App\Http\Controllers\Admin\ProjectController as AdminProjectController;
 use App\Http\Controllers\Admin\BlogController as AdminBlogController;
 use App\Http\Controllers\Admin\MessageController;
 use App\Http\Controllers\Admin\SettingController;
+use App\Http\Controllers\Admin\BackupController;
+use App\Http\Controllers\Admin\SystemController;
+
 
 // =============================================
 // ADD THIS MISSING LOGIN ROUTE
@@ -95,4 +98,15 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::get('settings', [SettingController::class, 'index'])->name('settings.index');
         Route::post('settings', [SettingController::class, 'update'])->name('settings.update');
     });
+
+    Route::resource('backup', BackupController::class);
+    Route::get('backup/{id}/download', [BackupController::class, 'download'])->name('backup.download');
+
+    Route::prefix('system')->name('system.')->group(function () {
+    Route::get('/', [SystemController::class, 'index'])->name('index');
+    Route::get('/logs', [SystemController::class, 'logs'])->name('logs');
+    Route::get('/clear-cache', [SystemController::class, 'clearCache'])->name('clear-cache');
+    Route::get('/optimize', [SystemController::class, 'optimize'])->name('optimize');
+    Route::get('/clear-logs', [SystemController::class, 'clearLogs'])->name('clear-logs');
+});
 });
