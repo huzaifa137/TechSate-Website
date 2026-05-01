@@ -160,6 +160,32 @@
             background: #059669;
             transform: translateY(-1px);
         }
+        .btn-warning {
+            background: #f59e0b;
+            border: none;
+            border-radius: 40px;
+            padding: 0.45rem 1.2rem;
+            color: white;
+            transition: all 0.2s;
+        }
+        .btn-warning:hover {
+            background: #d97706;
+            transform: translateY(-1px);
+            color: white;
+        }
+        .btn-info {
+            background: #0ea5e9;
+            border: none;
+            border-radius: 40px;
+            padding: 0.45rem 1.2rem;
+            color: white;
+            transition: all 0.2s;
+        }
+        .btn-info:hover {
+            background: #0284c7;
+            transform: translateY(-1px);
+            color: white;
+        }
         .btn-outline-danger {
             border-radius: 40px;
         }
@@ -202,7 +228,11 @@
         /* Amount styling */
         .amount-text {
             font-weight: 700;
-            color: #0f3b2c;
+            color: #065f46;
+            background: #ecfdf5;
+            padding: 4px 10px;
+            border-radius: 30px;
+            display: inline-block;
         }
         
         /* Avatar */
@@ -310,10 +340,16 @@
         }
         
         /* Action buttons group */
-        .action-btns {
+        .action-buttons-group {
             display: flex;
             gap: 8px;
             flex-wrap: wrap;
+        }
+        
+        .btn-sm {
+            padding: 0.4rem 1rem;
+            font-size: 0.75rem;
+            border-radius: 40px;
         }
         
         /* Pagination styling */
@@ -450,35 +486,34 @@
                                 </td>
                                 <td data-label="Client Name">
                                     <strong>{{ $receipt->client_name }}</strong>
-                                    @if($receipt->client_email)
-                                        <br><small class="text-muted">{{ $receipt->client_email }}</small>
+                                    @if($receipt->client_company)
+                                        <br><small class="text-muted">{{ $receipt->client_company }}</small>
                                     @endif
                                 </td>
-                                <td data-label="Payment For">{{ $receipt->payment_for }} </td>
+                                <td data-label="Payment For">{{ $receipt->payment_for }}</td>
                                 <td data-label="Amount">
                                     <span class="amount-text">{{ $receipt->currency ?? 'UGX' }} {{ number_format($receipt->amount, 2) }}</span>
                                 </td>
-                                <td data-label="Date">{{ $receipt->payment_date->format('d/m/Y') }} </td>
-                                <td data-label="Actions">
-                                    <div class="action-btns">
-                                        <a href="{{ route('admin.receipts.download-pdf', $receipt->id) }}" class="btn btn-sm btn-success" title="Download PDF">
-                                            <i class="fas fa-download me-1"></i> PDF
-                                        </a>
-                                        @if(isset($receipt->id) && Route::has('admin.receipts.show'))
-                                            <a href="{{ route('admin.receipts.show', $receipt->id) }}" class="btn btn-sm btn-outline-primary" title="View Details">
-                                                <i class="fas fa-eye"></i>
-                                            </a>
-                                        @endif
-                                        @if(isset($receipt->id) && Route::has('admin.receipts.destroy'))
-                                            <button onclick="confirmDelete({{ $receipt->id }}, '{{ addslashes($receipt->receipt_number) }}')" class="btn btn-sm btn-outline-danger" title="Delete">
-                                                <i class="fas fa-trash"></i>
-                                            </button>
-                                            <form id="delete-form-{{ $receipt->id }}" action="{{ route('admin.receipts.destroy', $receipt->id) }}" method="POST" class="d-none">
-                                                @csrf @method('DELETE')
-                                            </form>
-                                        @endif
-                                    </div>
-                                </td>
+                                <td data-label="Date">{{ $receipt->payment_date->format('d/m/Y') }}</td>
+                         <td data-label="Actions">
+    <div class="action-buttons-group">
+        <!-- View Button -->
+        <a href="{{ route('admin.receipts.show', $receipt->id) }}" class="btn btn-sm btn-info" title="View Receipt">
+            <i class="fas fa-eye me-1"></i> View
+        </a>
+        <!-- Edit Button -->
+        <a href="{{ route('admin.receipts.edit', $receipt->id) }}" class="btn btn-sm btn-warning" title="Edit Receipt">
+            <i class="fas fa-edit me-1"></i> Edit
+        </a>
+        <!-- Delete Button -->
+        <button onclick="confirmDelete({{ $receipt->id }}, '{{ addslashes($receipt->receipt_number) }}')" class="btn btn-sm btn-outline-danger" title="Delete">
+            <i class="fas fa-trash"></i>
+        </button>
+        <form id="delete-form-{{ $receipt->id }}" action="{{ route('admin.receipts.destroy', $receipt->id) }}" method="POST" class="d-none">
+            @csrf @method('DELETE')
+        </form>
+    </div>
+</td>
                             </tr>
                             @empty
                             <tr>
@@ -490,7 +525,7 @@
                             </tr>
                             @endforelse
                         </tbody>
-                     </table>
+                    </table>
                 </div>
                 
                 <!-- Pagination -->
@@ -608,15 +643,48 @@
     </script>
     
     <style>
-        /* Additional styling for amount and badges */
-        .amount-text {
-            font-weight: 700;
-            color: #065f46;
-            background: #ecfdf5;
-            padding: 4px 10px;
-            border-radius: 30px;
-            display: inline-block;
+        /* Additional styling for action buttons */
+        .action-buttons-group {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
         }
+        
+        .btn-sm {
+            padding: 0.4rem 1rem;
+            font-size: 0.75rem;
+            border-radius: 40px;
+            font-weight: 500;
+            transition: all 0.2s ease;
+        }
+        
+        .btn-sm:hover {
+            transform: translateY(-2px);
+        }
+        
+        .btn-info {
+            background: #0ea5e9;
+            border: none;
+            color: white;
+        }
+        
+        .btn-info:hover {
+            background: #0284c7;
+            color: white;
+        }
+        
+        .btn-warning {
+            background: #f59e0b;
+            border: none;
+            color: white;
+        }
+        
+        .btn-warning:hover {
+            background: #d97706;
+            color: white;
+        }
+        
+        /* Receipt badge */
         .receipt-badge {
             background: #eef2ff;
             color: #1e40af;
@@ -626,14 +694,18 @@
             font-size: 0.8rem;
             font-family: 'Courier New', monospace;
         }
-        .btn-sm {
-            border-radius: 40px;
-            padding: 0.35rem 1rem;
+        
+        /* Amount text */
+        .amount-text {
+            font-weight: 700;
+            color: #065f46;
+            background: #ecfdf5;
+            padding: 4px 10px;
+            border-radius: 30px;
+            display: inline-block;
         }
-        .card-header h5 {
-            font-size: 1.25rem;
-        }
-        /* Hover effect on rows */
+        
+        /* Table row hover */
         .table tbody tr {
             transition: background 0.2s;
         }

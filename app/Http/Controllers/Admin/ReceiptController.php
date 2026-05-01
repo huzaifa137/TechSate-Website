@@ -7,6 +7,8 @@ use App\Models\Receipt;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Barryvdh\DomPDF\Facade\Pdf;
+use Illuminate\Support\Facades\View;
+
 
 class ReceiptController extends Controller
 {
@@ -137,23 +139,35 @@ class ReceiptController extends Controller
         return view('admin.receipts.preview', compact('data'));
     }
 
-    public function downloadPdf($id)
-    {
-        $receipt = Receipt::with('creator')->findOrFail($id);
-        
-        $company = [
-            'name' => 'TechSate Technologies',
-            'address' => 'Plot 923, Bukoto - Ntinda Rd, Kampala, Uganda',
-            'phone' => '+256 (0) 393 23 61 68 | +256 (0) 200 90 50 56',
-            'email' => 'techsatetechnologies@gmail.com',
-            'website' => 'www.techsate.com',
-            'po_box' => 'P.O. Box 134904 K\'la (U)',
-            'logo' => public_path('img/techsate_logo.png'),
-        ];
-        
-        $pdf = Pdf::loadView('admin.receipts.pdf', compact('receipt', 'company'));
-        $pdf->setPaper('A4', 'portrait');
-        
-        return $pdf->download('Receipt_' . $receipt->receipt_number . '.pdf');
-    }
+public function downloadPDF($id)
+{
+    $receipt = Receipt::findOrFail($id);
+    
+    // Load the PDF view
+    $pdf = Pdf::loadView('admin.receipts.pdf', [
+        'receipt' => $receipt
+    ]);
+    
+    // Set paper size to A4 portrait
+    $pdf->setPaper('A4', 'portrait');
+    
+    // Critical settings for DomPDF
+    $pdf->setOptions([
+        'isHtml5ParserEnabled' => true,
+        'isRemoteEnabled' => true,
+        'defaultFont' => 'dejavu sans',
+        'isPhpEnabled' => true,
+        'dpi' => 96,
+        'enable_remote' => true,
+        'enable_html5_parser' => true,
+        'enable_css_float' => true,
+        'enable_javascript' => false,
+        // Key setting: Don't allow page breaks
+        'setIsHtml5ParserEnabled' => true,
+        'setIsRemoteEnabled' => true,
+    ]);
+    
+    // Force download as PDF
+    return $pdf->download('receipt_' . $receipt->receipt_number . '.pdf');
+}
 }

@@ -446,8 +446,9 @@
                             
                             <div class="mb-3">
                                 <label class="form-label"><i class="fas fa-pen-fancy me-1 text-primary"></i> THE SUM IN WORDS <span class="text-danger">*</span></label>
-                                <textarea name="amount_in_words" id="amountWords" class="form-control" rows="2" 
-                                          placeholder="e.g., Thirty Five Million Ugandan Shillings Only." required></textarea>
+                                <textarea name="amount_in_words" id="amountWords" class="form-control" rows="3" 
+                                          placeholder="Amount in words will appear automatically" required readonly style="background-color: #f8f9fa; cursor: default;"></textarea>
+                                <small class="text-muted mt-1">Automatically generated from numeric amount above</small>
                             </div>
                             
                             <div class="row g-3">
@@ -588,6 +589,111 @@
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
     
     <script>
+        // Number to Words Conversion Function
+        function numberToWords(num, currency) {
+            if (num === null || num === undefined || num === '') return '';
+            
+            // Parse the number
+            let amount = parseFloat(num);
+            if (isNaN(amount) || amount === 0) return '';
+            
+            // Split into integer and decimal parts
+            let integerPart = Math.floor(amount);
+            let decimalPart = Math.round((amount - integerPart) * 100);
+            
+            // Define words for numbers
+            const ones = ['', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine',
+                'Ten', 'Eleven', 'Twelve', 'Thirteen', 'Fourteen', 'Fifteen', 'Sixteen', 'Seventeen', 'Eighteen', 'Nineteen'];
+            const tens = ['', '', 'Twenty', 'Thirty', 'Forty', 'Fifty', 'Sixty', 'Seventy', 'Eighty', 'Ninety'];
+            
+            function convertHundreds(n) {
+                let word = '';
+                if (n >= 100) {
+                    word += ones[Math.floor(n / 100)] + ' Hundred ';
+                    n %= 100;
+                }
+                if (n >= 20) {
+                    word += tens[Math.floor(n / 10)] + ' ';
+                    n %= 10;
+                }
+                if (n > 0) {
+                    word += ones[n] + ' ';
+                }
+                return word.trim();
+            }
+            
+            function convertNumberToWords(n) {
+                if (n === 0) return 'Zero';
+                
+                let word = '';
+                
+                // Billions
+                if (n >= 1000000000) {
+                    word += convertHundreds(Math.floor(n / 1000000000)) + ' Billion ';
+                    n %= 1000000000;
+                }
+                // Millions
+                if (n >= 1000000) {
+                    word += convertHundreds(Math.floor(n / 1000000)) + ' Million ';
+                    n %= 1000000;
+                }
+                // Thousands
+                if (n >= 1000) {
+                    word += convertHundreds(Math.floor(n / 1000)) + ' Thousand ';
+                    n %= 1000;
+                }
+                // Hundreds and below
+                if (n > 0) {
+                    word += convertHundreds(n);
+                }
+                
+                return word.trim();
+            }
+            
+            // Build the complete words
+            let words = '';
+            
+            // Convert integer part
+            if (integerPart > 0) {
+                words += convertNumberToWords(integerPart);
+                
+                // Add currency name
+                if (currency === 'UGX') {
+                    words += ' Ugandan Shillings';
+                } else if (currency === 'USD') {
+                    words += ' US Dollars';
+                } else if (currency === 'EUR') {
+                    words += ' Euros';
+                }
+            }
+            
+            // Convert decimal part
+            if (decimalPart > 0) {
+                words += ' and ' + convertNumberToWords(decimalPart);
+                words += ' Cents';
+            }
+            
+            words += ' Only.';
+            
+            // Capitalize first letter
+            return words.charAt(0).toUpperCase() + words.slice(1);
+        }
+        
+        // Function to update amount in words
+        function updateAmountInWords() {
+            const amount = $('#amountInput').val();
+            const currency = $('#currency').val();
+            
+            if (amount && amount > 0) {
+                const words = numberToWords(amount, currency);
+                $('#amountWords').val(words);
+                $('#previewWords').text(words || '—');
+            } else {
+                $('#amountWords').val('');
+                $('#previewWords').text('—');
+            }
+        }
+        
         // Menu Toggle for Mobile
         document.getElementById('menuToggle')?.addEventListener('click', function() {
             document.getElementById('sidebar').classList.toggle('show');
@@ -612,6 +718,7 @@
             $('#currency').val(currency);
             $('#currencySymbol').text(currency);
             updatePreviewAmount();
+            updateAmountInWords(); // Update words when currency changes
         });
         
         // Show/hide cheque field based on payment method
@@ -671,12 +778,15 @@
         $('#paymentFor').on('input', function() {
             $('#previewPaymentFor').text($(this).val() || '—');
         });
+        
+        // Update amount and words when amount changes
         $('#amountInput').on('input', function() {
             updatePreviewAmount();
+            updateAmountInWords();
         });
-        $('#amountWords').on('input', function() {
-            $('#previewWords').text($(this).val() || '—');
-        });
+        
+        // Update words when currency changes via the updateAmountInWords function already handles this
+        
         $('#paymentMethod').on('change', updatePreviewMethod);
         $('#chequeNumber').on('input', function() {
             if ($('#paymentMethod').val() === 'CHEQUE') {
@@ -726,7 +836,7 @@
             }
             if (!amountWords) {
                 e.preventDefault();
-                Swal.fire('Missing Field', 'Please enter amount in words', 'error');
+                Swal.fire('Missing Field', 'Amount in words is required', 'error');
                 return false;
             }
             

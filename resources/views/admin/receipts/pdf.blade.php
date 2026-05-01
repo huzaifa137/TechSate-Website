@@ -4,155 +4,450 @@
     <meta charset="utf-8">
     <title>Receipt - {{ $receipt->receipt_number }}</title>
     <style>
+        /* CRITICAL: Force everything on one page */
         @page {
-            margin: 20px;
+            size: A4;
+            margin: 0.2in;
         }
-        body {
-            font-family: 'DejaVu Sans', sans-serif;
-            font-size: 12px;
+        
+        html, body {
             margin: 0;
             padding: 0;
+            height: auto;
         }
-        .receipt-container {
-            max-width: 800px;
-            margin: 0 auto;
-            border: 1px solid #ddd;
-            padding: 20px;
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
         }
-        .header {
-            text-align: center;
-            margin-bottom: 20px;
-            border-bottom: 2px solid #0066FF;
-            padding-bottom: 15px;
-        }
-        .company-name {
-            font-size: 20px;
-            font-weight: bold;
-            color: #0066FF;
-            margin-top: 10px;
-        }
-        .company-details {
+        
+        body {
+            font-family: 'DejaVu Sans', 'Helvetica', Arial, sans-serif;
+            background: white;
             font-size: 10px;
-            color: #666;
-            margin-top: 5px;
+            line-height: 1.3;
         }
-        .receipt-title {
-            font-size: 24px;
-            font-weight: bold;
-            text-align: center;
-            margin: 15px 0;
-        }
-        .receipt-number {
-            text-align: right;
-            font-size: 12px;
-            margin-bottom: 20px;
-        }
-        .receipt-date {
-            text-align: right;
-            font-size: 12px;
-            margin-bottom: 20px;
-        }
-        .content-table {
+        
+        /* Single page container */
+        .page {
             width: 100%;
-            margin: 20px 0;
+            max-width: 100%;
+            page-break-after: avoid;
+            page-break-inside: avoid;
+            break-inside: avoid;
         }
-        .content-table td {
-            padding: 8px 0;
+        
+        /* Header */
+        .header {
+            background: #0066FF;
+            padding: 10px 15px;
+            color: white;
+            margin-bottom: 10px;
         }
-        .label {
-            font-weight: bold;
-            width: 35%;
-        }
-        .amount-box {
-            background: #f5f5f5;
-            padding: 15px;
-            margin: 15px 0;
-            text-align: center;
-            font-size: 18px;
-            font-weight: bold;
-        }
-        .signature-section {
-            margin-top: 40px;
+        
+        .header-row {
             display: flex;
             justify-content: space-between;
+            align-items: center;
         }
-        .signature-line {
-            width: 200px;
-            border-top: 1px solid #333;
-            margin-top: 30px;
-            text-align: center;
-            font-size: 10px;
+        
+        .title h1 {
+            font-size: 18px;
+            margin: 0;
         }
-        .footer {
+        
+        .title p {
+            font-size: 7px;
+            margin: 2px 0 0;
+        }
+        
+        .paid {
+            background: rgba(255,255,255,0.2);
+            padding: 3px 12px;
+            border-radius: 20px;
+            font-size: 8px;
+            font-weight: bold;
+        }
+        
+        .address {
+            font-size: 6px;
             text-align: center;
-            margin-top: 30px;
-            padding-top: 15px;
-            border-top: 1px solid #ddd;
-            font-size: 9px;
+            margin-top: 8px;
+            padding-top: 6px;
+            border-top: 1px solid rgba(255,255,255,0.2);
+        }
+        
+        /* Meta info */
+        .meta {
+            display: flex;
+            justify-content: space-between;
+            background: #f5f5f5;
+            padding: 6px 15px;
+            margin-bottom: 10px;
+        }
+        
+        .meta-box {
+            text-align: left;
+        }
+        
+        .meta-label {
+            font-size: 6px;
+            color: #666;
+            text-transform: uppercase;
+        }
+        
+        .meta-value {
+            font-size: 11px;
+            font-weight: bold;
+            color: #0066FF;
+        }
+        
+        /* Content */
+        .content {
+            padding: 0 15px;
+        }
+        
+        /* Two columns */
+        .two-cols {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 12px;
+        }
+        
+        .col {
+            flex: 1;
+        }
+        
+        /* Boxes */
+        .box {
+            background: #f8f9fa;
+            padding: 8px 10px;
+            border-radius: 6px;
+        }
+        
+        .box-title {
+            font-size: 8px;
+            font-weight: bold;
+            color: #0066FF;
+            text-transform: uppercase;
+            margin-bottom: 6px;
+            border-left: 2px solid #0066FF;
+            padding-left: 6px;
+        }
+        
+        .info {
+            display: flex;
+            margin-bottom: 4px;
+        }
+        
+        .info-label {
+            width: 45px;
+            font-size: 7px;
+            font-weight: bold;
             color: #666;
         }
-        .with-thanks {
-            text-align: right;
-            margin-top: 20px;
-            font-style: italic;
+        
+        .info-value {
+            font-size: 8px;
+            color: #333;
+            flex: 1;
         }
-        .logo {
-            height: 50px;
+        
+        /* Summary box */
+        .summary {
+            background: linear-gradient(135deg, #0066FF, #0044aa);
+            color: white;
+            padding: 8px 10px;
+            border-radius: 6px;
+            text-align: center;
+            height: 100%;
+        }
+        
+        .summary-item {
+            margin-bottom: 8px;
+        }
+        
+        .summary-item:last-child {
+            margin-bottom: 0;
+        }
+        
+        .summary-label {
+            font-size: 6px;
+            text-transform: uppercase;
+            opacity: 0.8;
+        }
+        
+        .summary-value {
+            font-size: 14px;
+            font-weight: bold;
+        }
+        
+        .summary-small {
+            font-size: 9px;
+        }
+        
+        /* Table */
+        .table {
+            width: 100%;
+            margin: 10px 0;
+            border-collapse: collapse;
+        }
+        
+        .table th {
+            text-align: left;
+            padding: 5px 0;
+            border-bottom: 1px solid #ddd;
+            font-size: 7px;
+            text-transform: uppercase;
+            color: #666;
+        }
+        
+        .table td {
+            padding: 5px 0;
+            border-bottom: 1px solid #eee;
+            font-size: 9px;
+        }
+        
+        .table td:last-child,
+        .table th:last-child {
+            text-align: right;
+        }
+        
+        .total td {
+            font-weight: bold;
+            border-top: 1px solid #ddd;
+            border-bottom: none;
+            padding-top: 6px;
+        }
+        
+        /* Info rows */
+        .info-row {
+            background: #f8f9fa;
+            padding: 5px 8px;
+            margin: 6px 0;
+            border-radius: 4px;
+            font-size: 8px;
+        }
+        
+        .info-row strong {
+            color: #0066FF;
+        }
+        
+        /* Signatures */
+        .signatures {
+            display: flex;
+            justify-content: space-between;
+            margin: 15px 0 10px;
+        }
+        
+        .sign-left, .sign-right {
+            width: 45%;
+        }
+        
+        .sign-right {
+            text-align: right;
+        }
+        
+        .sign-name {
+            font-weight: bold;
+            font-size: 9px;
+        }
+        
+        .sign-title {
+            font-size: 6px;
+            color: #666;
+            margin-bottom: 15px;
+        }
+        
+        .sign-line {
+            border-bottom: 1px solid #333;
+            width: 100%;
+            margin-bottom: 4px;
+        }
+        
+        .sign-caption {
+            font-size: 6px;
+            color: #999;
+        }
+        
+        /* Footer */
+        .thankyou {
+            text-align: center;
+            padding: 8px 0;
+            border-top: 1px solid #eee;
+            margin-top: 5px;
+        }
+        
+        .thankyou h4 {
+            color: #0066FF;
+            font-size: 9px;
+            margin-bottom: 2px;
+        }
+        
+        .thankyou p {
+            font-size: 6px;
+            color: #666;
+        }
+        
+        .footer {
+            text-align: center;
+            font-size: 6px;
+            color: #999;
+            padding: 6px;
+            border-top: 1px solid #eee;
+            margin-top: 5px;
+        }
+        
+        /* Prevent any page breaks */
+        .header, .meta, .content, .two-cols, .box, .summary, .table, .signatures, .thankyou, .footer {
+            page-break-inside: avoid;
+            break-inside: avoid;
+        }
+        
+        /* Force everything to stay together */
+        .page {
+            page-break-after: avoid;
+            page-break-before: avoid;
         }
     </style>
 </head>
 <body>
-    <div class="receipt-container">
-        <div class="header">
-            <div style="text-align: center;">
-                <img src="{{ public_path('img/techsate_logo.png') }}" alt="TechSate Logo" class="logo">
-                <div class="company-name">TECHSATE TECHNOLOGIES</div>
+<div class="page">
+    <!-- HEADER -->
+    <div class="header">
+        <div class="header-row">
+            <div class="title">
+                <h1>PAYMENT RECEIPT</h1>
+                <p>Official Payment Confirmation</p>
             </div>
-            <div class="company-details">
-                {{ $company['po_box'] }}<br>
-                {{ $company['address'] }}<br>
-                Tel: {{ $company['phone'] }}<br>
-                Email: {{ $company['email'] }} | Website: {{ $company['website'] }}
-            </div>
+            <div class="paid">✓ PAID</div>
         </div>
-        
-        <div class="receipt-number">No. {{ $receipt->receipt_number }}</div>
-        <div class="receipt-date">Date: {{ $receipt->payment_date->format('d/m/Y') }}</div>
-        
-        <div class="receipt-title">RECEIPT</div>
-        
-        <table class="content-table">
-            <tr><td class="label">RECEIVED with thanks from</td><td><strong>{{ strtoupper($receipt->client_name) }}</strong></td></tr>
-            @if($receipt->client_company)
-            <tr><td class="label"></td><td><strong>{{ strtoupper($receipt->client_company) }}</strong></td></tr>
-            @endif
-            <tr><td class="label">The Sum of Shillings/ USD</td><td><strong>{{ $receipt->amount_in_words }}</strong></td></tr>
-            <tr><td class="label">Being Payment Of</td><td><strong>{{ strtoupper($receipt->payment_for) }}</strong></td></tr>
-            <tr><td class="label">Cash/Cheque No.</td><td><strong>{{ $receipt->payment_method }} @if($receipt->cheque_number) - {{ $receipt->cheque_number }} @endif</strong></td></tr>
-            <tr><td class="label">Balance</td><td><strong>{{ $receipt->balance ?? 'NULL' }}</strong></td></tr>
-        </table>
-        
-        <div class="amount-box">
-            {{ $receipt->currency }}: {{ number_format($receipt->amount, 2) }}
-        </div>
-        
-        <div class="signature-section">
-            <div class="signature-line">
-                Signature
-            </div>
-            <div class="signature-line">
-                For: TechSate Technologies
-            </div>
-        </div>
-        
-        <div class="with-thanks">
-            <strong>With Thanks</strong>
-        </div>
-        
-        <div class="footer">
-            This is a computer-generated receipt and requires no signature.<br>
-            Thank you for choosing TechSate Technologies - Smart Solutions, Smarter Future
+        <div class="address">
+            SKYCITY, Bwaise - Nabweru Rd, Kampala | Tel: +256 (0) 393 23 61 68
         </div>
     </div>
+    
+    <!-- META -->
+    <div class="meta">
+        <div class="meta-box">
+            <div class="meta-label">RECEIPT NUMBER</div>
+            <div class="meta-value">{{ $receipt->receipt_number }}</div>
+        </div>
+        <div class="meta-box">
+            <div class="meta-label">DATE</div>
+            <div class="meta-value">{{ $receipt->payment_date->format('d M Y') }}</div>
+        </div>
+    </div>
+    
+    <!-- CONTENT -->
+    <div class="content">
+        <!-- TWO COLUMNS -->
+        <div class="two-cols">
+            <div class="col">
+                <div class="box">
+                    <div class="box-title">BILLED TO</div>
+                    <div class="info">
+                        <span class="info-label">Name:</span>
+                        <span class="info-value">{{ $receipt->client_name }}</span>
+                    </div>
+                    @if($receipt->client_company)
+                    <div class="info">
+                        <span class="info-label">Company:</span>
+                        <span class="info-value">{{ $receipt->client_company }}</span>
+                    </div>
+                    @endif
+                    @if($receipt->client_address)
+                    <div class="info">
+                        <span class="info-label">Address:</span>
+                        <span class="info-value">{{ $receipt->client_address }}</span>
+                    </div>
+                    @endif
+                </div>
+            </div>
+            <div class="col">
+                <div class="summary">
+                    <div class="summary-item">
+                        <div class="summary-label">TOTAL PAID</div>
+                        <div class="summary-value">{{ $receipt->currency }} {{ number_format($receipt->amount, 2) }}</div>
+                    </div>
+                    <div class="summary-item">
+                        <div class="summary-label">PAYMENT METHOD</div>
+                        <div class="summary-small">
+                            @if($receipt->payment_method == 'CASH') 💵 CASH
+                            @elseif($receipt->payment_method == 'MOMO') 📱 MOMO
+                            @elseif($receipt->payment_method == 'CHEQUE') 📝 CHEQUE
+                            @else 🏦 BANK TRANSFER
+                            @endif
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- TABLE -->
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>DESCRIPTION</th>
+                    <th>AMOUNT</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>{{ $receipt->payment_for }}</td>
+                    <td>{{ $receipt->currency }} {{ number_format($receipt->amount, 2) }}</td>
+                </tr>
+                <tr class="total">
+                    <td><strong>TOTAL</strong></td>
+                    <td><strong>{{ $receipt->currency }} {{ number_format($receipt->amount, 2) }}</strong></td>
+                </tr>
+            </tbody>
+        </table>
+        
+        <!-- AMOUNT IN WORDS -->
+        <div class="info-row">
+            <strong>Amount in Words:</strong> {{ $receipt->amount_in_words }}
+        </div>
+        
+        <!-- PAYMENT TERMS -->
+        <div class="info-row">
+            <strong>Payment Terms:</strong> info@techsate.com | Tel: +256 (0) 393 23 61 68
+        </div>
+        
+        @if($receipt->notes)
+        <div class="info-row">
+            <strong>Notes:</strong> {{ $receipt->notes }}
+        </div>
+        @endif
+        
+        <!-- SIGNATURES -->
+        <div class="signatures">
+            <div class="sign-left">
+                <div class="sign-name">Richard Sanchez</div>
+                <div class="sign-title">Accounts Manager</div>
+                <div class="sign-line"></div>
+                <div class="sign-caption">Authorized Signatory</div>
+            </div>
+            <div class="sign-right">
+                <div class="sign-name">TechSate Technologies</div>
+                <div class="sign-title">Official Stamp</div>
+                <div class="sign-line"></div>
+                <div class="sign-caption">Company Seal</div>
+            </div>
+        </div>
+        
+        <!-- THANK YOU -->
+        <div class="thankyou">
+            <h4>Thank You for Your Payment!</h4>
+            <p>This is a computer-generated official receipt.</p>
+        </div>
+        
+        <!-- FOOTER -->
+        <div class="footer">
+            TechSate Technologies - www.techsate.com
+        </div>
+    </div>
+</div>
 </body>
 </html>

@@ -83,8 +83,9 @@ Route::prefix('admin')->name('admin.')->group(function () {
             Route::delete('/{user}', [UserManagementController::class, 'destroy'])->name('destroy');
         });
         
+        // Receipt Routes - Make sure download-pdf comes BEFORE resource to avoid conflict
+        Route::get('receipts/{id}/download-pdf', [ReceiptController::class, 'downloadPDF'])->name('receipts.download-pdf');
         Route::resource('receipts', ReceiptController::class);
-        Route::get('receipts/{id}/download-pdf', [ReceiptController::class, 'downloadPdf'])->name('receipts.download-pdf');
 
         Route::resource('projects', AdminProjectController::class);
         Route::resource('blogs', AdminBlogController::class);
@@ -97,16 +98,18 @@ Route::prefix('admin')->name('admin.')->group(function () {
 
         Route::get('settings', [SettingController::class, 'index'])->name('settings.index');
         Route::post('settings', [SettingController::class, 'update'])->name('settings.update');
+        
+        // Backup routes
+        Route::resource('backup', BackupController::class);
+        Route::get('backup/{id}/download', [BackupController::class, 'download'])->name('backup.download');
+
+        // System routes
+        Route::prefix('system')->name('system.')->group(function () {
+            Route::get('/', [SystemController::class, 'index'])->name('index');
+            Route::get('/logs', [SystemController::class, 'logs'])->name('logs');
+            Route::get('/clear-cache', [SystemController::class, 'clearCache'])->name('clear-cache');
+            Route::get('/optimize', [SystemController::class, 'optimize'])->name('optimize');
+            Route::get('/clear-logs', [SystemController::class, 'clearLogs'])->name('clear-logs');
+        });
     });
-
-    Route::resource('backup', BackupController::class);
-    Route::get('backup/{id}/download', [BackupController::class, 'download'])->name('backup.download');
-
-    Route::prefix('system')->name('system.')->group(function () {
-    Route::get('/', [SystemController::class, 'index'])->name('index');
-    Route::get('/logs', [SystemController::class, 'logs'])->name('logs');
-    Route::get('/clear-cache', [SystemController::class, 'clearCache'])->name('clear-cache');
-    Route::get('/optimize', [SystemController::class, 'optimize'])->name('optimize');
-    Route::get('/clear-logs', [SystemController::class, 'clearLogs'])->name('clear-logs');
-});
 });
