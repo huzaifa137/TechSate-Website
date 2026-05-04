@@ -46,7 +46,7 @@ Route::get('/contact', [ContactPageController::class, 'contact'])->name('contact
 Route::post('/contact/submit', [ContactController::class, 'submit'])->name('contact.submit');
 
 Route::fallback(function () {
-    return view('404');
+    return view('errors.404');
 })->name('404');
 
 // =============================================

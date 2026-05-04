@@ -92,6 +92,67 @@
   .dropdown-item i {
     width: 20px;
    }
+   /* Enhanced Navbar Styles - Add to all pages */
+.navbar {
+    padding: 15px 0;
+    transition: all 0.3s;
+}
+.navbar.scrolled {
+    padding: 10px 0;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+}
+.nav-link {
+    font-weight: 500;
+    transition: color 0.3s;
+    position: relative;
+}
+.nav-link:after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 50%;
+    width: 0;
+    height: 2px;
+    background: #0066FF;
+    transition: all 0.3s;
+    transform: translateX(-50%);
+}
+.nav-link:hover:after,
+.nav-link.active:after {
+    width: 30px;
+}
+.btn-login {
+    background: transparent;
+    border: 2px solid white;
+    color: white;
+    border-radius: 50px;
+    padding: 8px 20px;
+    transition: all 0.3s;
+}
+.btn-login:hover {
+    background: white;
+    color: #0066FF;
+    transform: translateY(-2px);
+}
+.hero-section {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    padding: 100px 0;
+    text-align: center;
+}
+.section-title {
+    font-size: 36px;
+    font-weight: 800;
+    margin-bottom: 15px;
+    background: linear-gradient(135deg, #1a1a2e, #0066FF);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+.section-subtitle {
+    color: #6c757d;
+    font-size: 18px;
+    max-width: 700px;
+    margin: 0 auto 40px;
+}
 </style>
     </head>
 

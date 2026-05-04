@@ -1,410 +1,604 @@
 <!DOCTYPE html>
 <html lang="en">
-
-    <head>
-        <meta charset="utf-8">
-        <title>TechSate - Our Team | IT Solutions Limited</title>
-        <meta content="width=device-width, initial-scale=1.0" name="viewport">
-        <meta content="TechSate team members expert developers designers cybersecurity specialists Kampala Uganda IT professionals" name="keywords">
-        <meta content="Meet the expert team behind TechSate - dedicated IT professionals committed to delivering innovative solutions for your business." name="description">
-
-        <!-- Google Web Fonts -->
-        <link rel="preconnect" href="https://fonts.googleapis.com">
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Saira:wght@500;600;700&display=swap" rel="stylesheet"> 
-
-        <!-- Icon Font Stylesheet -->
-        <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
-        <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.4.1/font/bootstrap-icons.css" rel="stylesheet">
-
-        <!-- Libraries Stylesheet -->
-        <link href="{{ asset('lib/animate/animate.min.css') }}" rel="stylesheet">
-        <link href="{{ asset('lib/owlcarousel/assets/owl.carousel.min.css') }}" rel="stylesheet">
-
-        <!-- Customized Bootstrap Stylesheet -->
-        <link href="{{ asset('css/bootstrap.min.css') }}" rel="stylesheet">
-
-        <!-- Template Stylesheet -->
-        <link href="{{ asset('css/style.css') }}" rel="stylesheet">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>TechSate - Our Team | Meet the Experts Behind the Innovation</title>
+    <meta name="description" content="Meet TechSate's expert team of IT professionals, developers, cybersecurity specialists, and creative designers dedicated to delivering innovative solutions.">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+            background: #ffffff;
+        }
+        :root {
+            --tech-blue: #0A66FF;
+            --dark-navy: #0A2540;
+            --cyan-accent: #00C2FF;
+            --grad-primary: linear-gradient(135deg, #0A66FF 0%, #0052CC 100%);
+        }
         
-        <!-- Favicon -->
-        <link rel="icon" type="image/png" href="{{ asset('img/techsate_logo.png') }}">
-        <link rel="shortcut icon" href="{{ asset('img/techsate_logo.png') }}">
+        /* Modern Navbar */
+        .navbar-glass {
+            background: rgba(255,255,255,0.96);
+            backdrop-filter: blur(16px);
+            box-shadow: 0 4px 30px rgba(0,0,0,0.02);
+            padding: 0.9rem 0;
+            transition: all 0.3s ease;
+        }
+        .nav-link {
+            font-weight: 600;
+            color: #1e293b !important;
+            margin: 0 0.5rem;
+            position: relative;
+        }
+        .nav-link.active {
+            color: var(--tech-blue) !important;
+        }
+        .nav-link.active::after {
+            content: '';
+            position: absolute;
+            bottom: -6px;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: var(--tech-blue);
+            border-radius: 4px;
+        }
+        .btn-outline-glow {
+            border: 1.5px solid var(--tech-blue);
+            background: transparent;
+            border-radius: 40px;
+            padding: 8px 26px;
+            font-weight: 600;
+            transition: 0.2s;
+        }
+        .btn-outline-glow:hover {
+            background: var(--tech-blue);
+            color: white;
+            box-shadow: 0 6px 14px rgba(10,102,255,0.3);
+        }
+        
+        /* Hero Section */
+        .hero-team {
+            position: relative;
+            min-height: 85vh;
+            display: flex;
+            align-items: center;
+            background: radial-gradient(circle at 20% 30%, #f5faff, #eef2fc);
+            overflow: hidden;
+        }
+        .hero-badge {
+            background: rgba(10,102,255,0.12);
+            backdrop-filter: blur(4px);
+            padding: 6px 20px;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: var(--tech-blue);
+            display: inline-block;
+            margin-bottom: 1.2rem;
+        }
+        .display-hero {
+            font-size: 4rem;
+            font-weight: 800;
+            line-height: 1.2;
+            background: linear-gradient(135deg, #0A2540, #0A66FF);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        
+        /* Stats Panel */
+        .stats-panel-team {
+            background: white;
+            border-radius: 50px;
+            box-shadow: 0 35px 55px -20px rgba(0,0,0,0.12);
+            margin-top: -60px;
+            position: relative;
+            z-index: 20;
+            padding: 1.5rem 1rem;
+        }
+        .stat-modern {
+            text-align: center;
+            border-right: 1px solid rgba(0,0,0,0.05);
+        }
+        .stat-modern:last-child { border-right: none; }
+        .stat-number-lg {
+            font-size: 52px;
+            font-weight: 800;
+            background: linear-gradient(145deg, #0A66FF, #00A3FF);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        
+        /* Team Cards Premium */
+        .team-card-premium {
+            background: white;
+            border-radius: 32px;
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.04);
+            height: 100%;
+            border: 1px solid rgba(0,0,0,0.04);
+        }
+        .team-card-premium:hover {
+            transform: translateY(-12px);
+            box-shadow: 0 30px 40px -18px rgba(10,102,255,0.2);
+            border-color: rgba(10,102,255,0.2);
+        }
+        .team-img-wrapper {
+            position: relative;
+            overflow: hidden;
+            height: 320px;
+        }
+        .team-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        .team-card-premium:hover .team-img {
+            transform: scale(1.08);
+        }
+        .team-social {
+            position: absolute;
+            bottom: -50px;
+            left: 0;
+            right: 0;
+            background: linear-gradient(0deg, rgba(0,0,0,0.7), transparent);
+            padding: 1rem;
+            display: flex;
+            justify-content: center;
+            gap: 0.8rem;
+            transition: bottom 0.3s;
+        }
+        .team-card-premium:hover .team-social {
+            bottom: 0;
+        }
+        .team-social a {
+            width: 36px;
+            height: 36px;
+            background: white;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--tech-blue);
+            transition: all 0.2s;
+        }
+        .team-social a:hover {
+            background: var(--tech-blue);
+            color: white;
+            transform: translateY(-3px);
+        }
+        .team-info {
+            padding: 1.5rem;
+            text-align: center;
+        }
+        .team-name {
+            font-size: 1.35rem;
+            font-weight: 700;
+            margin-bottom: 0.25rem;
+        }
+        .team-position {
+            color: var(--tech-blue);
+            font-weight: 600;
+            font-size: 0.9rem;
+            margin-bottom: 0.75rem;
+        }
+        .team-bio {
+            color: #5a6a7e;
+            font-size: 0.85rem;
+            line-height: 1.5;
+        }
+        
+        /* Values Section */
+        .value-icon {
+            width: 80px;
+            height: 80px;
+            background: rgba(10,102,255,0.1);
+            border-radius: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1rem;
+        }
+        .value-icon i {
+            font-size: 40px;
+            color: var(--tech-blue);
+        }
+        
+        @media (max-width: 768px) {
+            .display-hero { font-size: 2.5rem; }
+            .stat-number-lg { font-size: 32px; }
+            .stat-modern { border-right: none; border-bottom: 1px solid #f0f0f0; padding: 1rem; }
+            .stat-modern:last-child { border-bottom: none; }
+        }
+        
+        .btn-primary-round {
+            background: var(--tech-blue);
+            border-radius: 50px;
+            padding: 14px 36px;
+            font-weight: 600;
+            color: white;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.3s;
+        }
+        .btn-primary-round:hover {
+            background: #0052CC;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(0,102,255,0.3);
+            color: white;
+        }
+    </style>
+</head>
+<body>
 
-        <!-- Custom Color Override - Blue Theme -->
-        <style>
-            .bg-secondary {
-                background-color: #0066FF !important;
-            }
-            .text-secondary {
-                color: #0066FF !important;
-            }
-            .btn-secondary {
-                background-color: #0066FF !important;
-                border-color: #0066FF !important;
-            }
-            .btn-secondary:hover {
-                background-color: #0052CC !important;
-                border-color: #0052CC !important;
-            }
-            .border-secondary {
-                border-color: #0066FF !important;
-            }
-            .carousel-indicators [data-bs-target] {
-                background-color: #0066FF;
-            }
-            .dropdown-item.active, .dropdown-item:active {
-                background-color: #0066FF;
-            }
-        </style>
-    </head>
-
-    <body>
-        <!-- Spinner Start -->
-        <div id="spinner" class="show position-fixed translate-middle w-100 vh-100 top-50 start-50 d-flex align-items-center justify-content-center">
-            <div class="spinner-grow text-primary" role="status"></div>
+<!-- Modern Navbar -->
+<nav class="navbar navbar-expand-lg navbar-glass fixed-top">
+    <div class="container">
+        <a class="navbar-brand" href="#">
+            <img src="img/techsate_logo.png" alt="TechSate" height="48">
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="mainNav">
+            <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+                <li class="nav-item"><a class="nav-link" href="#">Home</a></li>
+                <li class="nav-item"><a class="nav-link" href="#">About</a></li>
+                <li class="nav-item"><a class="nav-link active" href="#">Team</a></li>
+                <li class="nav-item"><a class="nav-link" href="#">Contact</a></li>
+            </ul>
+            <div class="d-flex">
+                <a href="#" class="btn-outline-glow"><i class="fas fa-headset me-2"></i>24/7 Support</a>
+            </div>
         </div>
-        <!-- Spinner End -->
+    </div>
+</nav>
 
-        <!-- Topbar Start -->
-        <div class="container-fluid bg-dark py-2 d-none d-md-flex">
-            <div class="container">
-                <div class="d-flex justify-content-between topbar">
-                    <div class="top-info">
-                        <small class="me-3 text-white-50"><a href="#"><i class="fas fa-map-marker-alt me-2 text-secondary"></i></a>Sky City Building @Rooftop, Bwaise, Kampala</small>
-                        <small class="me-3 text-white-50"><a href="#"><i class="fas fa-envelope me-2 text-secondary"></i></a>techsatetechnologies@gmail.com</small>
-                    </div>
-                    <div id="note" class="text-secondary d-none d-xl-flex"><small>Note : 24/7 Technical Support Available</small></div>
-                    <div class="top-link">
-                        <a href="#" class="bg-light nav-fill btn btn-sm-square rounded-circle"><i class="fab fa-facebook-f text-primary"></i></a>
-                        <a href="#" class="bg-light nav-fill btn btn-sm-square rounded-circle"><i class="fab fa-twitter text-primary"></i></a>
-                        <a href="#" class="bg-light nav-fill btn btn-sm-square rounded-circle"><i class="fab fa-instagram text-primary"></i></a>
-                        <a href="#" class="bg-light nav-fill btn btn-sm-square rounded-circle me-0"><i class="fab fa-linkedin-in text-primary"></i></a>
-                    </div>
+<!-- Hero Section -->
+<section class="hero-team pt-5 mt-4">
+    <div class="container position-relative">
+        <div class="row align-items-center">
+            <div class="col-lg-7" data-aos="fade-right">
+                <span class="hero-badge"><i class="fas fa-users me-1"></i> The Minds Behind TechSate</span>
+                <h1 class="display-hero mb-4">Meet the <span style="color:var(--tech-blue);">experts</span> driving digital transformation</h1>
+                <p class="fs-4 text-secondary mb-4">A diverse team of 45+ passionate technologists, creatives, and problem-solvers committed to your success.</p>
+                <div class="d-flex gap-3 flex-wrap">
+                    <a href="#teamGrid" class="btn-primary-round"><i class="fas fa-arrow-down me-2"></i> Meet Our Team</a>
+                    <a href="#" class="btn btn-outline-secondary rounded-pill px-4 py-2 border-2"><i class="fas fa-briefcase me-2"></i> Join Us</a>
                 </div>
             </div>
-        </div>
-        <!-- Topbar End -->
-
-        <!-- Navbar Start -->
-        <div class="container-fluid bg-primary">
-            <div class="container">
-                <nav class="navbar navbar-dark navbar-expand-lg py-0">
-                    <a href="{{ url('/') }}" class="navbar-brand">
-                        <img src="{{ asset('img/techsate_logo.png') }}" alt="TechSate Logo" height="50">
-                    </a>
-                    <button type="button" class="navbar-toggler me-0" data-bs-toggle="collapse" data-bs-target="#navbarCollapse">
-                        <span class="navbar-toggler-icon"></span>
-                    </button>
-                    <div class="collapse navbar-collapse bg-transparent" id="navbarCollapse">
-                        <div class="navbar-nav ms-auto mx-xl-auto p-0">
-                            <a href="{{ url('/') }}" class="nav-item nav-link">Home</a>
-                            <a href="{{ url('/about') }}" class="nav-item nav-link">About</a>
-                            <a href="{{ url('/services') }}" class="nav-item nav-link">Services</a>
-                            <a href="{{ url('/projects') }}" class="nav-item nav-link">Projects</a>
-                            <div class="nav-item dropdown">
-                                <a href="#" class="nav-link dropdown-toggle active" data-bs-toggle="dropdown">Pages</a>
-                                <div class="dropdown-menu rounded">
-                                    <a href="{{ url('/blog') }}" class="dropdown-item">Our Blog</a>
-                                    <a href="{{ url('/team') }}" class="dropdown-item active">Our Team</a>
-                                    <a href="{{ url('/testimonial') }}" class="dropdown-item">Testimonial</a>
-                                    <a href="{{ url('/404') }}" class="dropdown-item">404 Page</a>
-                                </div>
-                            </div>
-                            <a href="{{ url('/contact') }}" class="nav-item nav-link">Contact</a>
-                        </div>
-                    </div>
-                    <div class="d-none d-xl-flex flex-shirink-0">
-                        <div id="phone-tada" class="d-flex align-items-center justify-content-center me-4">
-                            <a href="tel:+256702082209" class="position-relative animated tada infinite">
-                                <i class="fa fa-phone-alt text-white fa-2x"></i>
-                                <div class="position-absolute" style="top: -7px; left: 20px;">
-                                    <span><i class="fa fa-comment-dots text-secondary"></i></span>
-                                </div>
-                            </a>
-                        </div>
-                        <div class="d-flex flex-column pe-4 border-end">
-                            <span class="text-white-50">Have any questions?</span>
-                            <span class="text-secondary">Call: +256 702 082209</span>
-                        </div>
-                        <div class="d-flex align-items-center justify-content-center ms-4 ">
-                            <a href="#"><i class="bi bi-search text-white fa-2x"></i> </a>
-                        </div>
-                    </div>
-                </nav>
-            </div>
-        </div>
-        <!-- Navbar End -->
-
-        <!-- Page Header Start -->
-        <div class="container-fluid page-header py-5">
-            <div class="container text-center py-5">
-                <h1 class="display-2 text-white mb-4 animated slideInDown">Our Team</h1>
-                <nav aria-label="breadcrumb animated slideInDown">
-                    <ol class="breadcrumb justify-content-center mb-0">
-                        <li class="breadcrumb-item"><a href="{{ url('/') }}">Home</a></li>
-                        <li class="breadcrumb-item"><a href="#">Pages</a></li>
-                        <li class="breadcrumb-item active" aria-current="page">Our Team</li>
-                    </ol>
-                </nav>
-            </div>
-        </div>
-        <!-- Page Header End -->
-
-        <!-- Fact Start -->
-        <div class="container-fluid bg-secondary py-5">
-            <div class="container">
-                <div class="row">
-                    <div class="col-lg-3 wow fadeIn" data-wow-delay=".1s">
-                        <div class="d-flex counter">
-                            <h1 class="me-3 text-primary counter-value">99</h1>
-                            <h5 class="text-white mt-1">Happy Clients Worldwide</h5>
-                        </div>
-                    </div>
-                    <div class="col-lg-3 wow fadeIn" data-wow-delay=".3s">
-                        <div class="d-flex counter">
-                            <h1 class="me-3 text-primary counter-value">25</h1>
-                            <h5 class="text-white mt-1">Projects Completed</h5>
-                        </div>
-                    </div>
-                    <div class="col-lg-3 wow fadeIn" data-wow-delay=".5s">
-                        <div class="d-flex counter">
-                            <h1 class="me-3 text-primary counter-value">120</h1>
-                            <h5 class="text-white mt-1">Satisfied Customers</h5>
-                        </div>
-                    </div>
-                    <div class="col-lg-3 wow fadeIn" data-wow-delay=".7s">
-                        <div class="d-flex counter">
-                            <h1 class="me-3 text-primary counter-value">5</h1>
-                            <h5 class="text-white mt-1">5-Star Ratings</h5>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-        <!-- Fact End -->
-
-        <!-- Team Start -->
-        <div class="container-fluid py-5 my-5 team">
-            <div class="container py-5">
-                <div class="text-center mx-auto pb-5 wow fadeIn" data-wow-delay=".3s" style="max-width: 600px;">
-                    <h5 class="text-primary">Our Team</h5>
-                    <h1>Meet Our Expert Team Members</h1>
-                    <p class="mt-3">Dedicated professionals committed to delivering innovative IT solutions for your business.</p>
-                </div>
-                <div class="owl-carousel team-carousel wow fadeIn" data-wow-delay=".5s">
-                    <!-- Team Member 1 - CEO/Founder -->
-                    <div class="rounded team-item">
-                        <div class="team-content">
-                            <div class="team-img-icon">
-                                <div class="team-img rounded-circle">
-                                    <img src="{{ asset('img/team-1.jpg') }}" class="img-fluid w-100 rounded-circle" alt="Shakir Zaid - CEO">
-                                </div>
-                                <div class="team-name text-center py-3">
-                                    <h4 class="">Shakir Zaid</h4>
-                                    <p class="m-0">CEO & Founder</p>
-                                </div>
-                                <div class="team-icon d-flex justify-content-center pb-4">
-                                    <a class="btn btn-square btn-secondary text-white rounded-circle m-1" href="#"><i class="fab fa-facebook-f"></i></a>
-                                    <a class="btn btn-square btn-secondary text-white rounded-circle m-1" href="#"><i class="fab fa-twitter"></i></a>
-                                    <a class="btn btn-square btn-secondary text-white rounded-circle m-1" href="#"><i class="fab fa-instagram"></i></a>
-                                    <a class="btn btn-square btn-secondary text-white rounded-circle m-1" href="#"><i class="fab fa-linkedin-in"></i></a>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <!-- Team Member 2 - Senior Developer -->
-                    <div class="rounded team-item">
-                        <div class="team-content">
-                            <div class="team-img-icon">
-                                <div class="team-img rounded-circle">
-                                    <img src="{{ asset('img/team-2.jpg') }}" class="img-fluid w-100 rounded-circle" alt="Bukenya Hudhaifah - Senior Developer">
-                                </div>
-                                <div class="team-name text-center py-3">
-                                    <h4 class="">Bukenya Hudhaifah</h4>
-                                    <p class="m-0">Senior Developer</p>
-                                </div>
-                                <div class="team-icon d-flex justify-content-center pb-4">
-                                    <a class="btn btn-square btn-secondary text-white rounded-circle m-1" href="#"><i class="fab fa-facebook-f"></i></a>
-                                    <a class="btn btn-square btn-secondary text-white rounded-circle m-1" href="#"><i class="fab fa-twitter"></i></a>
-                                    <a class="btn btn-square btn-secondary text-white rounded-circle m-1" href="#"><i class="fab fa-instagram"></i></a>
-                                    <a class="btn btn-square btn-secondary text-white rounded-circle m-1" href="#"><i class="fab fa-linkedin-in"></i></a>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <!-- Team Member 3 - Full Stack Developer -->
-                    <div class="rounded team-item">
-                        <div class="team-content">
-                            <div class="team-img-icon">
-                                <div class="team-img rounded-circle">
-                                    <img src="{{ asset('img/team-3.jpg') }}" class="img-fluid w-100 rounded-circle" alt="Khalid - Full Stack Developer">
-                                </div>
-                                <div class="team-name text-center py-3">
-                                    <h4 class="">Khalid</h4>
-                                    <p class="m-0">Full Stack Developer</p>
-                                </div>
-                                <div class="team-icon d-flex justify-content-center pb-4">
-                                    <a class="btn btn-square btn-secondary text-white rounded-circle m-1" href="#"><i class="fab fa-facebook-f"></i></a>
-                                    <a class="btn btn-square btn-secondary text-white rounded-circle m-1" href="#"><i class="fab fa-twitter"></i></a>
-                                    <a class="btn btn-square btn-secondary text-white rounded-circle m-1" href="#"><i class="fab fa-instagram"></i></a>
-                                    <a class="btn btn-square btn-secondary text-white rounded-circle m-1" href="#"><i class="fab fa-linkedin-in"></i></a>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <!-- Team Member 4 - UI/UX Designer -->
-                    <div class="rounded team-item">
-                        <div class="team-content">
-                            <div class="team-img-icon">
-                                <div class="team-img rounded-circle">
-                                    <img src="{{ asset('img/team-4.jpg') }}" class="img-fluid w-100 rounded-circle" alt="Muhammad Ali - UI/UX Designer">
-                                </div>
-                                <div class="team-name text-center py-3">
-                                    <h4 class="">Muhammad Ali</h4>
-                                    <p class="m-0">UI/UX Designer</p>
-                                </div>
-                                <div class="team-icon d-flex justify-content-center pb-4">
-                                    <a class="btn btn-square btn-secondary text-white rounded-circle m-1" href="#"><i class="fab fa-facebook-f"></i></a>
-                                    <a class="btn btn-square btn-secondary text-white rounded-circle m-1" href="#"><i class="fab fa-twitter"></i></a>
-                                    <a class="btn btn-square btn-secondary text-white rounded-circle m-1" href="#"><i class="fab fa-instagram"></i></a>
-                                    <a class="btn btn-square btn-secondary text-white rounded-circle m-1" href="#"><i class="fab fa-linkedin-in"></i></a>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <!-- Team Member 5 - Cybersecurity Specialist -->
-                    <div class="rounded team-item">
-                        <div class="team-content">
-                            <div class="team-img-icon">
-                                <div class="team-img rounded-circle">
-                                    <img src="{{ asset('img/team-1.jpg') }}" class="img-fluid w-100 rounded-circle" alt="Aisha Nabukenya - Cybersecurity Specialist">
-                                </div>
-                                <div class="team-name text-center py-3">
-                                    <h4 class="">Aisha Nabukenya</h4>
-                                    <p class="m-0">Cybersecurity Specialist</p>
-                                </div>
-                                <div class="team-icon d-flex justify-content-center pb-4">
-                                    <a class="btn btn-square btn-secondary text-white rounded-circle m-1" href="#"><i class="fab fa-facebook-f"></i></a>
-                                    <a class="btn btn-square btn-secondary text-white rounded-circle m-1" href="#"><i class="fab fa-twitter"></i></a>
-                                    <a class="btn btn-square btn-secondary text-white rounded-circle m-1" href="#"><i class="fab fa-instagram"></i></a>
-                                    <a class="btn btn-square btn-secondary text-white rounded-circle m-1" href="#"><i class="fab fa-linkedin-in"></i></a>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <!-- Team Member 6 - Project Manager -->
-                    <div class="rounded team-item">
-                        <div class="team-content">
-                            <div class="team-img-icon">
-                                <div class="team-img rounded-circle">
-                                    <img src="{{ asset('img/team-2.jpg') }}" class="img-fluid w-100 rounded-circle" alt="Grace Nakanwagi - Project Manager">
-                                </div>
-                                <div class="team-name text-center py-3">
-                                    <h4 class="">Grace Nakanwagi</h4>
-                                    <p class="m-0">Project Manager</p>
-                                </div>
-                                <div class="team-icon d-flex justify-content-center pb-4">
-                                    <a class="btn btn-square btn-secondary text-white rounded-circle m-1" href="#"><i class="fab fa-facebook-f"></i></a>
-                                    <a class="btn btn-square btn-secondary text-white rounded-circle m-1" href="#"><i class="fab fa-twitter"></i></a>
-                                    <a class="btn btn-square btn-secondary text-white rounded-circle m-1" href="#"><i class="fab fa-instagram"></i></a>
-                                    <a class="btn btn-square btn-secondary text-white rounded-circle m-1" href="#"><i class="fab fa-linkedin-in"></i></a>
-                                </div>
-                            </div>
+            <div class="col-lg-5 mt-4 mt-lg-0" data-aos="fade-left">
+                <div class="carousel slide carousel-fade" data-bs-ride="carousel">
+                    <div class="carousel-inner rounded-4">
+                        <div class="carousel-item active">
+                            <img src="https://images.pexels.com/photos/3184423/pexels-photo-3184423.jpeg?auto=compress&cs=tinysrgb&w=800" class="img-fluid rounded-4 shadow-lg" alt="TechSate Team">
                         </div>
                     </div>
                 </div>
             </div>
         </div>
-        <!-- Team End -->
+    </div>
+</section>
 
-        <!-- Join Our Team Section Start -->
-        <div class="container-fluid bg-primary py-5 mb-5">
-            <div class="container py-5">
-                <div class="row justify-content-center text-center">
-                    <div class="col-lg-8 wow fadeIn" data-wow-delay=".3s">
-                        <h3 class="text-white mb-3">Join Our Growing Team</h3>
-                        <p class="text-white-50 mb-4">We're always looking for talented individuals to join our team. Check out our career opportunities.</p>
-                        <a href="#" class="btn btn-secondary rounded-pill py-3 px-5">
-                            <i class="fas fa-briefcase me-2"></i> View Open Positions
-                        </a>
+<!-- Stats Panel -->
+<div class="container position-relative" style="z-index: 20;">
+    <div class="stats-panel-team" data-aos="fade-up">
+        <div class="row g-0">
+            <div class="col-md-3 col-6 stat-modern py-3">
+                <div><i class="fas fa-user-tie fa-2x text-primary mb-2"></i></div>
+                <div class="stat-number-lg"><span class="counter-up" data-target="45">0</span>+</div>
+                <p class="fw-semibold mt-1">Team Members</p>
+            </div>
+            <div class="col-md-3 col-6 stat-modern py-3">
+                <div><i class="fas fa-code fa-2x text-primary mb-2"></i></div>
+                <div class="stat-number-lg"><span class="counter-up" data-target="28">0</span></div>
+                <p class="fw-semibold mt-1">Years Combined Exp</p>
+            </div>
+            <div class="col-md-3 col-6 stat-modern py-3">
+                <div><i class="fas fa-trophy fa-2x text-primary mb-2"></i></div>
+                <div class="stat-number-lg"><span class="counter-up" data-target="12">0</span></div>
+                <p class="fw-semibold mt-1">Industry Awards</p>
+            </div>
+            <div class="col-md-3 col-6 stat-modern py-3">
+                <div><i class="fas fa-certificate fa-2x text-primary mb-2"></i></div>
+                <div class="stat-number-lg"><span class="counter-up" data-target="86">0</span>+</div>
+                <p class="fw-semibold mt-1">Certifications</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Team Grid Section -->
+<div class="container py-5 my-4" id="teamGrid">
+    <div class="text-center mb-5" data-aos="fade-up">
+        <span class="badge bg-primary bg-opacity-10 text-primary px-4 py-2 rounded-pill"><i class="fas fa-star-of-life me-1"></i> Meet the Experts</span>
+        <h2 class="display-5 fw-bold mt-3">The <span class="text-primary">people</span> behind your success</h2>
+        <p class="fs-5 text-secondary mx-auto" style="max-width: 680px;">Passionate, innovative, and dedicated to delivering excellence in every project.</p>
+    </div>
+    
+    <div class="row g-4">
+        <!-- Team Member 1 - CEO -->
+        <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="100">
+            <div class="team-card-premium">
+                <div class="team-img-wrapper">
+                    <img src="https://images.pexels.com/photos/2380794/pexels-photo-2380794.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Dennis Kato" class="team-img">
+                    <div class="team-social">
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-github"></i></a>
                     </div>
+                </div>
+                <div class="team-info">
+                    <h3 class="team-name">Dennis M. Kato</h3>
+                    <p class="team-position">CEO & Founder</p>
+                    <p class="team-bio">15+ years in tech strategy, passionate about African digital transformation.</p>
                 </div>
             </div>
         </div>
-        <!-- Join Our Team Section End -->
-
-        <!-- Footer Start -->
-        <div class="container-fluid footer bg-dark wow fadeIn" data-wow-delay=".3s">
-            <div class="container pt-5 pb-4">
-                <div class="row g-5">
-                    <div class="col-lg-3 col-md-6">
-                        <a href="{{ url('/') }}">
-                            <img src="{{ asset('img/techsate_logo.png') }}" alt="TechSate Logo" height="40">
-                        </a>
-                        <p class="mt-4 text-light">Providing innovative IT solutions that help businesses grow, secure their data, and succeed in the digital landscape.</p>
-                        <div class="d-flex hightech-link">
-                            <a href="#" class="btn-light nav-fill btn btn-square rounded-circle me-2"><i class="fab fa-facebook-f text-primary"></i></a>
-                            <a href="#" class="btn-light nav-fill btn btn-square rounded-circle me-2"><i class="fab fa-twitter text-primary"></i></a>
-                            <a href="#" class="btn-light nav-fill btn btn-square rounded-circle me-2"><i class="fab fa-instagram text-primary"></i></a>
-                            <a href="#" class="btn-light nav-fill btn btn-square rounded-circle me-0"><i class="fab fa-linkedin-in text-primary"></i></a>
-                        </div>
-                    </div>
-                    <div class="col-lg-3 col-md-6">
-                        <a href="#" class="h3 text-secondary">Quick Links</a>
-                        <div class="mt-4 d-flex flex-column short-link">
-                            <a href="{{ url('/about') }}" class="mb-2 text-white"><i class="fas fa-angle-right text-secondary me-2"></i>About Us</a>
-                            <a href="{{ url('/contact') }}" class="mb-2 text-white"><i class="fas fa-angle-right text-secondary me-2"></i>Contact Us</a>
-                            <a href="{{ url('/services') }}" class="mb-2 text-white"><i class="fas fa-angle-right text-secondary me-2"></i>Our Services</a>
-                            <a href="{{ url('/projects') }}" class="mb-2 text-white"><i class="fas fa-angle-right text-secondary me-2"></i>Our Projects</a>
-                            <a href="{{ url('/blog') }}" class="mb-2 text-white"><i class="fas fa-angle-right text-secondary me-2"></i>Latest Blog</a>
-                        </div>
-                    </div>
-                    <div class="col-lg-3 col-md-6">
-                        <a href="#" class="h3 text-secondary">Support</a>
-                        <div class="mt-4 d-flex flex-column help-link">
-                            <a href="#" class="mb-2 text-white"><i class="fas fa-angle-right text-secondary me-2"></i>Terms Of Use</a>
-                            <a href="#" class="mb-2 text-white"><i class="fas fa-angle-right text-secondary me-2"></i>Privacy Policy</a>
-                            <a href="#" class="mb-2 text-white"><i class="fas fa-angle-right text-secondary me-2"></i>FAQs</a>
-                            <a href="#" class="mb-2 text-white"><i class="fas fa-angle-right text-secondary me-2"></i>Support Center</a>
-                            <a href="#" class="mb-2 text-white"><i class="fas fa-angle-right text-secondary me-2"></i>Contact</a>
-                        </div>
-                    </div>
-                    <div class="col-lg-3 col-md-6">
-                        <a href="#" class="h3 text-secondary">Contact Info</a>
-                        <div class="text-white mt-4 d-flex flex-column contact-link">
-                            <a href="https://maps.app.goo.gl/x2J9h9pijKSzZYG27" target="_blank" class="pb-3 text-light border-bottom border-primary"><i class="fas fa-map-marker-alt text-secondary me-2"></i> Sky City Building @Rooftop, Bwaise, Kampala</a>
-                            <a href="tel:+256702082209" class="py-3 text-light border-bottom border-primary"><i class="fas fa-phone-alt text-secondary me-2"></i> +256 702 082209</a>
-                            <a href="mailto:techsatetechnologies@gmail.com" class="py-3 text-light border-bottom border-primary"><i class="fas fa-envelope text-secondary me-2"></i> techsatetechnologies@gmail.com</a>
-                        </div>
+        
+        <!-- Team Member 2 - CTO -->
+        <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="150">
+            <div class="team-card-premium">
+                <div class="team-img-wrapper">
+                    <img src="https://images.pexels.com/photos/1239291/pexels-photo-1239291.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Ruth Achieng" class="team-img">
+                    <div class="team-social">
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-github"></i></a>
                     </div>
                 </div>
-                <hr class="text-light mt-5 mb-4">
-                <div class="row">
-                    <div class="col-md-6 text-center text-md-start">
-                        <span class="text-light"><a href="{{ url('/') }}" class="text-secondary"><i class="fas fa-copyright text-secondary me-2"></i>TechSate</a>, All rights reserved.</span>
-                    </div>
-                    <div class="col-md-6 text-center text-md-end">
-                        <span class="text-light">Designed By <a href="https://htmlcodex.com" class="text-secondary">HTML Codex</a> | Powered By <a href="{{ url('/') }}" class="text-secondary">TechSate</a></span>
-                    </div>
+                <div class="team-info">
+                    <h3 class="team-name">Ruth Achieng</h3>
+                    <p class="team-position">Chief Technology Officer</p>
+                    <p class="team-bio">AI/ML specialist, ex-Google, leading our technical innovation.</p>
                 </div>
             </div>
         </div>
-        <!-- Footer End -->
+        
+        <!-- Team Member 3 - Head of Security -->
+        <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="200">
+            <div class="team-card-premium">
+                <div class="team-img-wrapper">
+                    <img src="https://images.pexels.com/photos/2379004/pexels-photo-2379004.jpeg?auto=compress&cs=tinysrgb&w=600" alt="James Otim" class="team-img">
+                    <div class="team-social">
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-github"></i></a>
+                    </div>
+                </div>
+                <div class="team-info">
+                    <h3 class="team-name">James O. Otim</h3>
+                    <p class="team-position">Cybersecurity Director</p>
+                    <p class="team-bio">OSCP, CEH certified, protecting enterprises from evolving threats.</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Team Member 4 - Product Head -->
+        <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="250">
+            <div class="team-card-premium">
+                <div class="team-img-wrapper">
+                    <img src="https://images.pexels.com/photos/1181690/pexels-photo-1181690.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Nakato Grace" class="team-img">
+                    <div class="team-social">
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-dribbble"></i></a>
+                    </div>
+                </div>
+                <div class="team-info">
+                    <h3 class="team-name">Nakato Grace</h3>
+                    <p class="team-position">Head of Product</p>
+                    <p class="team-bio">Design visionary, crafting intuitive user experiences.</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Team Member 5 - Lead Engineer -->
+        <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="300">
+            <div class="team-card-premium">
+                <div class="team-img-wrapper">
+                    <img src="https://images.pexels.com/photos/3785428/pexels-photo-3785428.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Samuel Mugisha" class="team-img">
+                    <div class="team-social">
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#"><i class="fab fa-github"></i></a>
+                    </div>
+                </div>
+                <div class="team-info">
+                    <h3 class="team-name">Samuel Mugisha</h3>
+                    <p class="team-position">Lead Full-Stack Architect</p>
+                    <p class="team-bio">10+ years, scalable systems expert, mentor to junior devs.</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Team Member 6 - Digital Marketing Lead -->
+        <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="350">
+            <div class="team-card-premium">
+                <div class="team-img-wrapper">
+                    <img src="https://images.pexels.com/photos/1239288/pexels-photo-1239288.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Beatrice Nanyonga" class="team-img">
+                    <div class="team-social">
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                    </div>
+                </div>
+                <div class="team-info">
+                    <h3 class="team-name">Beatrice Nanyonga</h3>
+                    <p class="team-position">Digital Transformation Lead</p>
+                    <p class="team-bio">Helping businesses navigate digital change with strategic insight.</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Team Member 7 - Cloud Architect -->
+        <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="400">
+            <div class="team-card-premium">
+                <div class="team-img-wrapper">
+                    <img src="https://images.pexels.com/photos/220453/pexels-photo-220453.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Michael Okello" class="team-img">
+                    <div class="team-social">
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#"><i class="fab fa-github"></i></a>
+                    </div>
+                </div>
+                <div class="team-info">
+                    <h3 class="team-name">Michael Okello</h3>
+                    <p class="team-position">Cloud Solutions Architect</p>
+                    <p class="team-bio">AWS certified, expert in scalable cloud infrastructure.</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Team Member 8 - UI/UX Lead -->
+        <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="450">
+            <div class="team-card-premium">
+                <div class="team-img-wrapper">
+                    <img src="https://images.pexels.com/photos/774909/pexels-photo-774909.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Phiona Nambi" class="team-img">
+                    <div class="team-social">
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#"><i class="fab fa-dribbble"></i></a>
+                    </div>
+                </div>
+                <div class="team-info">
+                    <h3 class="team-name">Phiona Nambi</h3>
+                    <p class="team-position">UI/UX Design Lead</p>
+                    <p class="team-bio">Creating beautiful, intuitive interfaces that users love.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
 
-        <!-- Back to Top -->
-        <a href="#" class="btn btn-secondary btn-square rounded-circle back-to-top"><i class="fa fa-arrow-up text-white"></i></a>
+<!-- Core Values Section -->
+<div class="container-fluid bg-light py-5 my-4">
+    <div class="container py-4">
+        <div class="text-center mb-5" data-aos="fade-up">
+            <h5 class="text-primary fw-bold">Our Core Values</h5>
+            <h2 class="display-6 fw-bold">What drives <span class="text-primary">our team</span></h2>
+        </div>
+        <div class="row g-4">
+            <div class="col-md-3 text-center" data-aos="zoom-in">
+                <div class="value-icon mx-auto"><i class="fas fa-lightbulb"></i></div>
+                <h4>Innovation</h4>
+                <p class="text-secondary">Constantly pushing boundaries to find better solutions.</p>
+            </div>
+            <div class="col-md-3 text-center" data-aos="zoom-in" data-aos-delay="100">
+                <div class="value-icon mx-auto"><i class="fas fa-handshake"></i></div>
+                <h4>Integrity</h4>
+                <p class="text-secondary">Honest, transparent, and ethical in all we do.</p>
+            </div>
+            <div class="col-md-3 text-center" data-aos="zoom-in" data-aos-delay="200">
+                <div class="value-icon mx-auto"><i class="fas fa-users"></i></div>
+                <h4>Collaboration</h4>
+                <p class="text-secondary">Working together to achieve amazing results.</p>
+            </div>
+            <div class="col-md-3 text-center" data-aos="zoom-in" data-aos-delay="300">
+                <div class="value-icon mx-auto"><i class="fas fa-chart-line"></i></div>
+                <h4>Excellence</h4>
+                <p class="text-secondary">Delivering quality that exceeds expectations.</p>
+            </div>
+        </div>
+    </div>
+</div>
 
-        <!-- JavaScript Libraries -->
-        <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.4/jquery.min.js"></script>
-        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
-        <script src="{{ asset('lib/wow/wow.min.js') }}"></script>
-        <script src="{{ asset('lib/easing/easing.min.js') }}"></script>
-        <script src="{{ asset('lib/waypoints/waypoints.min.js') }}"></script>
-        <script src="{{ asset('lib/owlcarousel/owl.carousel.min.js') }}"></script>
+<!-- Join CTA -->
+<div class="container my-5" data-aos="zoom-in">
+    <div class="bg-primary text-white p-5 rounded-5 text-center" style="background: linear-gradient(135deg, #0A66FF, #004ecc);">
+        <h2 class="display-6 fw-bold">Want to join our team?</h2>
+        <p class="fs-4 mt-2 opacity-90">We're always looking for talented individuals who share our passion for technology.</p>
+        <a href="#" class="btn btn-light text-primary rounded-pill px-5 py-3 mt-3 fw-bold"><i class="fas fa-briefcase me-2"></i> View Open Positions</a>
+    </div>
+</div>
 
-        <!-- Template Javascript -->
-        <script src="{{ asset('js/main.js') }}"></script>
-    </body>
+<!-- Footer -->
+<footer class="bg-dark text-white pt-5 pb-4 mt-5">
+    <div class="container">
+        <div class="row gy-4">
+            <div class="col-md-4">
+                <img src="img/techsate_logo.png" alt="TechSate" height="45" class="mb-3 bg-white rounded p-1">
+                <p>Delivering future-proof IT solutions that empower African enterprises to lead globally.</p>
+                <div class="social-icons">
+                    <a href="#" class="text-white me-3 fs-5"><i class="fab fa-linkedin"></i></a>
+                    <a href="#" class="text-white me-3 fs-5"><i class="fab fa-twitter"></i></a>
+                    <a href="#" class="text-white fs-5"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+            <div class="col-md-2">
+                <h5>Explore</h5>
+                <ul class="list-unstyled">
+                    <li><a href="#" class="text-white-50 text-decoration-none">About</a></li>
+                    <li><a href="#" class="text-white-50 text-decoration-none">Services</a></li>
+                    <li><a href="#" class="text-white-50 text-decoration-none">Projects</a></li>
+                </ul>
+            </div>
+            <div class="col-md-3">
+                <h5>Contact</h5>
+                <p class="text-white-50"><i class="fas fa-map-marker-alt me-2"></i> Sky City Building, Kampala</p>
+                <p class="text-white-50"><i class="fas fa-phone-alt me-2"></i> +256 702 082209</p>
+                <p class="text-white-50"><i class="fas fa-envelope me-2"></i> careers@techsate.com</p>
+            </div>
+            <div class="col-md-3">
+                <h5>Follow Us</h5>
+                <p class="text-white-50">Stay updated on social media for daily tech tips and career opportunities.</p>
+            </div>
+        </div>
+        <hr class="mt-4">
+        <div class="text-center text-white-50 small">© 2025 TechSate — Innovation Architects. All rights reserved. Proudly African.</div>
+    </div>
+</footer>
 
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+    AOS.init({ duration: 800, once: true, offset: 60 });
+    
+    const counters = document.querySelectorAll('.counter-up');
+    const startCounters = () => {
+        counters.forEach(counter => {
+            const target = parseInt(counter.getAttribute('data-target'));
+            let current = 0;
+            const increment = target / 55;
+            const update = () => {
+                current += increment;
+                if(current < target) {
+                    counter.innerText = Math.floor(current);
+                    requestAnimationFrame(update);
+                } else {
+                    counter.innerText = target;
+                }
+            };
+            update();
+        });
+    };
+    const statsObs = new IntersectionObserver((entries) => {
+        if(entries[0].isIntersecting) {
+            startCounters();
+            statsObs.disconnect();
+        }
+    }, { threshold: 0.3 });
+    const statsPanel = document.querySelector('.stats-panel-team');
+    if(statsPanel) statsObs.observe(statsPanel);
+    
+    window.addEventListener('load', () => {
+        const spinner = document.getElementById('spinner');
+        if(spinner) spinner.style.display = 'none';
+    });
+</script>
+</body>
 </html>

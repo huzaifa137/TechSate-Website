@@ -12,13 +12,14 @@ return new class extends Migration
             $table->id();
             $table->string('name');
             $table->string('email');
-            $table->string('phone')->nullable();
-            $table->string('subject');
+            $table->string('subject')->nullable();
             $table->text('message');
-            $table->enum('status', ['New', 'Read', 'Replied', 'Archived'])->default('New');
+            $table->enum('status', ['New', 'Read', 'Replied'])->default('New');
             $table->text('admin_reply')->nullable();
             $table->timestamp('replied_at')->nullable();
-            $table->foreignId('replied_by')->nullable()->constrained('users');
+            $table->unsignedBigInteger('replied_by')->nullable();
+            $table->string('ip_address')->nullable();
+            $table->text('user_agent')->nullable();
             $table->timestamps();
         });
     }

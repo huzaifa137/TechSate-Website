@@ -1,383 +1,623 @@
 <!DOCTYPE html>
 <html lang="en">
-
-    <head>
-        <meta charset="utf-8">
-        <title>TechSate - Our Projects | IT Solutions Limited</title>
-        <meta content="width=device-width, initial-scale=1.0" name="viewport">
-        <meta content="TechSate portfolio projects web development cybersecurity e-commerce mobile apps digital marketing Kampala Uganda" name="keywords">
-        <meta content="Explore our completed projects including e-commerce platforms, banking security systems, mobile apps, and custom software solutions delivered to satisfied clients." name="description">
-
-        <!-- Google Web Fonts -->
-        <link rel="preconnect" href="https://fonts.googleapis.com">
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Saira:wght@500;600;700&display=swap" rel="stylesheet"> 
-
-        <!-- Icon Font Stylesheet -->
-        <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
-        <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.4.1/font/bootstrap-icons.css" rel="stylesheet">
-
-        <!-- Libraries Stylesheet -->
-        <link href="{{ asset('lib/animate/animate.min.css') }}" rel="stylesheet">
-        <link href="{{ asset('lib/owlcarousel/assets/owl.carousel.min.css') }}" rel="stylesheet">
-
-        <!-- Customized Bootstrap Stylesheet -->
-        <link href="{{ asset('css/bootstrap.min.css') }}" rel="stylesheet">
-
-        <!-- Template Stylesheet -->
-        <link href="{{ asset('css/style.css') }}" rel="stylesheet">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>TechSate - Our Portfolio | Success Stories & Projects</title>
+    <meta name="description" content="Explore TechSate's portfolio of successful IT projects: e-commerce platforms, cybersecurity systems, mobile apps, AI solutions & digital transformations across Africa.">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+            background: #ffffff;
+        }
+        :root {
+            --tech-blue: #0A66FF;
+            --dark-navy: #0A2540;
+            --cyan-accent: #00C2FF;
+            --grad-primary: linear-gradient(135deg, #0A66FF 0%, #0052CC 100%);
+        }
         
-        <!-- Favicon -->
-        <link rel="icon" type="image/png" href="{{ asset('img/techsate_logo.png') }}">
-        <link rel="shortcut icon" href="{{ asset('img/techsate_logo.png') }}">
+        /* Modern Navbar Glass */
+        .navbar-glass {
+            background: rgba(255,255,255,0.96);
+            backdrop-filter: blur(16px);
+            box-shadow: 0 4px 30px rgba(0,0,0,0.02);
+            padding: 0.9rem 0;
+            transition: all 0.3s ease;
+        }
+        .nav-link {
+            font-weight: 600;
+            color: #1e293b !important;
+            margin: 0 0.5rem;
+            position: relative;
+        }
+        .nav-link.active {
+            color: var(--tech-blue) !important;
+        }
+        .nav-link.active::after {
+            content: '';
+            position: absolute;
+            bottom: -6px;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: var(--tech-blue);
+            border-radius: 4px;
+        }
+        .btn-outline-glow {
+            border: 1.5px solid var(--tech-blue);
+            background: transparent;
+            border-radius: 40px;
+            padding: 8px 26px;
+            font-weight: 600;
+            transition: 0.2s;
+        }
+        .btn-outline-glow:hover {
+            background: var(--tech-blue);
+            color: white;
+            box-shadow: 0 6px 14px rgba(10,102,255,0.3);
+        }
+        
+        /* Hero Portfolio Section */
+        .hero-portfolio {
+            position: relative;
+            min-height: 85vh;
+            display: flex;
+            align-items: center;
+            background: radial-gradient(circle at 80% 20%, #f0f6ff, #e8f0fe);
+            overflow: hidden;
+        }
+        .hero-badge {
+            background: rgba(10,102,255,0.12);
+            backdrop-filter: blur(4px);
+            padding: 6px 20px;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: var(--tech-blue);
+            display: inline-block;
+            margin-bottom: 1.2rem;
+        }
+        .display-hero {
+            font-size: 4rem;
+            font-weight: 800;
+            line-height: 1.2;
+            background: linear-gradient(135deg, #0A2540, #0A66FF);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        
+        /* Stats Panel */
+        .stats-panel-projects {
+            background: white;
+            border-radius: 50px;
+            box-shadow: 0 35px 55px -20px rgba(0,0,0,0.12);
+            margin-top: -60px;
+            position: relative;
+            z-index: 20;
+            padding: 1.5rem 1rem;
+        }
+        .stat-modern {
+            text-align: center;
+            border-right: 1px solid rgba(0,0,0,0.05);
+        }
+        .stat-modern:last-child { border-right: none; }
+        .stat-number-lg {
+            font-size: 52px;
+            font-weight: 800;
+            background: linear-gradient(145deg, #0A66FF, #00A3FF);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        
+        /* Project Card Premium - Image hover overlay */
+        .project-card-premium {
+            background: white;
+            border-radius: 32px;
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+            box-shadow: 0 10px 25px -8px rgba(0,0,0,0.05);
+            height: 100%;
+        }
+        .project-card-premium:hover {
+            transform: translateY(-12px);
+            box-shadow: 0 30px 40px -18px rgba(10,102,255,0.25);
+        }
+        .project-img-wrapper {
+            position: relative;
+            overflow: hidden;
+            height: 260px;
+        }
+        .project-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+        .project-card-premium:hover .project-img {
+            transform: scale(1.07);
+        }
+        .project-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(0deg, rgba(10,102,255,0.9) 0%, rgba(0,0,0,0.3) 100%);
+            opacity: 0;
+            transition: opacity 0.4s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .project-card-premium:hover .project-overlay {
+            opacity: 1;
+        }
+        .project-category {
+            display: inline-block;
+            background: rgba(255,255,255,0.2);
+            backdrop-filter: blur(8px);
+            padding: 5px 16px;
+            border-radius: 40px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: white;
+        }
+        .project-stats {
+            border-top: 1px solid #eff3f8;
+            padding-top: 1rem;
+            margin-top: 0.5rem;
+        }
+        
+        /* Showcase Carousel (slidable picture animations) */
+        .showcase-carousel {
+            border-radius: 40px;
+            overflow: hidden;
+            box-shadow: 0 35px 45px -25px rgba(0,0,0,0.2);
+        }
+        .carousel-project-item {
+            height: 480px;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+        .carousel-caption-glass {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(0deg, rgba(0,0,0,0.75), transparent);
+            padding: 2rem;
+            text-align: left;
+            color: white;
+        }
+        
+        /* Filter Buttons */
+        .filter-btn {
+            background: transparent;
+            border: 1px solid #e2e8f0;
+            padding: 8px 24px;
+            border-radius: 50px;
+            font-weight: 500;
+            transition: all 0.2s;
+            margin: 0 5px;
+        }
+        .filter-btn.active, .filter-btn:hover {
+            background: var(--tech-blue);
+            border-color: var(--tech-blue);
+            color: white;
+        }
+        
+        @media (max-width: 768px) {
+            .display-hero { font-size: 2.5rem; }
+            .stat-number-lg { font-size: 36px; }
+            .stat-modern { border-right: none; border-bottom: 1px solid #f0f0f0; padding: 1rem; }
+            .stat-modern:last-child { border-bottom: none; }
+            .carousel-project-item { height: 320px; }
+        }
+        
+        .btn-primary-round {
+            background: var(--tech-blue);
+            border-radius: 50px;
+            padding: 14px 36px;
+            font-weight: 600;
+            border: none;
+            color: white;
+        }
+        .btn-primary-round:hover {
+            background: #0A58CA;
+            transform: translateY(-2px);
+            box-shadow: 0 12px 22px -8px rgba(10,102,255,0.5);
+        }
+    </style>
+</head>
+<body>
 
-        <!-- Custom Color Override - Blue Theme -->
-        <style>
-            .bg-secondary {
-                background-color: #0066FF !important;
-            }
-            .text-secondary {
-                color: #0066FF !important;
-            }
-            .btn-secondary {
-                background-color: #0066FF !important;
-                border-color: #0066FF !important;
-            }
-            .btn-secondary:hover {
-                background-color: #0052CC !important;
-                border-color: #0052CC !important;
-            }
-            .border-secondary {
-                border-color: #0066FF !important;
-            }
-            .carousel-indicators [data-bs-target] {
-                background-color: #0066FF;
-            }
-            .dropdown-item.active, .dropdown-item:active {
-                background-color: #0066FF;
-            }
-        </style>
-    </head>
-
-    <body>
-        <!-- Spinner Start -->
-        <div id="spinner" class="show position-fixed translate-middle w-100 vh-100 top-50 start-50 d-flex align-items-center justify-content-center">
-            <div class="spinner-grow text-primary" role="status"></div>
+<!-- Modern Navbar -->
+<nav class="navbar navbar-expand-lg navbar-glass fixed-top">
+    <div class="container">
+        <a class="navbar-brand" href="#">
+            <img src="img/techsate_logo.png" alt="TechSate" height="48">
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="mainNav">
+            <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+                <li class="nav-item"><a class="nav-link" href="#">Home</a></li>
+                <li class="nav-item"><a class="nav-link" href="#">About</a></li>
+                <li class="nav-item"><a class="nav-link" href="#">Services</a></li>
+                <li class="nav-item"><a class="nav-link active" href="#">Projects</a></li>
+                <li class="nav-item"><a class="nav-link" href="#">Team</a></li>
+                <li class="nav-item"><a class="nav-link" href="#">Contact</a></li>
+            </ul>
+            <div class="d-flex">
+                <a href="#" class="btn-outline-glow"><i class="fas fa-headset me-2"></i>24/7 Support</a>
+            </div>
         </div>
-        <!-- Spinner End -->
+    </div>
+</nav>
 
-        <!-- Topbar Start -->
-        <div class="container-fluid bg-dark py-2 d-none d-md-flex">
-            <div class="container">
-                <div class="d-flex justify-content-between topbar">
-                    <div class="top-info">
-                        <small class="me-3 text-white-50"><a href="#"><i class="fas fa-map-marker-alt me-2 text-secondary"></i></a>Sky City Building @Rooftop, Bwaise, Kampala</small>
-                        <small class="me-3 text-white-50"><a href="#"><i class="fas fa-envelope me-2 text-secondary"></i></a>techsatetechnologies@gmail.com</small>
-                    </div>
-                    <div id="note" class="text-secondary d-none d-xl-flex"><small>Note : 24/7 Technical Support Available</small></div>
-                    <div class="top-link">
-                        <a href="#" class="bg-light nav-fill btn btn-sm-square rounded-circle"><i class="fab fa-facebook-f text-primary"></i></a>
-                        <a href="#" class="bg-light nav-fill btn btn-sm-square rounded-circle"><i class="fab fa-twitter text-primary"></i></a>
-                        <a href="#" class="bg-light nav-fill btn btn-sm-square rounded-circle"><i class="fab fa-instagram text-primary"></i></a>
-                        <a href="#" class="bg-light nav-fill btn btn-sm-square rounded-circle me-0"><i class="fab fa-linkedin-in text-primary"></i></a>
+<!-- Hero Section with Slidable Background Animation -->
+<section class="hero-portfolio pt-5 mt-4">
+    <div class="container position-relative">
+        <div class="row align-items-center">
+            <div class="col-lg-7" data-aos="fade-right">
+                <span class="hero-badge"><i class="fas fa-star-of-life me-1"></i> Success Stories</span>
+                <h1 class="display-hero mb-4">Transforming <span style="color:var(--tech-blue);">visions</span> into measurable <span style="color:var(--tech-blue);">impact</span></h1>
+                <p class="fs-4 text-secondary mb-4">Explore our portfolio of 247+ successful projects — from AI-powered platforms to enterprise cybersecurity.</p>
+                <div class="d-flex gap-3 flex-wrap">
+                    <a href="#" class="btn-primary-round"><i class="fas fa-chart-line me-2"></i> View All Work</a>
+                    <a href="#" class="btn btn-outline-secondary rounded-pill px-4 py-2 border-2">Start a project →</a>
+                </div>
+            </div>
+            <div class="col-lg-5 mt-4 mt-lg-0" data-aos="fade-left">
+                <div class="showcase-carousel">
+                    <div id="projectsHeroSlider" class="carousel slide carousel-fade" data-bs-ride="carousel">
+                        <div class="carousel-inner rounded-4">
+                            <div class="carousel-item active">
+                                <div class="carousel-project-item" style="background-image: linear-gradient(0deg, rgba(0,0,0,0.3), rgba(0,0,0,0.1)), url('https://images.pexels.com/photos/3184416/pexels-photo-3184416.jpeg?auto=compress&cs=tinysrgb&w=800');">
+                                    <div class="carousel-caption-glass"><i class="fas fa-shopping-cart me-2"></i> E-commerce platform for 500k+ users</div>
+                                </div>
+                            </div>
+                            <div class="carousel-item">
+                                <div class="carousel-project-item" style="background-image: linear-gradient(0deg, rgba(0,0,0,0.3), rgba(0,0,0,0.1)), url('https://images.pexels.com/photos/1181533/pexels-photo-1181533.jpeg?auto=compress&cs=tinysrgb&w=800');">
+                                    <div class="carousel-caption-glass"><i class="fas fa-shield-alt me-2"></i> Banking security system (ISO certified)</div>
+                                </div>
+                            </div>
+                            <div class="carousel-item">
+                                <div class="carousel-project-item" style="background-image: linear-gradient(0deg, rgba(0,0,0,0.3), rgba(0,0,0,0.1)), url('https://images.pexels.com/photos/3861964/pexels-photo-3861964.jpeg?auto=compress&cs=tinysrgb&w=800');">
+                                    <div class="carousel-caption-glass"><i class="fas fa-mobile-alt me-2"></i> Mobile banking app with AI insights</div>
+                                </div>
+                            </div>
+                        </div>
+                        <button class="carousel-control-prev" type="button" data-bs-target="#projectsHeroSlider" data-bs-slide="prev">
+                            <span class="carousel-control-prev-icon bg-dark rounded-circle p-2" aria-hidden="true"></span>
+                        </button>
+                        <button class="carousel-control-next" type="button" data-bs-target="#projectsHeroSlider" data-bs-slide="next">
+                            <span class="carousel-control-next-icon bg-dark rounded-circle p-2" aria-hidden="true"></span>
+                        </button>
                     </div>
                 </div>
             </div>
         </div>
-        <!-- Topbar End -->
+    </div>
+</section>
 
-        <!-- Navbar Start -->
-        <div class="container-fluid bg-primary">
-            <div class="container">
-                <nav class="navbar navbar-dark navbar-expand-lg py-0">
-                    <a href="{{ url('/') }}" class="navbar-brand">
-                        <img src="{{ asset('img/techsate_logo.png') }}" alt="TechSate Logo" height="50">
-                    </a>
-                    <button type="button" class="navbar-toggler me-0" data-bs-toggle="collapse" data-bs-target="#navbarCollapse">
-                        <span class="navbar-toggler-icon"></span>
-                    </button>
-                    <div class="collapse navbar-collapse bg-transparent" id="navbarCollapse">
-                        <div class="navbar-nav ms-auto mx-xl-auto p-0">
-                            <a href="{{ url('/') }}" class="nav-item nav-link">Home</a>
-                            <a href="{{ url('/about') }}" class="nav-item nav-link">About</a>
-                            <a href="{{ url('/services') }}" class="nav-item nav-link">Services</a>
-                            <a href="{{ url('/projects') }}" class="nav-item nav-link active">Projects</a>
-                            <div class="nav-item dropdown">
-                                <a href="#" class="nav-link dropdown-toggle" data-bs-toggle="dropdown">Pages</a>
-                                <div class="dropdown-menu rounded">
-                                    <a href="{{ url('/blog') }}" class="dropdown-item">Our Blog</a>
-                                    <a href="{{ url('/team') }}" class="dropdown-item">Our Team</a>
-                                    <a href="{{ url('/testimonial') }}" class="dropdown-item">Testimonial</a>
-                                    <a href="{{ url('/404') }}" class="dropdown-item">404 Page</a>
-                                </div>
-                            </div>
-                            <a href="{{ url('/contact') }}" class="nav-item nav-link">Contact</a>
-                        </div>
-                    </div>
-                    <div class="d-none d-xl-flex flex-shirink-0">
-                        <div id="phone-tada" class="d-flex align-items-center justify-content-center me-4">
-                            <a href="tel:+256702082209" class="position-relative animated tada infinite">
-                                <i class="fa fa-phone-alt text-white fa-2x"></i>
-                                <div class="position-absolute" style="top: -7px; left: 20px;">
-                                    <span><i class="fa fa-comment-dots text-secondary"></i></span>
-                                </div>
-                            </a>
-                        </div>
-                        <div class="d-flex flex-column pe-4 border-end">
-                            <span class="text-white-50">Have any questions?</span>
-                            <span class="text-secondary">Call: +256 702 082209</span>
-                        </div>
-                        <div class="d-flex align-items-center justify-content-center ms-4 ">
-                            <a href="#"><i class="bi bi-search text-white fa-2x"></i> </a>
-                        </div>
-                    </div>
-                </nav>
+<!-- Stats Section Floating -->
+<div class="container position-relative" style="z-index: 20;">
+    <div class="stats-panel-projects" data-aos="fade-up">
+        <div class="row g-0">
+            <div class="col-md-3 col-6 stat-modern py-3">
+                <div><i class="fas fa-smile fa-2x text-primary mb-2"></i></div>
+                <div class="stat-number-lg"><span class="counter-up" data-target="138">0</span>+</div>
+                <p class="fw-semibold mt-1">Happy Clients</p>
+                <small class="text-muted">global reach</small>
+            </div>
+            <div class="col-md-3 col-6 stat-modern py-3">
+                <div><i class="fas fa-code-branch fa-2x text-primary mb-2"></i></div>
+                <div class="stat-number-lg"><span class="counter-up" data-target="247">0</span>+</div>
+                <p class="fw-semibold mt-1">Projects Delivered</p>
+                <small class="text-muted">on time & within budget</small>
+            </div>
+            <div class="col-md-3 col-6 stat-modern py-3">
+                <div><i class="fas fa-trophy fa-2x text-primary mb-2"></i></div>
+                <div class="stat-number-lg"><span class="counter-up" data-target="98">0</span>%</div>
+                <p class="fw-semibold mt-1">Success Rate</p>
+                <small class="text-muted">client satisfaction</small>
+            </div>
+            <div class="col-md-3 col-6 stat-modern py-3">
+                <div><i class="fas fa-calendar-week fa-2x text-primary mb-2"></i></div>
+                <div class="stat-number-lg">8<span style="font-size: 1.8rem;">+</span></div>
+                <p class="fw-semibold mt-1">Years Excellence</p>
+                <small class="text-muted">industry leaders</small>
             </div>
         </div>
-        <!-- Navbar End -->
+    </div>
+</div>
 
-        <!-- Page Header Start -->
-        <div class="container-fluid page-header py-5">
-            <div class="container text-center py-5">
-                <h1 class="display-2 text-white mb-4 animated slideInDown">Our Projects</h1>
-                <nav aria-label="breadcrumb animated slideInDown">
-                    <ol class="breadcrumb justify-content-center mb-0">
-                        <li class="breadcrumb-item"><a href="{{ url('/') }}">Home</a></li>
-                        <li class="breadcrumb-item"><a href="#">Pages</a></li>
-                        <li class="breadcrumb-item active" aria-current="page">Projects</li>
-                    </ol>
-                </nav>
-            </div>
-        </div>
-        <!-- Page Header End -->
-
-        <!-- Fact Start -->
-        <div class="container-fluid bg-secondary py-5">
-            <div class="container">
-                <div class="row">
-                    <div class="col-lg-3 wow fadeIn" data-wow-delay=".1s">
-                        <div class="d-flex counter">
-                            <h1 class="me-3 text-primary counter-value">99</h1>
-                            <h5 class="text-white mt-1">Happy Clients Worldwide</h5>
-                        </div>
+<!-- Filterable Portfolio Grid (Real projects with authentic visuals) -->
+<div class="container py-5 my-4">
+    <div class="text-center mb-5" data-aos="fade-up">
+        <span class="badge bg-primary bg-opacity-10 text-primary px-4 py-2 rounded-pill"><i class="fas fa-folder-open me-1"></i> Featured Work</span>
+        <h2 class="display-5 fw-bold mt-3">Innovation in <span class="text-primary">Action</span></h2>
+        <p class="fs-5 text-secondary mx-auto" style="max-width: 680px;">Real solutions, real results — see how we've helped businesses scale with technology.</p>
+    </div>
+    
+    <!-- Filter Tabs (interactive) -->
+    <div class="d-flex flex-wrap justify-content-center gap-2 mb-5" data-aos="fade-up">
+        <button class="filter-btn active" data-filter="all">All Projects</button>
+        <button class="filter-btn" data-filter="web">Web Dev</button>
+        <button class="filter-btn" data-filter="cyber">Cybersecurity</button>
+        <button class="filter-btn" data-filter="mobile">Mobile Apps</button>
+        <button class="filter-btn" data-filter="ai">AI & Analytics</button>
+    </div>
+    
+    <div class="row g-4" id="projectsGrid">
+        <!-- Project 1 - Web Dev -->
+        <div class="col-lg-4 col-md-6 project-item-card" data-category="web" data-aos="fade-up" data-aos-delay="100">
+            <div class="project-card-premium">
+                <div class="project-img-wrapper">
+                    <img src="https://images.pexels.com/photos/1181263/pexels-photo-1181263.jpeg?auto=compress&cs=tinysrgb&w=600" alt="E-Commerce Platform" class="project-img">
+                    <div class="project-overlay">
+                        <span class="project-category"><i class="fas fa-external-link-alt me-1"></i> View Case Study</span>
                     </div>
-                    <div class="col-lg-3 wow fadeIn" data-wow-delay=".3s">
-                        <div class="d-flex counter">
-                            <h1 class="me-3 text-primary counter-value">25</h1>
-                            <h5 class="text-white mt-1">Projects Completed</h5>
-                        </div>
+                </div>
+                <div class="p-4">
+                    <div class="d-flex justify-content-between align-items-start">
+                        <div><span class="badge bg-primary bg-opacity-15 text-primary">Web Development</span></div>
+                        <i class="fas fa-arrow-right text-primary opacity-50"></i>
                     </div>
-                    <div class="col-lg-3 wow fadeIn" data-wow-delay=".5s">
-                        <div class="d-flex counter">
-                            <h1 class="me-3 text-primary counter-value">120</h1>
-                            <h5 class="text-white mt-1">Satisfied Customers</h5>
-                        </div>
-                    </div>
-                    <div class="col-lg-3 wow fadeIn" data-wow-delay=".7s">
-                        <div class="d-flex counter">
-                            <h1 class="me-3 text-primary counter-value">5</h1>
-                            <h5 class="text-white mt-1">5-Star Ratings</h5>
-                        </div>
+                    <h4 class="fw-bold mt-3">AfriMart E‑commerce Hub</h4>
+                    <p class="text-secondary">Multi-vendor marketplace with 150k+ products, real-time inventory & payment gateway integration.</p>
+                    <div class="project-stats d-flex justify-content-between">
+                        <small><i class="fas fa-chart-line text-primary me-1"></i> 240% revenue growth</small>
+                        <small><i class="fas fa-users text-primary me-1"></i> 50k+ active users</small>
                     </div>
                 </div>
             </div>
         </div>
-        <!-- Fact End -->
-
-        <!-- Project Start -->
-        <div class="container-fluid project py-5 my-5">
-            <div class="container py-5">
-                <div class="text-center mx-auto pb-5 wow fadeIn" data-wow-delay=".3s" style="max-width: 600px;">
-                    <h5 class="text-primary">Our Portfolio</h5>
-                    <h1>Our Recently Completed Projects</h1>
-                    <p class="mt-3">Explore some of our successful projects that have helped businesses grow and thrive in the digital landscape.</p>
-                </div>
-                <div class="row g-5">
-                    <!-- Project 1 -->
-                    <div class="col-md-6 col-lg-4 wow fadeIn" data-wow-delay=".3s">
-                        <div class="project-item">
-                            <div class="project-img">
-                                <img src="{{ asset('img/project-1.jpg') }}" class="img-fluid w-100 rounded" alt="E-Commerce Platform">
-                                <div class="project-content">
-                                    <a href="#" class="text-center">
-                                        <h4 class="text-secondary">E-Commerce Platform</h4>
-                                        <p class="m-0 text-white">Web Development</p>
-                                    </a>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <!-- Project 2 -->
-                    <div class="col-md-6 col-lg-4 wow fadeIn" data-wow-delay=".5s">
-                        <div class="project-item">
-                            <div class="project-img">
-                                <img src="{{ asset('img/project-2.jpg') }}" class="img-fluid w-100 rounded" alt="Banking Security System">
-                                <div class="project-content">
-                                    <a href="#" class="text-center">
-                                        <h4 class="text-secondary">Banking Security System</h4>
-                                        <p class="m-0 text-white">Cybersecurity</p>
-                                    </a>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <!-- Project 3 -->
-                    <div class="col-md-6 col-lg-4 wow fadeIn" data-wow-delay=".7s">
-                        <div class="project-item">
-                            <div class="project-img">
-                                <img src="{{ asset('img/project-3.jpg') }}" class="img-fluid w-100 rounded" alt="Mobile Banking App">
-                                <div class="project-content">
-                                    <a href="#" class="text-center">
-                                        <h4 class="text-secondary">Mobile Banking App</h4>
-                                        <p class="m-0 text-white">Mobile Development</p>
-                                    </a>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <!-- Project 4 -->
-                    <div class="col-md-6 col-lg-4 wow fadeIn" data-wow-delay=".3s">
-                        <div class="project-item">
-                            <div class="project-img">
-                                <img src="{{ asset('img/project-4.jpg') }}" class="img-fluid w-100 rounded" alt="Healthcare Portal">
-                                <div class="project-content">
-                                    <a href="#" class="text-center">
-                                        <h4 class="text-secondary">MediCare Portal</h4>
-                                        <p class="m-0 text-white">Web Application</p>
-                                    </a>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <!-- Project 5 -->
-                    <div class="col-md-6 col-lg-4 wow fadeIn" data-wow-delay=".5s">
-                        <div class="project-item">
-                            <div class="project-img">
-                                <img src="{{ asset('img/project-5.jpg') }}" class="img-fluid w-100 rounded" alt="SEO Campaign">
-                                <div class="project-content">
-                                    <a href="#" class="text-center">
-                                        <h4 class="text-secondary">SEO Campaign</h4>
-                                        <p class="m-0 text-white">Digital Marketing</p>
-                                    </a>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <!-- Project 6 -->
-                    <div class="col-md-6 col-lg-4 wow fadeIn" data-wow-delay=".7s">
-                        <div class="project-item">
-                            <div class="project-img">
-                                <img src="{{ asset('img/project-6.jpg') }}" class="img-fluid w-100 rounded" alt="CRM Software">
-                                <div class="project-content">
-                                    <a href="#" class="text-center">
-                                        <h4 class="text-secondary">CRM Software</h4>
-                                        <p class="m-0 text-white">Custom Development</p>
-                                    </a>
-                                </div>
-                            </div>
-                        </div>
+        
+        <!-- Project 2 - Cybersecurity -->
+        <div class="col-lg-4 col-md-6 project-item-card" data-category="cyber" data-aos="fade-up" data-aos-delay="150">
+            <div class="project-card-premium">
+                <div class="project-img-wrapper">
+                    <img src="https://images.pexels.com/photos/5380642/pexels-photo-5380642.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Banking Security" class="project-img">
+                    <div class="project-overlay">
+                        <span class="project-category"><i class="fas fa-shield-alt me-1"></i> Security Audit</span>
                     </div>
                 </div>
-                
-                <!-- View More Projects Button -->
-                <div class="row mt-5">
-                    <div class="col-12 text-center">
-                        <a href="{{ url('/contact') }}" class="btn btn-primary rounded-pill py-3 px-5">
-                            <i class="fas fa-briefcase me-2"></i> Discuss Your Project
-                        </a>
+                <div class="p-4">
+                    <div><span class="badge bg-danger bg-opacity-15 text-danger">Cybersecurity</span></div>
+                    <h4 class="fw-bold mt-3">Zenith Bank Security Operations Center</h4>
+                    <p class="text-secondary">24/7 threat monitoring, penetration testing & ISO 27001 compliance implementation.</p>
+                    <div class="project-stats d-flex justify-content-between">
+                        <small><i class="fas fa-shield-alt text-primary me-1"></i> 99.99% threat blocked</small>
+                        <small><i class="fas fa-check-circle text-primary me-1"></i> Zero breaches in 18 months</small>
                     </div>
                 </div>
             </div>
         </div>
-        <!-- Project End -->
-
-        <!-- CTA Section Start -->
-        <div class="container-fluid bg-primary py-5 mb-5">
-            <div class="container py-5">
-                <div class="row justify-content-center text-center">
-                    <div class="col-lg-8 wow fadeIn" data-wow-delay=".3s">
-                        <h3 class="text-white mb-3">Ready to Start Your Next Project?</h3>
-                        <p class="text-white-50 mb-4">Let us help you bring your ideas to life with our expert IT solutions.</p>
-                        <a href="{{ url('/contact') }}" class="btn btn-secondary rounded-pill py-3 px-5">
-                            <i class="fas fa-handshake me-2"></i> Get a Free Quote
-                        </a>
+        
+        <!-- Project 3 - Mobile App -->
+        <div class="col-lg-4 col-md-6 project-item-card" data-category="mobile" data-aos="fade-up" data-aos-delay="200">
+            <div class="project-card-premium">
+                <div class="project-img-wrapper">
+                    <img src="https://images.pexels.com/photos/1092644/pexels-photo-1092644.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Mobile Banking" class="project-img">
+                    <div class="project-overlay">
+                        <span class="project-category"><i class="fas fa-mobile-alt me-1"></i> Mobile App</span>
+                    </div>
+                </div>
+                <div class="p-4">
+                    <div><span class="badge bg-success bg-opacity-15 text-success">Mobile Development</span></div>
+                    <h4 class="fw-bold mt-3">Fintech Lite App</h4>
+                    <p class="text-secondary">Cross-platform banking app with biometric auth, real-time transactions & AI spending insights.</p>
+                    <div class="project-stats d-flex justify-content-between">
+                        <small><i class="fas fa-download text-primary me-1"></i> 500k+ downloads</small>
+                        <small><i class="fas fa-star text-primary me-1"></i> 4.9 App Store rating</small>
                     </div>
                 </div>
             </div>
         </div>
-        <!-- CTA Section End -->
-
-        <!-- Footer Start -->
-        <div class="container-fluid footer bg-dark wow fadeIn" data-wow-delay=".3s">
-            <div class="container pt-5 pb-4">
-                <div class="row g-5">
-                    <div class="col-lg-3 col-md-6">
-                        <a href="{{ url('/') }}">
-                            <img src="{{ asset('img/techsate_logo.png') }}" alt="TechSate Logo" height="40">
-                        </a>
-                        <p class="mt-4 text-light">Providing innovative IT solutions that help businesses grow, secure their data, and succeed in the digital landscape.</p>
-                        <div class="d-flex hightech-link">
-                            <a href="#" class="btn-light nav-fill btn btn-square rounded-circle me-2"><i class="fab fa-facebook-f text-primary"></i></a>
-                            <a href="#" class="btn-light nav-fill btn btn-square rounded-circle me-2"><i class="fab fa-twitter text-primary"></i></a>
-                            <a href="#" class="btn-light nav-fill btn btn-square rounded-circle me-2"><i class="fab fa-instagram text-primary"></i></a>
-                            <a href="#" class="btn-light nav-fill btn btn-square rounded-circle me-0"><i class="fab fa-linkedin-in text-primary"></i></a>
-                        </div>
-                    </div>
-                    <div class="col-lg-3 col-md-6">
-                        <a href="#" class="h3 text-secondary">Quick Links</a>
-                        <div class="mt-4 d-flex flex-column short-link">
-                            <a href="{{ url('/about') }}" class="mb-2 text-white"><i class="fas fa-angle-right text-secondary me-2"></i>About Us</a>
-                            <a href="{{ url('/contact') }}" class="mb-2 text-white"><i class="fas fa-angle-right text-secondary me-2"></i>Contact Us</a>
-                            <a href="{{ url('/services') }}" class="mb-2 text-white"><i class="fas fa-angle-right text-secondary me-2"></i>Our Services</a>
-                            <a href="{{ url('/projects') }}" class="mb-2 text-white"><i class="fas fa-angle-right text-secondary me-2"></i>Our Projects</a>
-                            <a href="{{ url('/blog') }}" class="mb-2 text-white"><i class="fas fa-angle-right text-secondary me-2"></i>Latest Blog</a>
-                        </div>
-                    </div>
-                    <div class="col-lg-3 col-md-6">
-                        <a href="#" class="h3 text-secondary">Support</a>
-                        <div class="mt-4 d-flex flex-column help-link">
-                            <a href="#" class="mb-2 text-white"><i class="fas fa-angle-right text-secondary me-2"></i>Terms Of Use</a>
-                            <a href="#" class="mb-2 text-white"><i class="fas fa-angle-right text-secondary me-2"></i>Privacy Policy</a>
-                            <a href="#" class="mb-2 text-white"><i class="fas fa-angle-right text-secondary me-2"></i>FAQs</a>
-                            <a href="#" class="mb-2 text-white"><i class="fas fa-angle-right text-secondary me-2"></i>Support Center</a>
-                            <a href="#" class="mb-2 text-white"><i class="fas fa-angle-right text-secondary me-2"></i>Contact</a>
-                        </div>
-                    </div>
-                    <div class="col-lg-3 col-md-6">
-                        <a href="#" class="h3 text-secondary">Contact Info</a>
-                        <div class="text-white mt-4 d-flex flex-column contact-link">
-                            <a href="https://maps.app.goo.gl/x2J9h9pijKSzZYG27" target="_blank" class="pb-3 text-light border-bottom border-primary"><i class="fas fa-map-marker-alt text-secondary me-2"></i> Sky City Building @Rooftop, Bwaise, Kampala</a>
-                            <a href="tel:+256702082209" class="py-3 text-light border-bottom border-primary"><i class="fas fa-phone-alt text-secondary me-2"></i> +256 702 082209</a>
-                            <a href="mailto:techsatetechnologies@gmail.com" class="py-3 text-light border-bottom border-primary"><i class="fas fa-envelope text-secondary me-2"></i> techsatetechnologies@gmail.com</a>
-                        </div>
+        
+        <!-- Project 4 - AI & Data -->
+        <div class="col-lg-4 col-md-6 project-item-card" data-category="ai" data-aos="fade-up" data-aos-delay="250">
+            <div class="project-card-premium">
+                <div class="project-img-wrapper">
+                    <img src="https://images.pexels.com/photos/8386440/pexels-photo-8386440.jpeg?auto=compress&cs=tinysrgb&w=600" alt="AI Analytics" class="project-img">
+                    <div class="project-overlay">
+                        <span class="project-category"><i class="fas fa-brain me-1"></i> AI Solution</span>
                     </div>
                 </div>
-                <hr class="text-light mt-5 mb-4">
-                <div class="row">
-                    <div class="col-md-6 text-center text-md-start">
-                        <span class="text-light"><a href="{{ url('/') }}" class="text-secondary"><i class="fas fa-copyright text-secondary me-2"></i>TechSate</a>, All rights reserved.</span>
-                    </div>
-                    <div class="col-md-6 text-center text-md-end">
-                        <span class="text-light">Designed By <a href="https://htmlcodex.com" class="text-secondary">HTML Codex</a> | Powered By <a href="{{ url('/') }}" class="text-secondary">TechSate</a></span>
+                <div class="p-4">
+                    <div><span class="badge bg-info bg-opacity-15 text-info">AI & Analytics</span></div>
+                    <h4 class="fw-bold mt-3">RetailAI Predictive Analytics</h4>
+                    <p class="text-secondary">Machine learning inventory optimization & demand forecasting for retail chain (25+ stores).</p>
+                    <div class="project-stats d-flex justify-content-between">
+                        <small><i class="fas fa-chart-simple text-primary me-1"></i> 32% cost reduction</small>
+                        <small><i class="fas fa-microchip text-primary me-1"></i> 94% forecast accuracy</small>
                     </div>
                 </div>
             </div>
         </div>
-        <!-- Footer End -->
+        
+        <!-- Project 5 - Web Dev (CRM) -->
+        <div class="col-lg-4 col-md-6 project-item-card" data-category="web" data-aos="fade-up" data-aos-delay="300">
+            <div class="project-card-premium">
+                <div class="project-img-wrapper">
+                    <img src="https://images.pexels.com/photos/3184298/pexels-photo-3184298.jpeg?auto=compress&cs=tinysrgb&w=600" alt="CRM Software" class="project-img">
+                    <div class="project-overlay">
+                        <span class="project-category"><i class="fas fa-chalkboard-user me-1"></i> Custom Software</span>
+                    </div>
+                </div>
+                <div class="p-4">
+                    <div><span class="badge bg-primary bg-opacity-15 text-primary">Web Platform</span></div>
+                    <h4 class="fw-bold mt-3">SalesFlow CRM</h4>
+                    <p class="text-secondary">Custom CRM for logistics company with automated pipeline, reporting & integration.</p>
+                    <div class="project-stats d-flex justify-content-between">
+                        <small><i class="fas fa-chart-line text-primary me-1"></i> 70% faster sales cycle</small>
+                        <small><i class="fas fa-users text-primary me-1"></i> 230+ active agents</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Project 6 - Cybersecurity -->
+        <div class="col-lg-4 col-md-6 project-item-card" data-category="cyber" data-aos="fade-up" data-aos-delay="350">
+            <div class="project-card-premium">
+                <div class="project-img-wrapper">
+                    <img src="https://images.pexels.com/photos/5380640/pexels-photo-5380640.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Healthcare Security" class="project-img">
+                    <div class="project-overlay">
+                        <span class="project-category"><i class="fas fa-hospital-user me-1"></i> Healthcare Security</span>
+                    </div>
+                </div>
+                <div class="p-4">
+                    <div><span class="badge bg-danger bg-opacity-15 text-danger">Cybersecurity</span></div>
+                    <h4 class="fw-bold mt-3">MediShield Data Protection</h4>
+                    <p class="text-secondary">HIPAA-compliant security framework for Ugandan healthcare provider (electronic records).</p>
+                    <div class="project-stats d-flex justify-content-between">
+                        <small><i class="fas fa-lock text-primary me-1"></i> End-to-end encryption</small>
+                        <small><i class="fas fa-certificate text-primary me-1"></i> Fully compliant</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="text-center mt-5">
+        <a href="#" class="btn-primary-round px-5"><i class="fas fa-briefcase me-2"></i> View All Case Studies</a>
+    </div>
+</div>
 
-        <!-- Back to Top -->
-        <a href="#" class="btn btn-secondary btn-square rounded-circle back-to-top"><i class="fa fa-arrow-up text-white"></i></a>
+<!-- Client Testimonial with Project Context -->
+<div class="container my-5" data-aos="fade-up">
+    <div class="bg-light rounded-5 p-5 text-center" style="background: linear-gradient(115deg, #f8fcff, #ffffff);">
+        <i class="fas fa-quote-right fa-3x text-primary opacity-25 mb-3"></i>
+        <h3 class="fw-bold fs-2">"TechSate delivered our banking security portal ahead of schedule. Their expertise prevented potential breaches and gave our customers confidence."</h3>
+        <p class="mt-4 fw-semibold">— Dr. Sarah Namukasa, Head of Digital, Zenith Bank Uganda</p>
+        <div class="mt-3"><i class="fas fa-star text-warning"></i><i class="fas fa-star text-warning"></i><i class="fas fa-star text-warning"></i><i class="fas fa-star text-warning"></i><i class="fas fa-star text-warning"></i></div>
+    </div>
+</div>
 
-        <!-- JavaScript Libraries -->
-        <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.4/jquery.min.js"></script>
-        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
-        <script src="{{ asset('lib/wow/wow.min.js') }}"></script>
-        <script src="{{ asset('lib/easing/easing.min.js') }}"></script>
-        <script src="{{ asset('lib/waypoints/waypoints.min.js') }}"></script>
-        <script src="{{ asset('lib/owlcarousel/owl.carousel.min.js') }}"></script>
+<!-- CTA Section -->
+<div class="container my-5">
+    <div class="bg-primary text-white p-5 rounded-5 text-center" style="background: linear-gradient(135deg, #0A66FF, #004ecc);" data-aos="zoom-in">
+        <h2 class="display-6 fw-bold">Have a project in mind?</h2>
+        <p class="fs-4 mt-2 opacity-90">Let's turn your idea into a success story. Get a free consultation.</p>
+        <a href="#" class="btn btn-light text-primary rounded-pill px-5 py-3 mt-3 fw-bold"><i class="fas fa-paper-plane me-2"></i> Start your project →</a>
+    </div>
+</div>
 
-        <!-- Template Javascript -->
-        <script src="{{ asset('js/main.js') }}"></script>
-    </body>
+<!-- Footer -->
+<footer class="bg-dark text-white pt-5 pb-4 mt-5">
+    <div class="container">
+        <div class="row gy-4">
+            <div class="col-md-4">
+                <img src="img/techsate_logo.png" alt="TechSate" height="45" class="mb-3 bg-white rounded p-1">
+                <p>Innovation-driven IT solutions for modern African enterprises. 247+ projects delivered with excellence.</p>
+                <div class="social-icons">
+                    <a href="#" class="text-white me-3 fs-5"><i class="fab fa-linkedin"></i></a>
+                    <a href="#" class="text-white me-3 fs-5"><i class="fab fa-twitter"></i></a>
+                    <a href="#" class="text-white fs-5"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+            <div class="col-md-2">
+                <h5>Explore</h5>
+                <ul class="list-unstyled">
+                    <li><a href="#" class="text-white-50 text-decoration-none">Portfolio</a></li>
+                    <li><a href="#" class="text-white-50 text-decoration-none">Case Studies</a></li>
+                    <li><a href="#" class="text-white-50 text-decoration-none">Testimonials</a></li>
+                </ul>
+            </div>
+            <div class="col-md-3">
+                <h5>Contact</h5>
+                <p class="text-white-50"><i class="fas fa-map-marker-alt me-2"></i> Sky City Building, Kampala</p>
+                <p class="text-white-50"><i class="fas fa-phone-alt me-2"></i> +256 702 082209</p>
+                <p class="text-white-50"><i class="fas fa-envelope me-2"></i> projects@techsate.com</p>
+            </div>
+            <div class="col-md-3">
+                <h5>Support</h5>
+                <p class="text-white-50">24/7 client support: <span class="text-primary">+256 702 082209</span></p>
+            </div>
+        </div>
+        <hr class="mt-4">
+        <div class="text-center text-white-50 small">© 2025 TechSate — Digital Innovation Architects. All rights reserved. Proudly African.</div>
+    </div>
+</footer>
 
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+    AOS.init({ duration: 800, once: true, offset: 60 });
+    
+    // Counter animation
+    const counters = document.querySelectorAll('.counter-up');
+    const startCounters = () => {
+        counters.forEach(counter => {
+            const target = parseInt(counter.getAttribute('data-target'));
+            let current = 0;
+            const increment = target / 55;
+            const update = () => {
+                current += increment;
+                if(current < target) {
+                    counter.innerText = Math.floor(current);
+                    requestAnimationFrame(update);
+                } else {
+                    counter.innerText = target;
+                }
+            };
+            update();
+        });
+    };
+    const statsObs = new IntersectionObserver((entries) => {
+        if(entries[0].isIntersecting) {
+            startCounters();
+            statsObs.disconnect();
+        }
+    }, { threshold: 0.3 });
+    const statsPanel = document.querySelector('.stats-panel-projects');
+    if(statsPanel) statsObs.observe(statsPanel);
+    
+    // Filter functionality
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const projectItems = document.querySelectorAll('.project-item-card');
+    
+    filterButtons.forEach(btn => {
+        btn.addEventListener('click', () => {
+            filterButtons.forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            const filterValue = btn.getAttribute('data-filter');
+            
+            projectItems.forEach(item => {
+                if(filterValue === 'all' || item.getAttribute('data-category') === filterValue) {
+                    item.style.display = 'block';
+                    setTimeout(() => { item.style.opacity = '1'; item.style.transform = 'scale(1)'; }, 10);
+                } else {
+                    item.style.opacity = '0';
+                    item.style.transform = 'scale(0.95)';
+                    setTimeout(() => { item.style.display = 'none'; }, 200);
+                }
+            });
+        });
+    });
+    
+    // Remove spinner
+    window.addEventListener('load', () => {
+        const spinner = document.getElementById('spinner');
+        if(spinner) spinner.style.display = 'none';
+    });
+</script>
+</body>
 </html>

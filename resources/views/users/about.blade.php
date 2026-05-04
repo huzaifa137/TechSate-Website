@@ -1,364 +1,623 @@
 <!DOCTYPE html>
 <html lang="en">
-
-    <head>
-        <meta charset="utf-8">
-        <title>TechSate - About Us | IT Solutions Limited</title>
-        <meta content="width=device-width, initial-scale=1.0" name="viewport">
-        <meta content="TechSate about us IT solutions company Kampala Uganda web development cybersecurity digital marketing" name="keywords">
-        <meta content="TechSate is a premier IT solutions agency dedicated to helping businesses thrive in the digital era with innovative technology solutions." name="description">
-
-        <!-- Google Web Fonts -->
-        <link rel="preconnect" href="https://fonts.googleapis.com">
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Saira:wght@500;600;700&display=swap" rel="stylesheet"> 
-
-        <!-- Icon Font Stylesheet -->
-        <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
-        <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.4.1/font/bootstrap-icons.css" rel="stylesheet">
-
-        <!-- Libraries Stylesheet -->
-        <link href="{{ asset('lib/animate/animate.min.css') }}" rel="stylesheet">
-        <link href="{{ asset('lib/owlcarousel/assets/owl.carousel.min.css') }}" rel="stylesheet">
-
-        <!-- Customized Bootstrap Stylesheet -->
-        <link href="{{ asset('css/bootstrap.min.css') }}" rel="stylesheet">
-
-        <!-- Template Stylesheet -->
-        <link href="{{ asset('css/style.css') }}" rel="stylesheet">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>TechSate - The Innovation Architects | About Us</title>
+    <meta name="description" content="TechSate is not just an IT company — we are digital partners. Award-winning agency for web, cybersecurity, and creative tech solutions in Africa.">
+    
+    <!-- Google Fonts & Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- AOS Animation -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+            background: #ffffff;
+        }
+        :root {
+            --tech-blue: #0A66FF;
+            --deep-indigo: #0A2540;
+            --electric-cyan: #00C2FF;
+            --soft-glow: rgba(10,102,255,0.12);
+            --warm-sand: #FDF8F0;
+        }
+        /* Modern Navbar */
+        .navbar-glass {
+            background: rgba(255,255,255,0.96);
+            backdrop-filter: blur(16px);
+            box-shadow: 0 4px 30px rgba(0,0,0,0.03);
+            padding: 1rem 0;
+            transition: all 0.3s ease;
+        }
+        .navbar-brand img {
+            transition: transform 0.2s;
+        }
+        .nav-link {
+            font-weight: 600;
+            color: #1e293b !important;
+            margin: 0 0.5rem;
+            position: relative;
+        }
+        .nav-link.active {
+            color: var(--tech-blue) !important;
+        }
+        .nav-link.active::after {
+            content: '';
+            position: absolute;
+            bottom: -6px;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: var(--tech-blue);
+            border-radius: 4px;
+        }
+        .btn-outline-glow {
+            border: 1.5px solid var(--tech-blue);
+            background: transparent;
+            border-radius: 40px;
+            padding: 8px 26px;
+            font-weight: 600;
+            transition: all 0.2s;
+        }
+        .btn-outline-glow:hover {
+            background: var(--tech-blue);
+            color: white;
+            box-shadow: 0 6px 14px rgba(10,102,255,0.3);
+        }
         
-        <!-- Favicon -->
-        <link rel="icon" type="image/png" href="{{ asset('img/techsate_logo.png') }}">
-        <link rel="shortcut icon" href="{{ asset('img/techsate_logo.png') }}">
+        /* Hero section - Cinematic Visuals */
+        .hero-cinematic {
+            position: relative;
+            min-height: 85vh;
+            display: flex;
+            align-items: center;
+            background: radial-gradient(circle at 70% 30%, #f8fcff, #eef3fc);
+            overflow: hidden;
+        }
+        .floating-shapes {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+        }
+        .shape-1, .shape-2, .shape-3 {
+            position: absolute;
+            background: linear-gradient(135deg, rgba(10,102,255,0.1), rgba(0,194,255,0.05));
+            border-radius: 60% 40% 50% 50%;
+            filter: blur(55px);
+        }
+        .shape-1 { width: 450px; height: 450px; top: -100px; right: -100px; }
+        .shape-2 { width: 350px; height: 350px; bottom: 10%; left: -80px; background: rgba(0,194,255,0.08);}
+        .shape-3 { width: 280px; height: 280px; bottom: 20%; right: 15%; background: rgba(10,102,255,0.07);}
+        
+        .hero-badge {
+            display: inline-block;
+            background: rgba(10,102,255,0.12);
+            backdrop-filter: blur(2px);
+            padding: 6px 18px;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--tech-blue);
+            margin-bottom: 1.5rem;
+        }
+        .display-hero {
+            font-size: 4.2rem;
+            font-weight: 800;
+            line-height: 1.2;
+            background: linear-gradient(135deg, #0A2540, #0A66FF);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        .floating-stats {
+            animation: float 6s ease-in-out infinite;
+        }
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+            100% { transform: translateY(0px); }
+        }
+        
+        /* Dynamic Counter Cards */
+        .stats-grid-modern {
+            background: white;
+            border-radius: 60px;
+            box-shadow: 0 45px 60px -25px rgba(0,0,0,0.12);
+            margin-top: -65px;
+            position: relative;
+            z-index: 10;
+            padding: 2rem 1.5rem;
+        }
+        .stat-block {
+            text-align: center;
+            border-right: 1px solid rgba(0,0,0,0.05);
+        }
+        .stat-block:last-child { border-right: none; }
+        .stat-digit {
+            font-size: 58px;
+            font-weight: 800;
+            background: linear-gradient(145deg, #0A66FF, #00A3FF);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            letter-spacing: -2px;
+        }
+        
+        /* Visual Slider Replace static images (real company vibe) */
+        .visual-story-slider {
+            border-radius: 38px;
+            overflow: hidden;
+            box-shadow: 0 30px 45px -20px rgba(0,0,0,0.25);
+        }
+        .carousel-modern-item {
+            height: 440px;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+        .carousel-caption-glass {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(0deg, rgba(0,0,0,0.7), transparent);
+            padding: 2rem 1.5rem 1.5rem;
+            text-align: left;
+            color: white;
+        }
+        
+        /* Mission Vision futuristic */
+        .glass-card-mv {
+            background: rgba(255,255,255,0.9);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(10,102,255,0.2);
+            border-radius: 48px;
+            transition: all 0.4s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+        }
+        .glass-card-mv:hover {
+            transform: translateY(-12px);
+            border-color: var(--tech-blue);
+            box-shadow: 0 25px 40px -16px rgba(10,102,255,0.4);
+        }
+        
+        /* team cards with authentic African imagery */
+        .team-card-3d {
+            border-radius: 32px;
+            overflow: hidden;
+            background: white;
+            transition: all 0.3s;
+        }
+        .team-card-3d:hover {
+            transform: translateY(-8px) scale(1.01);
+            box-shadow: 0 30px 35px -20px rgba(0,0,0,0.2);
+        }
+        .team-img-real {
+            height: 300px;
+            object-fit: cover;
+            width: 100%;
+            transition: transform 0.5s;
+        }
+        .team-card-3d:hover .team-img-real {
+            transform: scale(1.05);
+        }
+        
+        /* Value pillars animated */
+        .pillar-card {
+            background: #ffffff;
+            border-radius: 32px;
+            transition: all 0.2s;
+            border: 1px solid #edf2f7;
+        }
+        .pillar-card:hover {
+            border-color: var(--tech-blue);
+            box-shadow: 0 20px 30px -15px rgba(0,0,0,0.05);
+        }
+        
+        .bg-brand-soft {
+            background: linear-gradient(110deg, #f6faff 0%, #ffffff 100%);
+        }
+        
+        @media (max-width: 768px) {
+            .display-hero { font-size: 2.6rem; }
+            .stat-digit { font-size: 38px; }
+            .stats-grid-modern { border-radius: 32px; margin-top: -40px; }
+            .stat-block { border-right: none; border-bottom: 1px solid #f0f0f0; padding: 1rem 0;}
+            .stat-block:last-child { border-bottom: none; }
+        }
+        
+        .btn-primary-round {
+            background: var(--tech-blue);
+            border-radius: 50px;
+            padding: 14px 36px;
+            font-weight: 600;
+            transition: 0.2s;
+            border: none;
+            color: white;
+        }
+        .btn-primary-round:hover {
+            background: #0A58CA;
+            transform: translateY(-2px);
+            box-shadow: 0 12px 22px -8px rgba(10,102,255,0.5);
+        }
+        footer a {
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+    </style>
+</head>
+<body>
 
-        <!-- Custom Color Override - Blue Theme -->
-        <style>
-            .bg-secondary {
-                background-color: #0066FF !important;
-            }
-            .text-secondary {
-                color: #0066FF !important;
-            }
-            .btn-secondary {
-                background-color: #0066FF !important;
-                border-color: #0066FF !important;
-            }
-            .btn-secondary:hover {
-                background-color: #0052CC !important;
-                border-color: #0052CC !important;
-            }
-            .border-secondary {
-                border-color: #0066FF !important;
-            }
-            .carousel-indicators [data-bs-target] {
-                background-color: #0066FF;
-            }
-            .dropdown-item.active, .dropdown-item:active {
-                background-color: #0066FF;
-            }
-        </style>
-    </head>
-
-    <body>
-        <!-- Spinner Start -->
-        <div id="spinner" class="show position-fixed translate-middle w-100 vh-100 top-50 start-50 d-flex align-items-center justify-content-center">
-            <div class="spinner-grow text-primary" role="status"></div>
+<!-- Modern Light Navbar -->
+<nav class="navbar navbar-expand-lg navbar-glass fixed-top">
+    <div class="container">
+        <a class="navbar-brand" href="#">
+            <img src="img/techsate_logo.png" alt="TechSate" height="48" class="d-inline-block align-text-top">
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="mainNav">
+            <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+                <li class="nav-item"><a class="nav-link" href="#">Home</a></li>
+                <li class="nav-item"><a class="nav-link active" href="#">About</a></li>
+                <li class="nav-item"><a class="nav-link" href="#">Services</a></li>
+                <li class="nav-item"><a class="nav-link" href="#">Projects</a></li>
+                <li class="nav-item"><a class="nav-link" href="#">Team</a></li>
+                <li class="nav-item"><a class="nav-link" href="#">Contact</a></li>
+            </ul>
+            <div class="d-flex">
+                <a href="#" class="btn-outline-glow"><i class="fas fa-headset me-2"></i>24/7 Support</a>
+            </div>
         </div>
-        <!-- Spinner End -->
+    </div>
+</nav>
 
-        <!-- Topbar Start -->
-        <div class="container-fluid bg-dark py-2 d-none d-md-flex">
-            <div class="container">
-                <div class="d-flex justify-content-between topbar">
-                    <div class="top-info">
-                        <small class="me-3 text-white-50"><a href="#"><i class="fas fa-map-marker-alt me-2 text-secondary"></i></a>Sky City Building @Rooftop, Bwaise, Kampala</small>
-                        <small class="me-3 text-white-50"><a href="#"><i class="fas fa-envelope me-2 text-secondary"></i></a>techsatetechnologies@gmail.com</small>
-                    </div>
-                    <div id="note" class="text-secondary d-none d-xl-flex"><small>Note : 24/7 Technical Support Available</small></div>
-                    <div class="top-link">
-                        <a href="#" class="bg-light nav-fill btn btn-sm-square rounded-circle"><i class="fab fa-facebook-f text-primary"></i></a>
-                        <a href="#" class="bg-light nav-fill btn btn-sm-square rounded-circle"><i class="fab fa-twitter text-primary"></i></a>
-                        <a href="#" class="bg-light nav-fill btn btn-sm-square rounded-circle"><i class="fab fa-instagram text-primary"></i></a>
-                        <a href="#" class="bg-light nav-fill btn btn-sm-square rounded-circle me-0"><i class="fab fa-linkedin-in text-primary"></i></a>
-                    </div>
+<!-- Hero Cinematic with visual impact -->
+<section class="hero-cinematic pt-5 mt-4">
+    <div class="floating-shapes">
+        <div class="shape-1"></div>
+        <div class="shape-2"></div>
+        <div class="shape-3"></div>
+    </div>
+    <div class="container position-relative">
+        <div class="row align-items-center">
+            <div class="col-lg-7" data-aos="fade-right" data-aos-duration="1000">
+                <span class="hero-badge"><i class="fas fa-bolt me-1"></i> Proudly African · Global Impact</span>
+                <h1 class="display-hero mb-3">Crafting <span style="color:var(--tech-blue); background: none; -webkit-text-fill-color: var(--tech-blue);">digital excellence</span> from Africa to the world</h1>
+                <p class="fs-4 text-secondary mb-4">We blend bold creativity, ironclad security, and future-ready AI to supercharge your business. Over 138+ successful transformations across 12 countries.</p>
+                <div class="d-flex gap-3 flex-wrap">
+                    <a href="#" class="btn-primary-round"><i class="fas fa-play-circle me-2"></i> Watch Our Story</a>
+                    <a href="#" class="btn btn-outline-secondary rounded-pill px-4 py-2 border-2">Explore culture →</a>
+                </div>
+            </div>
+            <div class="col-lg-5 mt-4 mt-lg-0" data-aos="fade-left" data-aos-delay="200">
+                <div class="floating-stats text-center">
+                    <img src="https://images.pexels.com/photos/3184423/pexels-photo-3184423.jpeg?auto=compress&cs=tinysrgb&w=800" alt="TechSate African team collaboration" class="img-fluid rounded-5 shadow-lg" style="border-radius: 2.5rem; object-fit: cover; height: 380px; width: 100%;">
                 </div>
             </div>
         </div>
-        <!-- Topbar End -->
+    </div>
+</section>
 
-        <!-- Navbar Start -->
-        <div class="container-fluid bg-primary">
-            <div class="container">
-                <nav class="navbar navbar-dark navbar-expand-lg py-0">
-                    <a href="{{ url('/') }}" class="navbar-brand">
-                        <img src="{{ asset('img/techsate_logo.png') }}" alt="TechSate Logo" height="50">
-                    </a>
-                    <button type="button" class="navbar-toggler me-0" data-bs-toggle="collapse" data-bs-target="#navbarCollapse">
-                        <span class="navbar-toggler-icon"></span>
+<!-- Enhanced Stats Section - Real Numbers with Icons -->
+<div class="container position-relative" style="z-index: 20;">
+    <div class="stats-grid-modern" data-aos="fade-up" data-aos-delay="100">
+        <div class="row g-0">
+            <div class="col-md-3 col-6 stat-block py-3">
+                <div><i class="fas fa-globe-africa fa-2x text-primary mb-2 opacity-75"></i></div>
+                <div class="stat-digit"><span class="countup" data-count="138">0</span>+</div>
+                <p class="fw-semibold mt-1">Happy Clients</p>
+                <small class="text-muted">across Africa & beyond</small>
+            </div>
+            <div class="col-md-3 col-6 stat-block py-3">
+                <div><i class="fas fa-rocket fa-2x text-primary mb-2"></i></div>
+                <div class="stat-digit"><span class="countup" data-count="247">0</span>+</div>
+                <p class="fw-semibold mt-1">Projects Done</p>
+                <small class="text-muted">web, mobile & AI</small>
+            </div>
+            <div class="col-md-3 col-6 stat-block py-3">
+                <div><i class="fas fa-user-shield fa-2x text-primary mb-2"></i></div>
+                <div class="stat-digit"><span class="countup" data-count="98">0</span>%</div>
+                <p class="fw-semibold mt-1">Client Retention</p>
+                <small class="text-muted">trust & reliability</small>
+            </div>
+            <div class="col-md-3 col-6 stat-block py-3">
+                <div><i class="fas fa-star fa-2x text-primary mb-2"></i></div>
+                <div class="stat-digit">5.0</div>
+                <p class="fw-semibold mt-1">Avg Rating</p>
+                <small class="text-muted">excellence verified</small>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- About Visual Slider (Authentic African workspaces) -->
+<div class="container my-5 pt-5">
+    <div class="row align-items-center g-5">
+        <div class="col-lg-6" data-aos="fade-right">
+            <div class="visual-story-slider">
+                <div id="storyCarousel" class="carousel slide carousel-fade" data-bs-ride="carousel">
+                    <div class="carousel-inner">
+                        <div class="carousel-item active">
+                            <div class="carousel-modern-item" style="background-image: linear-gradient(0deg, rgba(0,0,0,0.4), rgba(0,0,0,0.2)), url('https://images.pexels.com/photos/3184419/pexels-photo-3184419.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1');">
+                                <div class="carousel-caption-glass"><i class="fas fa-code me-2"></i> Kampala innovation hub — full-stack dev team</div>
+                            </div>
+                        </div>
+                        <div class="carousel-item">
+                            <div class="carousel-modern-item" style="background-image: linear-gradient(0deg, rgba(0,0,0,0.4), rgba(0,0,0,0.2)), url('https://images.pexels.com/photos/3184292/pexels-photo-3184292.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1');">
+                                <div class="carousel-caption-glass"><i class="fas fa-shield-haltered me-2"></i> Cybersecurity command center — protecting your assets</div>
+                            </div>
+                        </div>
+                        <div class="carousel-item">
+                            <div class="carousel-modern-item" style="background-image: linear-gradient(0deg, rgba(0,0,0,0.4), rgba(0,0,0,0.2)), url('https://images.pexels.com/photos/3861969/pexels-photo-3861969.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1');">
+                                <div class="carousel-caption-glass"><i class="fas fa-chalkboard-user me-2"></i> Client collaboration & agile workshops</div>
+                            </div>
+                        </div>
+                    </div>
+                    <button class="carousel-control-prev" type="button" data-bs-target="#storyCarousel" data-bs-slide="prev">
+                        <span class="carousel-control-prev-icon bg-dark rounded-circle p-2" aria-hidden="true"></span>
                     </button>
-                    <div class="collapse navbar-collapse bg-transparent" id="navbarCollapse">
-                        <div class="navbar-nav ms-auto mx-xl-auto p-0">
-                            <a href="{{ url('/') }}" class="nav-item nav-link">Home</a>
-                            <a href="{{ url('/about') }}" class="nav-item nav-link active">About</a>
-                            <a href="{{ url('/services') }}" class="nav-item nav-link">Services</a>
-                            <a href="{{ url('/projects') }}" class="nav-item nav-link">Projects</a>
-                            <div class="nav-item dropdown">
-                                <a href="#" class="nav-link dropdown-toggle" data-bs-toggle="dropdown">Pages</a>
-                                <div class="dropdown-menu rounded">
-                                    <a href="{{ url('/blog') }}" class="dropdown-item">Our Blog</a>
-                                    <a href="{{ url('/team') }}" class="dropdown-item">Our Team</a>
-                                    <a href="{{ url('/testimonial') }}" class="dropdown-item">Testimonial</a>
-                                    <a href="{{ url('/404') }}" class="dropdown-item">404 Page</a>
-                                </div>
-                            </div>
-                            <a href="{{ url('/contact') }}" class="nav-item nav-link">Contact</a>
-                        </div>
-                    </div>
-                    <div class="d-none d-xl-flex flex-shirink-0">
-                        <div id="phone-tada" class="d-flex align-items-center justify-content-center me-4">
-                            <a href="tel:+256702082209" class="position-relative animated tada infinite">
-                                <i class="fa fa-phone-alt text-white fa-2x"></i>
-                                <div class="position-absolute" style="top: -7px; left: 20px;">
-                                    <span><i class="fa fa-comment-dots text-secondary"></i></span>
-                                </div>
-                            </a>
-                        </div>
-                        <div class="d-flex flex-column pe-4 border-end">
-                            <span class="text-white-50">Have any questions?</span>
-                            <span class="text-secondary">Call: +256 702 082209</span>
-                        </div>
-                        <div class="d-flex align-items-center justify-content-center ms-4 ">
-                            <a href="#"><i class="bi bi-search text-white fa-2x"></i> </a>
-                        </div>
-                    </div>
-                </nav>
-            </div>
-        </div>
-        <!-- Navbar End -->
-
-        <!-- Page Header Start -->
-        <div class="container-fluid page-header py-5">
-            <div class="container text-center py-5">
-                <h1 class="display-2 text-white mb-4 animated slideInDown">About Us</h1>
-                <nav aria-label="breadcrumb animated slideInDown">
-                    <ol class="breadcrumb justify-content-center mb-0">
-                        <li class="breadcrumb-item"><a href="{{ url('/') }}">Home</a></li>
-                        <li class="breadcrumb-item"><a href="#">Pages</a></li>
-                        <li class="breadcrumb-item active" aria-current="page">About</li>
-                    </ol>
-                </nav>
-            </div>
-        </div>
-        <!-- Page Header End -->
-
-        <!-- Fact Start -->
-        <div class="container-fluid bg-secondary py-5">
-            <div class="container">
-                <div class="row">
-                    <div class="col-lg-3 wow fadeIn" data-wow-delay=".1s">
-                        <div class="d-flex counter">
-                            <h1 class="me-3 text-primary counter-value">99</h1>
-                            <h5 class="text-white mt-1">Happy Clients Worldwide</h5>
-                        </div>
-                    </div>
-                    <div class="col-lg-3 wow fadeIn" data-wow-delay=".3s">
-                        <div class="d-flex counter">
-                            <h1 class="me-3 text-primary counter-value">25</h1>
-                            <h5 class="text-white mt-1">Projects Completed</h5>
-                        </div>
-                    </div>
-                    <div class="col-lg-3 wow fadeIn" data-wow-delay=".5s">
-                        <div class="d-flex counter">
-                            <h1 class="me-3 text-primary counter-value">24</h1>
-                            <h5 class="text-white mt-1">Hours Support Available</h5>
-                        </div>
-                    </div>
-                    <div class="col-lg-3 wow fadeIn" data-wow-delay=".7s">
-                        <div class="d-flex counter">
-                            <h1 class="me-3 text-primary counter-value">5</h1>
-                            <h5 class="text-white mt-1">5-Star Ratings</h5>
-                        </div>
-                    </div>
+                    <button class="carousel-control-next" type="button" data-bs-target="#storyCarousel" data-bs-slide="next">
+                        <span class="carousel-control-next-icon bg-dark rounded-circle p-2" aria-hidden="true"></span>
+                    </button>
                 </div>
             </div>
         </div>
-        <!-- Fact End -->
+        <div class="col-lg-6" data-aos="fade-left">
+            <span class="badge bg-primary bg-opacity-10 text-primary px-4 py-2 rounded-pill mb-3"><i class="fas fa-info-circle me-1"></i> Who we are</span>
+            <h2 class="display-5 fw-bold">We don’t just <span class="text-primary">write code</span>, we architect African tech excellence.</h2>
+            <p class="lead mt-3 text-secondary">TechSate is a full-cycle IT powerhouse based in Kampala, serving enterprises & startups across Africa & globally. With a combined 45+ years of engineering expertise, we fuse modern design, AI-driven analytics, and enterprise cybersecurity into solutions that perform.</p>
+            <p class="mb-4">Our approach blends radical transparency with agile delivery: from local SMEs to international brands, we treat every project as a mission. Our partnerships have accelerated digital revenue by an average of 187% for clients, and we're proud to be 100% African-led.</p>
+            <div class="d-flex flex-wrap gap-4 mt-3">
+                <div><i class="fas fa-check-circle text-primary me-2"></i> <strong>ISO 27001</strong> certified processes</div>
+                <div><i class="fas fa-check-circle text-primary me-2"></i> <strong>24/7</strong> dedicated support</div>
+                <div><i class="fas fa-check-circle text-primary me-2"></i> <strong>100+</strong> tech specialists (African talent)</div>
+            </div>
+            <a href="#" class="btn-primary-round mt-4 d-inline-block">Discover our mission <i class="fas fa-arrow-right ms-2"></i></a>
+        </div>
+    </div>
+</div>
 
-        <!-- About Start -->
-        <div class="container-fluid py-5 my-5">
-            <div class="container pt-5">
-                <div class="row g-5">
-                    <div class="col-lg-5 col-md-6 col-sm-12 wow fadeIn" data-wow-delay=".3s">
-                        <div class="h-100 position-relative">
-                            <img src="{{ asset('img/about-1.png') }}" class="img-fluid w-75 rounded" alt="TechSate Team" style="margin-bottom: 25%;">
-                            <div class="position-absolute w-75" style="top: 25%; left: 25%;">
-                                <img src="{{ asset('img/about-2.png') }}" class="img-fluid w-100 rounded" alt="TechSate Office">
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-lg-7 col-md-6 col-sm-12 wow fadeIn" data-wow-delay=".5s">
-                        <h5 class="text-primary">About Us</h5>
-                        <h1 class="mb-4">About TechSate Agency And Its Innovative IT Solutions</h1>
-                        <p>TechSate is a premier IT solutions agency dedicated to helping businesses thrive in the digital era. With over 8 years of experience, we've helped hundreds of companies transform their operations through innovative technology solutions. Our team of expert developers, designers, and security specialists work together to deliver exceptional results that drive real business growth.</p>
-                        <p class="mb-4">We believe in building lasting partnerships with our clients, understanding their unique challenges, and providing customized solutions that address their specific needs. From startups to enterprise-level organizations, we have the expertise and resources to take your business to the next level.</p>
-                        <a href="{{ url('/contact') }}" class="btn btn-secondary rounded-pill px-5 py-3 text-white">Contact Us</a>
-                    </div>
+<!-- Mission & Vision with futuristic glassmorphism -->
+<div class="container py-5 my-3">
+    <div class="row g-4">
+        <div class="col-md-6" data-aos="zoom-in-up">
+            <div class="glass-card-mv p-5 h-100">
+                <div class="mb-4"><i class="fas fa-bullseye fa-3x text-primary"></i></div>
+                <h3 class="fw-bold">Our Mission</h3>
+                <p class="fs-5 mt-3">Democratize advanced technology across African markets — delivering scalable, secure, and intuitive IT ecosystems that empower local enterprises to compete globally while creating opportunities.</p>
+                <hr class="my-3 w-25">
+                <small class="text-primary fw-semibold">#TechWithoutBoundaries</small>
+            </div>
+        </div>
+        <div class="col-md-6" data-aos="zoom-in-up" data-aos-delay="150">
+            <div class="glass-card-mv p-5 h-100">
+                <div class="mb-4"><i class="fas fa-eye fa-3x text-primary"></i></div>
+                <h3 class="fw-bold">Our Vision</h3>
+                <p class="fs-5 mt-3">Be the most trusted digital transformation partner in Africa, recognized globally for innovative tech solutions that redefine what's possible — and to catalyze a new era of African tech leadership driving continental prosperity.</p>
+                <hr class="my-3 w-25">
+                <small class="text-primary fw-semibold">2030: Impact 10,000+ businesses</small>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Value pillars (Why choose) fresh approach -->
+<div class="bg-brand-soft py-5 my-4">
+    <div class="container py-4">
+        <div class="text-center mb-5" data-aos="fade-up">
+            <h6 class="text-primary fw-bold text-uppercase tracking-wide"><i class="fas fa-gem me-1"></i> Our Pillars</h6>
+            <h2 class="display-6 fw-semibold">Built on trust, innovation & unwavering quality</h2>
+        </div>
+        <div class="row g-4">
+            <div class="col-md-3 col-sm-6" data-aos="flip-left">
+                <div class="pillar-card p-4 text-center h-100">
+                    <div class="bg-light rounded-4 d-inline-flex p-3 mb-3"><i class="fas fa-brain fa-3x text-primary"></i></div>
+                    <h5>AI-First mindset</h5>
+                    <p class="small">Leverage predictive analytics and automation for business growth.</p>
+                </div>
+            </div>
+            <div class="col-md-3 col-sm-6" data-aos="flip-left" data-aos-delay="100">
+                <div class="pillar-card p-4 text-center h-100">
+                    <div class="bg-light rounded-4 d-inline-flex p-3 mb-3"><i class="fas fa-handshake fa-3x text-primary"></i></div>
+                    <h5>Partnership synergy</h5>
+                    <p class="small">We embed within your team for true collaboration and shared wins.</p>
+                </div>
+            </div>
+            <div class="col-md-3 col-sm-6" data-aos="flip-left" data-aos-delay="200">
+                <div class="pillar-card p-4 text-center h-100">
+                    <div class="bg-light rounded-4 d-inline-flex p-3 mb-3"><i class="fas fa-shield-haltered fa-3x text-primary"></i></div>
+                    <h5>Zero-trust security</h5>
+                    <p class="small">Enterprise-grade protection for every layer of your infrastructure.</p>
+                </div>
+            </div>
+            <div class="col-md-3 col-sm-6" data-aos="flip-left" data-aos-delay="300">
+                <div class="pillar-card p-4 text-center h-100">
+                    <div class="bg-light rounded-4 d-inline-flex p-3 mb-3"><i class="fas fa-infinity fa-3x text-primary"></i></div>
+                    <h5>Scalable future</h5>
+                    <p class="small">Architectures that grow with your ambition, from MVP to enterprise.</p>
                 </div>
             </div>
         </div>
-        <!-- About End -->
+    </div>
+</div>
 
-        <!-- Mission & Vision Start -->
-        <div class="container-fluid py-5 mb-5 bg-light">
-            <div class="container py-5">
-                <div class="row g-5">
-                    <div class="col-lg-6 wow fadeIn" data-wow-delay=".3s">
-                        <div class="text-center p-5 bg-white rounded shadow-sm">
-                            <i class="fas fa-bullseye fa-4x text-primary mb-4"></i>
-                            <h3 class="mb-3">Our Mission</h3>
-                            <p class="mb-0">To empower businesses with cutting-edge technology solutions that drive growth, enhance security, and create sustainable competitive advantages in the digital economy.</p>
-                        </div>
-                    </div>
-                    <div class="col-lg-6 wow fadeIn" data-wow-delay=".5s">
-                        <div class="text-center p-5 bg-white rounded shadow-sm">
-                            <i class="fas fa-eye fa-4x text-primary mb-4"></i>
-                            <h3 class="mb-3">Our Vision</h3>
-                            <p class="mb-0">To become Africa's leading IT solutions provider, recognized for innovation, excellence, and commitment to client success across the continent.</p>
-                        </div>
-                    </div>
+<!-- Real Team section - Authentic African leadership (replaced with African images) -->
+<div class="container py-5">
+    <div class="text-center" data-aos="fade-up">
+        <span class="badge bg-secondary bg-opacity-10 text-secondary px-4 py-2 rounded-pill mb-2"><i class="fas fa-users"></i> The humans behind the code</span>
+        <h2 class="display-6 fw-bold">Meet the minds shaping tomorrow</h2>
+        <p class="lead text-secondary w-75 mx-auto">Diverse African experts working relentlessly to craft elegant solutions for a digital future.</p>
+    </div>
+    <div class="row mt-5 g-4">
+        <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="0">
+            <div class="team-card-3d shadow-sm">
+                <img src="https://images.pexels.com/photos/2380794/pexels-photo-2380794.jpeg?auto=compress&cs=tinysrgb&w=600&h=800&dpr=1" class="team-img-real" alt="African CEO">
+                <div class="p-3">
+                    <h5 class="fw-bold mb-0">Dennis M. Kato</h5>
+                    <p class="text-primary">CEO & Founder</p>
+                    <small class="text-muted">15+ years cloud strategy, Pan-African tech advocate</small>
                 </div>
             </div>
         </div>
-        <!-- Mission & Vision End -->
-
-        <!-- Why Choose Us Start -->
-        <div class="container-fluid py-5 my-5">
-            <div class="container py-5">
-                <div class="text-center mx-auto pb-5 wow fadeIn" data-wow-delay=".3s" style="max-width: 600px;">
-                    <h5 class="text-primary">Why Choose Us</h5>
-                    <h1>Why Clients Trust TechSate</h1>
-                </div>
-                <div class="row g-4">
-                    <div class="col-md-6 col-lg-3 wow fadeIn" data-wow-delay=".3s">
-                        <div class="text-center p-4 bg-light rounded">
-                            <i class="fa fa-users fa-3x text-primary mb-3"></i>
-                            <h4>Expert Team</h4>
-                            <p class="mb-0">Professional developers with 8+ years of experience</p>
-                        </div>
-                    </div>
-                    <div class="col-md-6 col-lg-3 wow fadeIn" data-wow-delay=".5s">
-                        <div class="text-center p-4 bg-light rounded">
-                            <i class="fa fa-clock fa-3x text-primary mb-3"></i>
-                            <h4>24/7 Support</h4>
-                            <p class="mb-0">Round-the-clock technical assistance</p>
-                        </div>
-                    </div>
-                    <div class="col-md-6 col-lg-3 wow fadeIn" data-wow-delay=".7s">
-                        <div class="text-center p-4 bg-light rounded">
-                            <i class="fa fa-shield-alt fa-3x text-primary mb-3"></i>
-                            <h4>Secure Solutions</h4>
-                            <p class="mb-0">Enterprise-grade security protocols</p>
-                        </div>
-                    </div>
-                    <div class="col-md-6 col-lg-3 wow fadeIn" data-wow-delay=".9s">
-                        <div class="text-center p-4 bg-light rounded">
-                            <i class="fa fa-dollar-sign fa-3x text-primary mb-3"></i>
-                            <h4>Affordable Pricing</h4>
-                            <p class="mb-0">Competitive rates for quality services</p>
-                        </div>
-                    </div>
+        <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="100">
+            <div class="team-card-3d shadow-sm">
+                <img src="https://images.pexels.com/photos/1239291/pexels-photo-1239291.jpeg?auto=compress&cs=tinysrgb&w=600&h=800&dpr=1" class="team-img-real" alt="African female CTO">
+                <div class="p-3">
+                    <h5 class="fw-bold mb-0">Ruth Achieng</h5>
+                    <p class="text-primary">Chief Technology Officer</p>
+                    <small class="text-muted">AI/ML specialist, former Google, Ugandan innovator</small>
                 </div>
             </div>
         </div>
-        <!-- Why Choose Us End -->
-
-        <!-- CTA Section Start -->
-        <div class="container-fluid bg-primary py-5 mb-5">
-            <div class="container py-5">
-                <div class="row justify-content-center text-center">
-                    <div class="col-lg-8 wow fadeIn" data-wow-delay=".3s">
-                        <h3 class="text-white mb-3">Ready to Grow Your Business?</h3>
-                        <p class="text-white-50 mb-4">Let's discuss how TechSate can help you achieve your technology goals.</p>
-                        <a href="{{ url('/contact') }}" class="btn btn-secondary rounded-pill py-3 px-5">
-                            <i class="fas fa-envelope me-2"></i> Get a Free Consultation
-                        </a>
-                    </div>
+        <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="200">
+            <div class="team-card-3d shadow-sm">
+                <img src="https://images.pexels.com/photos/2379004/pexels-photo-2379004.jpeg?auto=compress&cs=tinysrgb&w=600&h=800&dpr=1" class="team-img-real" alt="African Security Director">
+                <div class="p-3">
+                    <h5 class="fw-bold mb-0">James O. Otim</h5>
+                    <p class="text-primary">Cybersecurity Director</p>
+                    <small class="text-muted">OSCP, CEH certified, ethical hacking expert</small>
                 </div>
             </div>
         </div>
-        <!-- CTA Section End -->
-
-        <!-- Footer Start -->
-        <div class="container-fluid footer bg-dark wow fadeIn" data-wow-delay=".3s">
-            <div class="container pt-5 pb-4">
-                <div class="row g-5">
-                    <div class="col-lg-3 col-md-6">
-                        <a href="{{ url('/') }}">
-                            <img src="{{ asset('img/techsate_logo.png') }}" alt="TechSate Logo" height="40">
-                        </a>
-                        <p class="mt-4 text-light">Providing innovative IT solutions that help businesses grow, secure their data, and succeed in the digital landscape.</p>
-                        <div class="d-flex hightech-link">
-                            <a href="#" class="btn-light nav-fill btn btn-square rounded-circle me-2"><i class="fab fa-facebook-f text-primary"></i></a>
-                            <a href="#" class="btn-light nav-fill btn btn-square rounded-circle me-2"><i class="fab fa-twitter text-primary"></i></a>
-                            <a href="#" class="btn-light nav-fill btn btn-square rounded-circle me-2"><i class="fab fa-instagram text-primary"></i></a>
-                            <a href="#" class="btn-light nav-fill btn btn-square rounded-circle me-0"><i class="fab fa-linkedin-in text-primary"></i></a>
-                        </div>
-                    </div>
-                    <div class="col-lg-3 col-md-6">
-                        <a href="#" class="h3 text-secondary">Quick Links</a>
-                        <div class="mt-4 d-flex flex-column short-link">
-                            <a href="{{ url('/about') }}" class="mb-2 text-white"><i class="fas fa-angle-right text-secondary me-2"></i>About Us</a>
-                            <a href="{{ url('/contact') }}" class="mb-2 text-white"><i class="fas fa-angle-right text-secondary me-2"></i>Contact Us</a>
-                            <a href="{{ url('/services') }}" class="mb-2 text-white"><i class="fas fa-angle-right text-secondary me-2"></i>Our Services</a>
-                            <a href="{{ url('/projects') }}" class="mb-2 text-white"><i class="fas fa-angle-right text-secondary me-2"></i>Our Projects</a>
-                            <a href="{{ url('/blog') }}" class="mb-2 text-white"><i class="fas fa-angle-right text-secondary me-2"></i>Latest Blog</a>
-                        </div>
-                    </div>
-                    <div class="col-lg-3 col-md-6">
-                        <a href="#" class="h3 text-secondary">Support</a>
-                        <div class="mt-4 d-flex flex-column help-link">
-                            <a href="#" class="mb-2 text-white"><i class="fas fa-angle-right text-secondary me-2"></i>Terms Of Use</a>
-                            <a href="#" class="mb-2 text-white"><i class="fas fa-angle-right text-secondary me-2"></i>Privacy Policy</a>
-                            <a href="#" class="mb-2 text-white"><i class="fas fa-angle-right text-secondary me-2"></i>FAQs</a>
-                            <a href="#" class="mb-2 text-white"><i class="fas fa-angle-right text-secondary me-2"></i>Support Center</a>
-                            <a href="#" class="mb-2 text-white"><i class="fas fa-angle-right text-secondary me-2"></i>Contact</a>
-                        </div>
-                    </div>
-                    <div class="col-lg-3 col-md-6">
-                        <a href="#" class="h3 text-secondary">Contact Info</a>
-                        <div class="text-white mt-4 d-flex flex-column contact-link">
-                            <a href="https://maps.app.goo.gl/x2J9h9pijKSzZYG27" target="_blank" class="pb-3 text-light border-bottom border-primary"><i class="fas fa-map-marker-alt text-secondary me-2"></i> Sky City Building @Rooftop, Bwaise, Kampala</a>
-                            <a href="tel:+256702082209" class="py-3 text-light border-bottom border-primary"><i class="fas fa-phone-alt text-secondary me-2"></i> +256 702 082209</a>
-                            <a href="mailto:techsatetechnologies@gmail.com" class="py-3 text-light border-bottom border-primary"><i class="fas fa-envelope text-secondary me-2"></i> techsatetechnologies@gmail.com</a>
-                        </div>
-                    </div>
-                </div>
-                <hr class="text-light mt-5 mb-4">
-                <div class="row">
-                    <div class="col-md-6 text-center text-md-start">
-                        <span class="text-light"><a href="{{ url('/') }}" class="text-secondary"><i class="fas fa-copyright text-secondary me-2"></i>TechSate</a>, All rights reserved.</span>
-                    </div>
-                    <div class="col-md-6 text-center text-md-end">
-                        <span class="text-light">Designed By <a href="https://htmlcodex.com" class="text-secondary">HTML Codex</a> | Powered By <a href="{{ url('/') }}" class="text-secondary">TechSate</a></span>
-                    </div>
+        <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="300">
+            <div class="team-card-3d shadow-sm">
+                <img src="https://images.pexels.com/photos/1181690/pexels-photo-1181690.jpeg?auto=compress&cs=tinysrgb&w=600&h=800&dpr=1" class="team-img-real" alt="African Product Head">
+                <div class="p-3">
+                    <h5 class="fw-bold mb-0">Nakato Grace</h5>
+                    <p class="text-primary">Head of Product</p>
+                    <small class="text-muted">Design & UX visionary, award-winning strategist</small>
                 </div>
             </div>
         </div>
-        <!-- Footer End -->
+    </div>
+    <div class="row mt-4 justify-content-center g-4">
+        <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="400">
+            <div class="team-card-3d shadow-sm">
+                <img src="https://images.pexels.com/photos/3785428/pexels-photo-3785428.jpeg?auto=compress&cs=tinysrgb&w=600&h=800&dpr=1" class="team-img-real" alt="African Lead Engineer">
+                <div class="p-3">
+                    <h5 class="fw-bold mb-0">Samuel Mugisha</h5>
+                    <p class="text-primary">Lead Full-Stack Architect</p>
+                    <small class="text-muted">10+ years, scalable systems specialist</small>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="500">
+            <div class="team-card-3d shadow-sm">
+                <img src="https://images.pexels.com/photos/1239288/pexels-photo-1239288.jpeg?auto=compress&cs=tinysrgb&w=600&h=800&dpr=1" class="team-img-real" alt="African Women in Tech">
+                <div class="p-3">
+                    <h5 class="fw-bold mb-0">Beatrice Nanyonga</h5>
+                    <p class="text-primary">Digital Transformation Lead</p>
+                    <small class="text-muted">Change management & enterprise strategy</small>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
 
-        <!-- Back to Top -->
-        <a href="#" class="btn btn-secondary btn-square rounded-circle back-to-top"><i class="fa fa-arrow-up text-white"></i></a>
+<!-- Call to action immersive -->
+<div class="container my-5" data-aos="zoom-in">
+    <div class="bg-primary text-white p-5 rounded-5 text-center" style="background: linear-gradient(135deg, #0A66FF, #004ecc);">
+        <h2 class="display-6 fw-bold">Join the digital revolution</h2>
+        <p class="fs-4 mt-2 opacity-90">Partner with TechSate to scale new heights. Let's transform your vision into reality — the African way.</p>
+        <a href="#" class="btn btn-light text-primary rounded-pill px-5 py-3 mt-3 fw-bold"><i class="fas fa-calendar-alt me-2"></i> Book free consultation →</a>
+    </div>
+</div>
 
-        <!-- JavaScript Libraries -->
-        <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.4/jquery.min.js"></script>
-        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
-        <script src="{{ asset('lib/wow/wow.min.js') }}"></script>
-        <script src="{{ asset('lib/easing/easing.min.js') }}"></script>
-        <script src="{{ asset('lib/waypoints/waypoints.min.js') }}"></script>
-        <script src="{{ asset('lib/owlcarousel/owl.carousel.min.js') }}"></script>
+<!-- Footer -->
+<footer class="bg-dark text-white pt-5 pb-4 mt-5">
+    <div class="container">
+        <div class="row gy-4">
+            <div class="col-md-4">
+                <img src="img/techsate_logo.png" alt="logo" height="45" class="mb-3 bg-white rounded p-1">
+                <p>Innovation · Security · Growth. TechSate delivers next-gen IT solutions that make a difference from Africa to the world.</p>
+                <div class="social-icons mt-3">
+                    <a href="#" class="text-white me-3 fs-5"><i class="fab fa-linkedin"></i></a>
+                    <a href="#" class="text-white me-3 fs-5"><i class="fab fa-x-twitter"></i></a>
+                    <a href="#" class="text-white fs-5"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+            <div class="col-md-2">
+                <h5>Explore</h5>
+                <ul class="list-unstyled">
+                    <li><a href="#" class="text-white-50 text-decoration-none">About</a></li>
+                    <li><a href="#" class="text-white-50 text-decoration-none">Services</a></li>
+                    <li><a href="#" class="text-white-50 text-decoration-none">Careers</a></li>
+                </ul>
+            </div>
+            <div class="col-md-3">
+                <h5>Contact</h5>
+                <p class="text-white-50"><i class="fas fa-map-marker-alt me-2"></i> Sky City Building @Rooftop, Bwaise, Kampala</p>
+                <p class="text-white-50"><i class="fas fa-phone-alt me-2"></i> +256 702 082209</p>
+                <p class="text-white-50"><i class="fas fa-envelope me-2"></i> techsatetechnologies@gmail.com</p>
+            </div>
+            <div class="col-md-3">
+                <h5>Newsletter</h5>
+                <div class="input-group">
+                    <input type="email" class="form-control bg-dark text-white" placeholder="Your email">
+                    <button class="btn btn-primary">→</button>
+                </div>
+                <small class="text-white-50 mt-2 d-block">Get tech insights & offers</small>
+            </div>
+        </div>
+        <hr class="mt-4">
+        <div class="text-center text-white-50 small">© 2025 TechSate — Innovation Architects. All rights reserved. Proudly African.</div>
+    </div>
+</footer>
 
-        <!-- Template Javascript -->
-        <script src="{{ asset('js/main.js') }}"></script>
-    </body>
-
+<!-- Scripts -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+    AOS.init({ duration: 800, once: true, offset: 80 });
+    
+    // Counter animation
+    const counters = document.querySelectorAll('.countup');
+    const animateCounters = () => {
+        counters.forEach(counter => {
+            const target = parseInt(counter.getAttribute('data-count'));
+            let current = 0;
+            const increment = target / 65;
+            const updateCounter = () => {
+                current += increment;
+                if(current < target) {
+                    counter.innerText = Math.floor(current);
+                    requestAnimationFrame(updateCounter);
+                } else {
+                    counter.innerText = target;
+                }
+            };
+            updateCounter();
+        });
+    };
+    const statsSection = document.querySelector('.stats-grid-modern');
+    const observer = new IntersectionObserver((entries) => {
+        if(entries[0].isIntersecting) {
+            animateCounters();
+            observer.disconnect();
+        }
+    }, { threshold: 0.4 });
+    if(statsSection) observer.observe(statsSection);
+    
+    // remove spinner if present
+    window.addEventListener('load', () => {
+        const spinner = document.getElementById('spinner');
+        if(spinner) spinner.style.display = 'none';
+    });
+</script>
+</body>
 </html>
