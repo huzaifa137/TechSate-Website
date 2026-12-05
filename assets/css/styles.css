@@ -297,3 +297,77 @@ svg.i{width:1.25em;height:1.25em;fill:none;stroke:currentColor;stroke-width:1.8;
 .show>*,.splitimg>*,.two>*,.hero-grid>*,.ph-hero .container>*,.fnews>*,.cta>*{min-width:0}.marq{min-width:0}.vis{max-width:100%}.browser{max-width:100%}.dash .main2{min-width:0;overflow:hidden}
 .phones{display:flex;gap:22px;justify-content:center;align-items:flex-start}.phones>div:last-child{margin-top:70px}
 @media(max-width:760px){.phones>div:last-child{display:none}.floatbadge{left:12px!important;right:auto!important;bottom:12px!important;top:auto!important}.vis .blob{inset:-4% 0}.phone{width:230px}.strip .container{overflow:hidden}}
+
+
+/* Real product imagery — TechSate portfolio refresh */
+.real-project-preview{
+  overflow:hidden;
+  background:#eef2f8;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:0!important;
+}
+.real-project-preview img{
+  display:block;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:top center;
+  transition:transform .55s cubic-bezier(.2,.7,.2,1);
+}
+.pc:hover .real-project-preview img{transform:scale(1.025)}
+.project-showcase-section{overflow:hidden}
+.project-showcase-heading{max-width:720px;margin:0 auto 34px;text-align:center}
+.project-showcase-heading h2{margin:14px 0 10px}
+.project-showcase-heading .lead2{margin-left:auto;margin-right:auto}
+.project-device-grid{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) 230px;
+  align-items:center;
+  gap:26px;
+  max-width:1120px;
+  margin:0 auto;
+}
+.project-screen{
+  margin:0;
+  min-width:0;
+  background:#fff;
+  border:1px solid rgba(14,35,68,.12);
+  border-radius:18px;
+  overflow:hidden;
+  box-shadow:0 22px 65px rgba(10,28,58,.13);
+}
+.project-screen-label{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:12px 16px;
+  color:#52617a;
+  font-size:12px;
+  font-weight:650;
+  letter-spacing:.04em;
+  background:#fff;
+  border-bottom:1px solid #e9edf4;
+}
+.screen-dot{width:7px;height:7px;border-radius:50%;background:#2c78d4;box-shadow:0 0 0 4px #eaf2fc}
+.project-screen img{display:block;width:100%;height:auto}
+.project-screen-mobile{
+  width:100%;
+  max-width:230px;
+  justify-self:center;
+  border-radius:24px;
+  box-shadow:0 20px 55px rgba(10,28,58,.18);
+}
+.project-screen-mobile img{max-height:570px;object-fit:contain;background:#f5f7fb}
+.project-showcase-note{
+  text-align:center;
+  color:#718097;
+  font-size:12px;
+  margin:18px 0 0;
+}
+@media(max-width:760px){
+  .project-device-grid{grid-template-columns:1fr;gap:20px}
+  .project-screen-mobile{max-width:190px}
+  .project-showcase-heading{margin-bottom:24px}
+}

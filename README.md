@@ -6,7 +6,7 @@
 1. Email: search & replace `hello@techsate.com` with your real address (all pages + `assets/js/main.js` reads it from `data-email`).
 2. Phone: add to footer/contact manually (none shown now).
 3. Domain: replace `https://www.techsate.com` in `sitemap.xml`, `robots.txt` and the homepage JSON-LD.
-4. Photos are hot-linked from Unsplash (internet required). They fall back to a branded gradient if blocked. Download and self-host for production if you prefer.
+4. Product screenshots for UMSC Sharia Directorate, Ugandan Sheikhs, SMASA and Al-Hilal Online Academy are now self-hosted in `assets/img/projects/`. Other editorial/stock photos may still be hot-linked from Unsplash.
 5. Review case-study wording for accuracy against each real project, and the stats on the home/about pages.
 6. Forms open the visitor's email app (mailto). Connect Formspree/Netlify Forms/your Laravel API for direct submissions.
 7. Have Privacy/Terms reviewed by your legal adviser.
