@@ -559,3 +559,64 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible,summary:focus-visi
 @media(max-width:760px){.card{padding:30px 24px 26px}.card>.num{font-size:3rem}}
 @media(hover:none){.card:hover{transform:none}}
 @media(prefers-reduced-motion:reduce){.card,.card:before,.card .ico,.card .tlink svg{transition:none!important}}
+
+/* =====================================================================
+   UPGRADE LAYER 2 — card-section backdrop, technology tiles, client wall,
+   checklists, snappier hovers. (Replaces services-cards.css.)
+   ===================================================================== */
+.sh.center{gap:20px}.sh.center>div{max-width:780px}
+
+/* tinted backdrop for card sections (home "What we build" + every card section on inner pages) */
+.svc{background:radial-gradient(760px 420px at 6% 0%,#d9e5ff 0,transparent 68%),radial-gradient(700px 440px at 100% 100%,#d3ecfb 0,transparent 68%),linear-gradient(180deg,#eef2ff 0%,#e4ebfc 100%);overflow:hidden;border-top:1px solid #dbe3f7;border-bottom:1px solid #dbe3f7}
+.svc:before{content:"";position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(#a9bbea 1.1px,transparent 1.2px);background-size:26px 26px;opacity:.5;-webkit-mask-image:linear-gradient(180deg,#000,transparent 70%);mask-image:linear-gradient(180deg,#000,transparent 70%)}
+.svc .container{position:relative}
+
+/* hovers were lagging behind the reveal animation: keep reveal timing, make hover instant */
+.pc,.acard,.sw .it,.tl .t,.bento .b,.tm,.tcard,.cdet .cd,.fi{transition:opacity .9s var(--ease),transform .5s var(--ease),box-shadow .4s var(--ease),border-color .4s var(--ease),background .4s}
+.pc:hover,.acard:hover,.sw .it:hover,.tl .t:hover,.bento .b:hover,.tm:hover,.tcard:hover,.cdet .cd:hover{transition-delay:0s}
+
+/* ---- technology tiles ---- */
+.techband{background:radial-gradient(660px 300px at 50% 0,#e4ecff,transparent 72%),linear-gradient(180deg,#fff,#f3f6ff);border-top:1px solid var(--line)}
+.tech{gap:20px}
+.tech .tc{--rgb:36,88,214;--tcol:#2458d6;padding:36px 14px 26px;border-radius:24px;border:1px solid var(--edge);background:linear-gradient(180deg,#fff 58%,rgba(var(--rgb),.08));box-shadow:var(--rest);transition:opacity .9s var(--ease),transform .5s var(--ease),box-shadow .45s var(--ease),border-color .45s var(--ease)}
+.tech .tc:nth-child(1){--rgb:255,45,32;--tcol:#c4261a}
+.tech .tc:nth-child(2){--rgb:119,123,179;--tcol:#4d518f}
+.tech .tc:nth-child(3){--rgb:0,117,143;--tcol:#00667c}
+.tech .tc:nth-child(4){--rgb:247,196,0;--tcol:#8a6a00}
+.tech .tc:nth-child(5){--rgb:36,88,214;--tcol:#2458d6}
+.tech .tc:nth-child(6){--rgb:245,165,36;--tcol:#9a6205}
+.tech .tc:before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:rgb(var(--rgb));transform:scaleX(.26);transform-origin:center;transition:transform .55s var(--ease)}
+.tech .tc:hover{transform:translateY(-10px);transition-delay:0s;border-color:rgba(var(--rgb),.55);box-shadow:0 1px 0 #fff inset,0 20px 36px -12px rgba(var(--rgb),.35),0 46px 70px -30px rgba(var(--rgb),.5)}
+.tech .tc:hover:before{transform:scaleX(1)}
+.tech .tc:after{background:radial-gradient(300px circle at var(--mx) var(--my),rgba(var(--rgb),.16),transparent 60%)}
+.tech .tc .ico.logo{width:74px;height:74px;margin:0 auto 20px;border-radius:23px;background:#fff;border:1px solid rgba(var(--rgb),.28);box-shadow:0 16px 28px -10px rgba(var(--rgb),.55),0 0 0 7px rgba(var(--rgb),.08);transition:transform .5s var(--ease)}
+.tech .tc .ico.logo img{width:38px;height:38px;object-fit:contain}
+.tech .tc:hover .ico.logo{transform:translateY(-4px) scale(1.08) rotate(-4deg)}
+.tech .tc b{font-size:1.02rem}
+.tech .tc span{display:inline-block;margin-top:10px;padding:4px 13px;border-radius:99px;background:rgba(var(--rgb),.11);color:var(--tcol);font:700 .7rem var(--f1);letter-spacing:.05em}
+
+/* ---- client wall ---- */
+.clients{background:radial-gradient(700px 280px at 50% 0,#e8eeff,transparent 72%),linear-gradient(180deg,#fff,#f2f5ff);border-top:1px solid var(--line)}
+.cl-grid{gap:20px}
+.cl{flex-direction:column;gap:16px;height:auto;min-height:196px;padding:30px 18px 22px;border-radius:24px;border-color:var(--edge);box-shadow:var(--rest);background:linear-gradient(180deg,#fff 62%,#f2f5ff)}
+.cl img{max-width:68%;max-height:84px;width:auto;height:auto}
+.cl:before{content:attr(title);order:2;font:700 .86rem/1.3 var(--f1);color:var(--navy);text-align:center;transition:color .3s}
+.cl:hover:before,.cl:focus-visible:before{color:var(--blue)}
+@media(max-width:760px){.cl{height:auto;min-height:152px;padding:22px 12px 16px;gap:12px}.cl img{max-height:60px}.cl:before{font-size:.78rem}}
+
+/* ---- checklists beside mockups become mini cards ---- */
+.show .ul{gap:12px}
+.show .ul li{align-items:center;padding:13px 16px;background:#fff;border:1px solid var(--edge);border-radius:16px;box-shadow:var(--rest2);transition:transform .35s var(--ease),border-color .35s,box-shadow .35s}
+.show .ul li:hover{transform:translateX(6px);border-color:rgba(18,184,134,.5);box-shadow:0 14px 28px -12px rgba(18,184,134,.35)}
+.show .ul li svg{flex:none;width:26px;height:26px;padding:5px;margin:0;border-radius:50%;background:linear-gradient(140deg,#12b886,#19b6ea);color:#fff;box-shadow:0 6px 12px -4px rgba(18,184,134,.6)}
+
+/* ---- FAQ: open item gets a coloured marker ---- */
+.fi{position:relative}
+.fi:before{content:"";position:absolute;left:0;top:14px;bottom:14px;width:4px;border-radius:0 4px 4px 0;background:var(--g2);transform:scaleY(0);transition:transform .4s var(--ease)}
+.fi.on:before{transform:scaleY(1)}
+.fi.on .fq .pl{background:var(--g2);color:#fff}
+
+.sh h2,.ph-hero h1{text-wrap:balance}
+/* a tinted band followed by a lavender band: lighten the second so the rhythm stays visible */
+.svc+.bg-lav{background:radial-gradient(#cdd7f3 1px,transparent 1.3px) 0 0/28px 28px,linear-gradient(180deg,#fafbff,#f2f5fe)}
+.show .ul{margin-top:26px}

@@ -174,6 +174,15 @@
     }
   })();
 
+  /* number watermark on icon cards that do not have one (same look as the home page) */
+  $$('.card').forEach(function(c){
+    if(c.querySelector('.num')||c.querySelector('.tlink')||!c.querySelector('.ico'))return;
+    var sibs=[].filter.call(c.parentNode.children,function(x){return x.classList&&x.classList.contains('card')});
+    var n=sibs.indexOf(c)+1,el=d.createElement('span');
+    el.className='num';el.setAttribute('aria-hidden','true');el.textContent=(n<10?'0':'')+n;
+    c.insertBefore(el,c.firstChild);
+  });
+
   /* cursor spotlight on cards (fine pointers only) */
   if(window.matchMedia&&window.matchMedia('(hover: hover) and (pointer: fine)').matches){
     $$('.card,.bento .b,.tech .tc').forEach(function(c){
