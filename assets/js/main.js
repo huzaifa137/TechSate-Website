@@ -259,7 +259,7 @@ navigator.serviceWorker.getRegistrations().then(function(rs){if(!rs.length)retur
       panels.forEach(function(p){p.hidden=p.getAttribute('data-dpanel')!==t.getAttribute('data-dtab')});go(cur(),0);
     })});
     $$('[data-dplay]').forEach(function(b){b.addEventListener('click',function(){
-      paused=!paused;$$('[data-dplay] span').forEach(function(s){s.textContent=T(paused?'Play tour':'Pause tour')});plan();
+      paused=!paused;$$('[data-dplay] span').forEach(function(s){s.textContent=T(paused?'Play tour':'Pause tour')});$$('[data-dplay] use').forEach(function(u){u.setAttribute('href',paused?'#i-play':'#i-pause')});plan();
     })});
     if('IntersectionObserver' in window){new IntersectionObserver(function(es){inView=es[0].isIntersecting;plan()},{threshold:.25}).observe(dm)}
     d.addEventListener('visibilitychange',plan);
