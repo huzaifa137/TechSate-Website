@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en" class="nojs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Activity log | TechSate Admin</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#071836">
+<link rel="icon" type="image/png" href="../assets/img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/admin.css">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('tsa:theme')||''}catch(e){}</script>
+</head>
+<body data-page="activity" data-title="Activity log">
+<div id="view">
+<div class="ph"><div><div class="crumbs"><a href="index.html">Admin</a><span>/</span><span>Organisation</span></div><h1>Activity log</h1><p>An audit trail of who did what, across the console.</p></div><div class="acts"><button class="btn" id="exp"><svg class="i"><use href="#i-download"/></svg>Export CSV</button></div></div>
+<div class="card"><div class="tbar"><div class="ig grow" style="max-width:320px"><svg class="i"><use href="#i-search"/></svg><input class="in sm" id="q" placeholder="Search actions" aria-label="Search activity"></div><select class="in sm" id="fU" style="width:auto" aria-label="Person"><option value="all">Everyone</option></select></div><div id="tbl"></div></div>
+</div>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/sprite.js"></script>
+<script src="assets/js/admin.js"></script>
+<script>
+(function(){
+ var C=TS.db.col('activity'),$=TS.$;
+ TS.db.col('users').all().forEach(function(u){$('#fU').insertAdjacentHTML('beforeend','<option value="'+u.id+'">'+TS.esc(u.name)+'</option>')});
+ var tb=TS.table($('#tbl'),{q:$('#q'),filters:[{el:$('#fU'),k:'user'}],search:['action','target',function(a){return TS.lookup.user(a.user).name}],rows:function(){return C.all()},sort:'at',dir:-1,size:12,cols:[
+  {k:'at',label:'When',render:function(a){return'<b class="sm">'+TS.ago(a.at)+'</b><div class="xs soft">'+TS.date(a.at)+' · '+new Date(a.at).toTimeString().slice(0,5)+'</div>'}},
+  {k:'user',label:'Person',val:function(a){return TS.lookup.user(a.user).name},render:function(a){var u=TS.lookup.user(a.user);return'<span class="row gap8">'+TS.av(u.name,'sm')+'<span class="sm b">'+TS.esc(u.name)+'</span></span>'}},
+  {k:'action',label:'Action',render:function(a){return'<span class="row gap8"><span class="chip" style="padding:5px 7px">'+TS.ic(a.icon||'activity')+'</span>'+TS.esc(a.action)+'</span>'}},{k:'target',label:'Details',render:function(a){return'<span class="sm muted">'+TS.esc(a.target)+'</span>'}}]});
+ $('#exp').onclick=function(){var r=[['When','Person','Action','Details']];C.all().forEach(function(a){r.push([a.at,TS.lookup.user(a.user).name,a.action,a.target])});TS.csv('techsate-activity.csv',r)};
+})();
+</script>
+</body>
+</html>

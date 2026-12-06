@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en" class="nojs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sign in | TechSate Admin</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#071836">
+<link rel="icon" type="image/png" href="../assets/img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/admin.css">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('tsa:theme')||''}catch(e){}</script>
+</head>
+<body data-page="login" data-title="Sign in">
+<div id="view">
+<div class="auth">
+ <section class="art">
+  <a href="../index.html" class="row" style="gap:12px;color:#fff"><img src="../assets/img/logo-mark-white.png" alt="" width="44" height="40" style="object-fit:contain"><span><b style="font:800 1.35rem var(--f1);letter-spacing:-.04em;display:block;line-height:1">Tech<span style="color:var(--cyan)">Sate</span></b><small style="font:600 .58rem var(--f2);letter-spacing:.2em;color:#8ea3d0">ADMIN CONSOLE</small></span></a>
+  <div>
+   <h1>Run every project, client and page from one place.</h1>
+   <p>Leads, delivery, billing, support and your website content, built for the way TechSate works with institutions.</p>
+  </div>
+  <div class="live" aria-hidden="true">
+   <div class="row between"><b style="font:700 .86rem var(--f1)">This week at TechSate</b><span class="xs" style="color:#8ea3d0">Sample data</span></div>
+   <div class="row"><i></i>3 new leads from the project wizard</div>
+   <div class="row"><i></i>SOZO platform launches in 9 days</div>
+   <div class="row"><i></i>2 support tickets need a reply today</div>
+  </div>
+ </section>
+ <section class="form">
+  <div class="box">
+   <h2>Welcome back</h2>
+   <p>Sign in to the TechSate admin console.</p>
+   <div id="err" class="callout hide" role="alert" style="background:#ffe6ec;border-color:#f7c3cf;margin-bottom:16px"><svg class="i" aria-hidden="true" style="color:#c0304f"><use href="#i-alert"/></svg><p id="errT" style="color:#8a1f38"></p></div>
+   <form id="lf" novalidate>
+    <div class="field"><label for="em">Work email</label><div class="ig"><svg class="i" aria-hidden="true"><use href="#i-mail"/></svg><input class="in" id="em" type="email" autocomplete="username" placeholder="you@techsate.com" required></div></div>
+    <div class="field"><div class="row between"><label for="pw">Password</label><a href="#" id="fg" class="xs b">Forgot password?</a></div><div class="pwd"><input class="in" id="pw" type="password" autocomplete="current-password" placeholder="Enter your password" required><button type="button" id="eye" aria-label="Show password"><svg class="i" aria-hidden="true"><use href="#i-eye"/></svg></button></div></div>
+    <label class="row sm" style="margin:4px 0 20px;cursor:pointer"><input type="checkbox" class="chk" id="rm"> Keep me signed in on this device</label>
+    <button class="btn btn-primary" style="width:100%;height:46px" id="go">Sign in</button>
+   </form>
+   <div class="callout" style="margin-top:22px" id="demo"><svg class="i" aria-hidden="true"><use href="#i-key"/></svg><p><b>Demo mode.</b> Sign in with <code>huzaifa@techsate.com</code> and password <code>techsate</code>. Data is stored in this browser only.</p></div>
+   <p class="xs soft" style="margin-top:22px;text-align:center">Protected area. Activity is logged. <a href="../index.html">Back to techsate.com</a></p>
+  </div>
+ </section>
+</div>
+</div>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/sprite.js"></script>
+<script src="assets/js/admin.js"></script>
+<script>
+(function(){
+ var $=TS.$;
+ if(TS.session()){location.replace('index.html');return}
+ var f=$('#lf'),err=$('#err');
+ function show(m){$('#errT').textContent=m;err.classList.remove('hide')}
+ $('#eye').onclick=function(){var p=$('#pw'),s=p.type==='password';p.type=s?'text':'password';this.setAttribute('aria-label',s?'Hide password':'Show password')};
+ $('#fg').onclick=function(e){e.preventDefault();TS.modal({title:'Reset your password',sub:'We will email a reset link to your work address.',body:'<div class="field"><label for="re">Work email</label><input class="in" id="re" type="email" placeholder="you@techsate.com"></div>',foot:[{label:'Cancel'},{label:'Send reset link',cls:'btn-primary',on:function(){TS.toast('If that address exists, a reset link is on its way.')}}]})};
+ f.onsubmit=function(e){e.preventDefault();err.classList.add('hide');var em=$('#em').value,pw=$('#pw').value;
+  if(!em||!pw){show('Enter your email and password.');return}
+  var b=$('#go');b.disabled=true;b.textContent='Signing in…';
+  setTimeout(function(){var r=TS.login(em,pw);if(r.ok){location.href='index.html'}else{b.disabled=false;b.textContent='Sign in';show(r.msg)}},500)};
+ $('#em').value='huzaifa@techsate.com';
+})();
+</script>
+</body>
+</html>
