@@ -104,19 +104,46 @@ navigator.serviceWorker.getRegistrations().then(function(rs){if(!rs.length)retur
     window.location.href='mailto:'+EMAIL+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
   }
 
-  /* contact form */
+  /* form delivery: POST to the endpoint, fall back to the visitor's email app */
+  var me=d.querySelector('script[src$="assets/js/main.js"]');
+  var ROOT=me?me.getAttribute('src').replace('assets/js/main.js',''):'';
+  var API_PATH=ROOT+'api/contact.php'; // change to '/api/contact' for Laravel, or a Formspree URL
+  var T0=Date.now();
+  $$('input[name="ts"]').forEach(function(i){i.value=T0});
+  function T(s){return(window.TSI18N&&window.TSI18N.t)?window.TSI18N.t(s):s}
+  function deliver(payload,done){
+    if(location.protocol==='file:'){done(false,'',true);return}
+    var ctrl=window.AbortController?new AbortController():null,to=setTimeout(function(){if(ctrl)ctrl.abort()},12000);
+    fetch(API_PATH,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload),signal:ctrl?ctrl.signal:undefined})
+      .then(function(r){return r.json().catch(function(){return{}}).then(function(j){return{s:r.status,j:j}})})
+      .then(function(x){clearTimeout(to);if(x.j&&x.j.ok)done(true);else if(x.j&&x.j.error&&x.s>=400&&x.s!==404&&x.s!==500)done(false,x.j.error,false);else done(false,'',true)})
+      .catch(function(){clearTimeout(to);done(false,'',true)});
+  }
+  function status(el,msg,bad){if(!el)return;el.textContent=msg;el.className='fstat'+(bad?' bad':'')}
+
   var cf=$('#contact-form');
   if(cf){cf.addEventListener('submit',function(e){
     e.preventDefault();if(!valid(cf))return;
-    var v=function(n){return(cf.elements[n]&&cf.elements[n].value)||'—'};
-    mail('Project enquiry — '+v('organisation'),'Name: '+v('name')+'\nEmail: '+v('email')+'\nOrganisation: '+v('organisation')+'\nInterest: '+v('project')+'\n\n'+v('message'));
-    $('#fstat').textContent='Opening your email app with the enquiry ready to send…';
+    var f=function(n){return(cf.elements[n]&&cf.elements[n].value)||''},btn=$('button[type=submit]',cf),st=$('#fstat');
+    var p={name:f('name'),email:f('email'),organisation:f('organisation'),project:f('project'),message:f('message'),website:f('website'),ts:f('ts'),subject:'Project enquiry'+(f('organisation')?' — '+f('organisation'):'')};
+    btn.disabled=true;status(st,T('Sending…'));
+    deliver(p,function(ok,err,fb){
+      btn.disabled=false;
+      if(ok){status(st,T('Thank you. Your enquiry has been sent. We will reply within one business day.'));cf.reset();$$('input[name="ts"]',cf).forEach(function(i){i.value=Date.now()})}
+      else if(fb){status(st,T('Opening your email app so you can send the enquiry…'));mail(p.subject,'Name: '+p.name+'\nEmail: '+p.email+'\nOrganisation: '+(p.organisation||'—')+'\nInterest: '+(p.project||'—')+'\n\n'+p.message)}
+      else status(st,err||T('Something went wrong. Please try again.'),true);
+    });
   })}
 
   /* newsletter */
   $$('.nl').forEach(function(f){f.addEventListener('submit',function(e){
-    e.preventDefault();var i=$('input',f);if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(i.value)){i.focus();return}
-    mail('Subscribe to TechSate insights','Please add me to the TechSate insights list: '+i.value);
+    e.preventDefault();var i=$('input',f),b=$('button',f);if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(i.value)){i.focus();return}
+    var p={name:'Newsletter subscriber',email:i.value,subject:'Newsletter subscription',message:'Please add me to the TechSate insights list.',ts:T0-5000};
+    b.disabled=true;
+    deliver(p,function(ok,err,fb){b.disabled=false;
+      if(ok){i.value='';i.placeholder=T('Thank you, you are subscribed.')}
+      else if(fb)mail('Subscribe to TechSate insights','Please add me to the TechSate insights list: '+i.value);
+      else{i.value='';i.placeholder=err||T('Please try again later.')}});
   })});
 
   /* project wizard */
@@ -153,9 +180,14 @@ navigator.serviceWorker.getRegistrations().then(function(rs){if(!rs.length)retur
     $$('[data-prev]',wz).forEach(function(b){b.addEventListener('click',function(){show(Math.max(cur-1,0))})});
     var send=$('#wiz-send');
     if(send)send.addEventListener('click',function(){
-      collect();
-      mail('Project brief — '+(data.org||data.name),'PROJECT BRIEF\n\nType: '+data.type+'\nCapabilities: '+data.features+'\nTimeline: '+data.timeline+'\nBudget: '+data.budget+'\n\nOrganisation: '+data.org+'\nContact: '+data.name+' ('+data.role+')\nEmail: '+data.email+'\n\nAbout the project:\n'+data.brief);
-      $('#wiz-status').textContent='Opening your email app with the brief ready to send…';
+      collect();var st=$('#wiz-status');
+      var msg='PROJECT BRIEF\n\nType: '+data.type+'\nCapabilities: '+data.features+'\nTimeline: '+data.timeline+'\nBudget: '+data.budget+'\n\nOrganisation: '+data.org+'\nContact: '+data.name+' ('+data.role+')\nEmail: '+data.email+'\n\nAbout the project:\n'+data.brief;
+      var p={name:data.name,email:data.email,organisation:data.org,project:data.type,message:msg,subject:'Project brief — '+(data.org||data.name),website:($('[name="website"]',wz)||{}).value||'',ts:($('[name="ts"]',wz)||{}).value||''};
+      send.disabled=true;status(st,T('Sending…'));
+      deliver(p,function(ok,err,fb){send.disabled=false;
+        if(ok)status(st,T('Thank you. Your brief has been sent. We will reply within one business day.'));
+        else if(fb){status(st,T('Opening your email app so you can send the enquiry…'));mail(p.subject,msg)}
+        else status(st,err||T('Something went wrong. Please try again.'),true)});
     });
     show(0);
   }
@@ -195,6 +227,43 @@ navigator.serviceWorker.getRegistrations().then(function(rs){if(!rs.length)retur
         if(!raf)raf=requestAnimationFrame(function(){raf=0;c.style.setProperty('--mx',x+'px');c.style.setProperty('--my',y+'px')});
       });
     });
+  }
+
+  /* dark mode */
+  $$('[data-theme-toggle]').forEach(function(b){b.addEventListener('click',function(){
+    var cur=d.documentElement.getAttribute('data-theme')==='dark'?'light':'dark';
+    d.documentElement.setAttribute('data-theme',cur);try{localStorage.setItem('ts-theme',cur)}catch(e){}
+  })});
+
+  /* guided demo tours */
+  var dm=$('#demos');
+  if(dm){
+    var dtabs=$$('[data-dtab]'),panels=$$('[data-dpanel]'),timer=null,paused=false,inView=true,DUR=6000,
+        reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var cur=function(){return panels.filter(function(p){return!p.hidden})[0]};
+    function go(p,i){
+      var st=$$('.dsteps button',p),sc=$$('.dscreen',p);
+      st.forEach(function(b){b.classList.remove('on')});void p.offsetWidth;
+      st.forEach(function(b,k){b.classList.toggle('on',k===i)});sc.forEach(function(s,k){s.classList.toggle('on',k===i)});
+      p.setAttribute('data-i',i);plan();
+    }
+    function plan(){
+      clearTimeout(timer);var p=cur();if(!p)return;var demo=$('.demo',p);
+      demo.style.setProperty('--dur',DUR+'ms');demo.classList.toggle('paused',paused||reduce);
+      if(paused||reduce||!inView||d.hidden)return;
+      timer=setTimeout(function(){var n=$$('.dsteps button',p).length;go(p,((+p.getAttribute('data-i')||0)+1)%n)},DUR);
+    }
+    panels.forEach(function(p){$$('.dsteps button',p).forEach(function(b,i){b.addEventListener('click',function(){go(p,i)})})});
+    dtabs.forEach(function(t){t.addEventListener('click',function(){
+      dtabs.forEach(function(x){x.classList.toggle('on',x===t)});
+      panels.forEach(function(p){p.hidden=p.getAttribute('data-dpanel')!==t.getAttribute('data-dtab')});go(cur(),0);
+    })});
+    $$('[data-dplay]').forEach(function(b){b.addEventListener('click',function(){
+      paused=!paused;$$('[data-dplay] span').forEach(function(s){s.textContent=T(paused?'Play tour':'Pause tour')});plan();
+    })});
+    if('IntersectionObserver' in window){new IntersectionObserver(function(es){inView=es[0].isIntersecting;plan()},{threshold:.25}).observe(dm)}
+    d.addEventListener('visibilitychange',plan);
+    var first=cur();if(first)go(first,0);
   }
 
   /* year */
