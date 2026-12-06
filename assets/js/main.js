@@ -157,6 +157,23 @@
     show(0);
   }
 
+  /* floating WhatsApp button (injected on every page) */
+  (function(){
+    var NUM='256702082209',page=(d.title||'').split('|')[0].trim();
+    var msg='Hello TechSate, I am on your website'+(page?' ('+page+')':'')+' and would like to discuss a project.';
+    var a=d.createElement('a');
+    a.className='wa-float';a.href='https://wa.me/'+NUM+'?text='+encodeURIComponent(msg);
+    a.target='_blank';a.rel='noreferrer noopener';a.setAttribute('aria-label','Chat with TechSate on WhatsApp');
+    a.innerHTML='<span class="wa-ic"><svg class="i" aria-hidden="true"><use href="#i-whatsapp"/></svg></span><span class="wa-lbl">Chat with us on WhatsApp</span>';
+    d.body.appendChild(a);
+    /* slide the label out once per session so visitors notice it */
+    var seen=false;try{seen=sessionStorage.getItem('wa-peek')==='1'}catch(e){}
+    if(!seen&&!window.matchMedia('(prefers-reduced-motion:reduce)').matches){
+      setTimeout(function(){a.classList.add('peek');try{sessionStorage.setItem('wa-peek','1')}catch(e){}
+        setTimeout(function(){a.classList.remove('peek')},5000)},2500);
+    }
+  })();
+
   /* year */
   $$('[data-year]').forEach(function(e){e.textContent=new Date().getFullYear()});
 })();

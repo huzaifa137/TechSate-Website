@@ -4,7 +4,8 @@
 
 ## Before launch
 1. Email: search & replace `hello@techsate.com` with your real address (all pages + `assets/js/main.js` reads it from `data-email`).
-2. Phone: add to footer/contact manually (none shown now).
+2. Phone/WhatsApp/address: set site-wide (topbar, footer, contact, about, floating WhatsApp button in `assets/js/main.js`). Change numbers by search & replace.
+2b. Placeholders: team names, testimonials and client logos carry a visible DRAFT badge (`class="draft"`). Replace with real content, then remove the class.
 3. Domain: replace `https://www.techsate.com` in `sitemap.xml`, `robots.txt` and the homepage JSON-LD.
 4. Product screenshots for UMSC Sharia Directorate, Ugandan Sheikhs, SMASA, Al-Hilal Online Academy, ITEB, KAMSSA, WAKATA, Lease Ventures and SOZO Property Consultants and SafeMom Uganda are self-hosted in `assets/img/projects/`. Other editorial/stock photos may still be hot-linked from Unsplash.
 5. Review case-study wording for accuracy against each real project, and the stats on the home/about pages.
