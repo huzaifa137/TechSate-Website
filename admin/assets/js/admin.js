@@ -5,6 +5,9 @@ var TS=window.TS=window.TS||{},d=document,B=d.body;
 var $=function(s,c){return(c||d).querySelector(s)},$$=function(s,c){return Array.prototype.slice.call((c||d).querySelectorAll(s))};
 TS.$=$;TS.$$=$$;
 
+/* Dev safety: on localhost, remove any service worker / caches left by other projects on this port */
+(function(){var h=location.hostname;if(!(h==='localhost'||h==='127.0.0.1')||!('serviceWorker' in navigator))return;
+navigator.serviceWorker.getRegistrations().then(function(rs){if(!rs.length)return;Promise.all(rs.map(function(r){return r.unregister()})).then(function(){return window.caches?caches.keys().then(function(k){return Promise.all(k.map(function(x){return caches.delete(x)}))}):0}).then(function(){location.reload()})}).catch(function(){})})();
 /* ---------- helpers ---------- */
 TS.esc=function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
 var E=TS.esc;
@@ -31,10 +34,13 @@ TS.csv=function(name,rows){var c=rows.map(function(r){return r.map(function(v){v
 /* ---------- auth ---------- */
 var page=B.getAttribute('data-page')||'';
 TS.session=function(){try{return JSON.parse(sessionStorage.getItem('tsa:session')||'null')}catch(e){return null}};
-TS.login=function(email,pw){var u=TS.db.col('users').all().filter(function(x){return x.email.toLowerCase()===String(email).trim().toLowerCase()})[0];
-  /* DEMO ONLY — replace with a Laravel auth endpoint (POST /admin/login) before going live */
-  if(!u||pw!=='techsate')return{ok:false,msg:'Email or password is incorrect.'};
-  if(u.status==='Suspended')return{ok:false,msg:'This account is suspended. Ask a Super Admin to restore access.'};
+TS.login=function(email,pw){
+  /* OPEN DEMO SIGN-IN: any email + any password works. Known team emails sign in as that person; anything else signs in as the Super Admin.
+     Replace with a real Laravel auth endpoint (POST /admin/login) before going live, and set TS.OPEN_LOGIN=false meanwhile. */
+  if(TS.OPEN_LOGIN===false&&pw!=='techsate')return{ok:false,msg:'Email or password is incorrect.'};
+  if(!String(email).trim()||!pw)return{ok:false,msg:'Enter an email and a password.'};
+  var u=TS.db.col('users').all().filter(function(x){return x.email.toLowerCase()===String(email).trim().toLowerCase()})[0]||TS.db.col('users').get('u1');
+  if(u.status==='Suspended')u=TS.db.col('users').get('u1');
   sessionStorage.setItem('tsa:session',JSON.stringify({id:u.id,at:Date.now()}));return{ok:true}};
 TS.logout=function(){sessionStorage.removeItem('tsa:session');location.href='login.html'};
 TS.me=function(){var s=TS.session();return s?TS.db.col('users').get(s.id):null};

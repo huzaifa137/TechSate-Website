@@ -40,7 +40,7 @@
     <label class="row sm" style="margin:4px 0 20px;cursor:pointer"><input type="checkbox" class="chk" id="rm"> Keep me signed in on this device</label>
     <button class="btn btn-primary" style="width:100%;height:46px" id="go">Sign in</button>
    </form>
-   <div class="callout" style="margin-top:22px" id="demo"><svg class="i" aria-hidden="true"><use href="#i-key"/></svg><p><b>Demo mode.</b> Sign in with <code>huzaifa@techsate.com</code> and password <code>techsate</code>. Data is stored in this browser only.</p></div>
+   <div class="callout" style="margin-top:22px" id="demo"><svg class="i" aria-hidden="true"><use href="#i-key"/></svg><p><b>Demo mode.</b> Enter any email and password to continue. Data is stored in this browser only.</p></div>
    <p class="xs soft" style="margin-top:22px;text-align:center">Protected area. Activity is logged. <a href="../index.html">Back to techsate.com</a></p>
   </div>
  </section>
@@ -62,7 +62,7 @@
   if(!em||!pw){show('Enter your email and password.');return}
   var b=$('#go');b.disabled=true;b.textContent='Signing in…';
   setTimeout(function(){var r=TS.login(em,pw);if(r.ok){location.href='index.html'}else{b.disabled=false;b.textContent='Sign in';show(r.msg)}},500)};
- $('#em').value='huzaifa@techsate.com';
+ 
 })();
 </script>
 </body>

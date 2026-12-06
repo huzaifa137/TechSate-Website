@@ -56,7 +56,7 @@ Conventions
 6. Real file uploads for the media library and portfolio images; rich-text editor upgrade for articles.
 
 ## 5. Known limitations / do-not-forget
-- **Auth is a demo.** `TS.login` accepts any seeded user with password `techsate`, and the login page prints that hint. **Remove the hint and replace with real auth before deploying.** Admin pages are `noindex`, but static files are public, so deploy `/admin` behind server auth.
+- **Auth is an OPEN demo.** `TS.login` accepts any email + password (known team emails sign in as that person, anything else as Super Admin). Set `TS.OPEN_LOGIN=false` to require password `techsate`. **Replace with real auth before deploying.** Admin pages are `noindex`, but static files are public, so deploy `/admin` behind server auth.
 - Data is per-browser (localStorage). Nothing is shared between users until the API exists.
 - Seed names for leads/invoices/tickets are fictional; client names mirror the real portfolio.
 - Fonts load from Google Fonts like the public site.
@@ -74,7 +74,7 @@ Conventions
 cd TechSate-Website
 python -m http.server 8000
 # open http://localhost:8000/admin/login.html
-# demo login: huzaifa@techsate.com / techsate
+# demo login: any email and password
 ```
 Reset sample data any time: Settings → Data & backups → Reset, or bump `VERSION` in `data.js`.
 
@@ -83,3 +83,6 @@ Reset sample data any time: Settings → Data & backups → Reset, or bump `VERS
 - Reuse `TS.table`, `TS.modal({drawer:1})`, `TS.form/TS.read/TS.valid`, `TS.statCard`, `TS.chart.*` instead of writing new UI code.
 - Test with Playwright (Python) against `python -m http.server`; set `sessionStorage['tsa:session']={"id":"u1"}` to skip login.
 - Backend phase suggestion: Laravel 11 + Sanctum, one `AdminApiController` per collection mirroring the `TS.db.col` method names, policies generated from the permission matrix.
+
+## 9. Troubleshooting
+- Seeing `/offline-pages` or stale pages/images on `127.0.0.1:8000`? Another project left a **service worker** on that address:port. `admin.js` and `main.js` now unregister workers on localhost automatically (one reload). Manual fix: DevTools → Application → Service Workers → Unregister, and Storage → Clear site data. Or use a different port, e.g. `python -m http.server 8080`.

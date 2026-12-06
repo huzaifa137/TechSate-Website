@@ -18,5 +18,4 @@ index, about, services (+6), solutions (+5), work (+10 case studies), process, t
 ## Admin console
 A full back-office UI lives in `/admin/` (19 pages: dashboard, leads, clients, invoices, projects, tickets, inbox, analytics, portfolio, insights, services, careers, SEO, media, team, roles, activity, settings). Open `admin/login.html` (demo: huzaifa@techsate.com / techsate). It runs on sample data in localStorage until the API exists. See `admin/project_status.md` for architecture, status and next steps. Protect `/admin` with real authentication before deploying.
 
-
 To run it, open admin/login.html from a local server (python -m http.server 8000) and sign in with huzaifa@techsate.com / techsate. The login is a demo only.

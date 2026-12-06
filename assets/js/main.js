@@ -1,3 +1,6 @@
+/* Dev safety: on localhost, remove any service worker / caches left by other projects on this port */
+(function(){var h=location.hostname;if(!(h==='localhost'||h==='127.0.0.1')||!('serviceWorker' in navigator))return;
+navigator.serviceWorker.getRegistrations().then(function(rs){if(!rs.length)return;Promise.all(rs.map(function(r){return r.unregister()})).then(function(){return window.caches?caches.keys().then(function(k){return Promise.all(k.map(function(x){return caches.delete(x)}))}):0}).then(function(){location.reload()})}).catch(function(){})})();
 /* TechSate Technologies — interactions */
 (function(){
   'use strict';
