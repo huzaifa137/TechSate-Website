@@ -6,10 +6,10 @@
 1. Email: search & replace `hello@techsate.com` with your real address (all pages + `assets/js/main.js` reads it from `data-email`).
 2. Phone: add to footer/contact manually (none shown now).
 3. Domain: replace `https://www.techsate.com` in `sitemap.xml`, `robots.txt` and the homepage JSON-LD.
-4. Product screenshots for UMSC Sharia Directorate, Ugandan Sheikhs, SMASA, Al-Hilal Online Academy, ITEB, KAMSSA, WAKATA, Lease Ventures and SOZO Property Consultants are self-hosted in `assets/img/projects/`. Other editorial/stock photos may still be hot-linked from Unsplash.
+4. Product screenshots for UMSC Sharia Directorate, Ugandan Sheikhs, SMASA, Al-Hilal Online Academy, ITEB, KAMSSA, WAKATA, Lease Ventures and SOZO Property Consultants and SafeMom Uganda are self-hosted in `assets/img/projects/`. Other editorial/stock photos may still be hot-linked from Unsplash.
 5. Review case-study wording for accuracy against each real project, and the stats on the home/about pages.
 6. Forms open the visitor's email app (mailto). Connect Formspree/Netlify Forms/your Laravel API for direct submissions.
 7. Have Privacy/Terms reviewed by your legal adviser.
 
 ## Structure
-index, about, services (+6), solutions (+5), work (+9 case studies), process, technology, security, insights (+3), careers, contact, start-project (brief wizard), faq, privacy, terms, 404.
+index, about, services (+6), solutions (+5), work (+10 case studies), process, technology, security, insights (+3), careers, contact, start-project (brief wizard), faq, privacy, terms, 404.
