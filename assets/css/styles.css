@@ -2,7 +2,7 @@
 :root{
   --navy:#071836;--navy2:#0c2350;--ink:#0e1d3d;--muted:#58647f;--soft:#8791aa;
   --blue:#2458d6;--blue2:#3b7bf2;--cyan:#19b6ea;--indigo:#5b5ff0;--violet:#8b6cf6;--green:#12b886;--amber:#f5a524;--rose:#f0587a;
-  --lav:#f1f4ff;--lav2:#e8edff;--line:#e2e8f5;--paper:#fbfcff;--white:#fff;
+  --lav:#f1f4ff;--lav2:#e8edff;--line:#d6dff3;--paper:#fbfcff;--white:#fff;
   --g1:linear-gradient(135deg,#2458d6 0%,#19b6ea 100%);
   --g2:linear-gradient(135deg,#5b5ff0 0%,#2458d6 100%);
   --gtext:linear-gradient(100deg,#2458d6 0%,#5b5ff0 45%,#19b6ea 100%);
@@ -479,3 +479,83 @@ svg.i{width:1.25em;height:1.25em;fill:none;stroke:currentColor;stroke-width:1.8;
 @media(max-width:1100px){.cl-grid{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:760px){.cl-grid{grid-template-columns:repeat(2,1fr);gap:12px}.cl{height:120px}.cs-logo{width:76px;height:76px}}
 @media(prefers-reduced-motion:reduce){.cl,.cl img{transition:none!important;animation:none!important}.cl{opacity:1;transform:none}}
+
+/* =====================================================================
+   POLISH LAYER — clearer surfaces, real depth and stronger edges, site-wide.
+   Cards used to share the page's colour; everything below makes each surface
+   read clearly at rest, not only on hover.
+   ===================================================================== */
+:root{--edge:#cdd8f1;--rest:0 1px 0 #fff inset,0 1px 2px rgba(20,40,100,.06),0 10px 24px -8px rgba(30,60,140,.16),0 28px 50px -26px rgba(30,60,140,.22);--rest2:0 1px 2px rgba(20,40,100,.06),0 8px 20px -10px rgba(30,60,140,.2)}
+::selection{background:#cfe0ff;color:var(--navy)}
+a:focus-visible,button:focus-visible,[tabindex]:focus-visible,summary:focus-visible{outline:3px solid #2458d666;outline-offset:3px}
+
+/* section bands: deeper tint, fine hairlines and a faint dot grid so each band is distinct */
+.bg-lav{background:radial-gradient(#c2cef0 1px,transparent 1.3px) 0 0/28px 28px,linear-gradient(180deg,#eff3ff,#e6ecfd);border-top:1px solid #dbe3f7;border-bottom:1px solid #dbe3f7}
+.bg-white{border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+
+/* feature cards: solid surface, colour-coded, spotlight on hover */
+.card{--c1:#2458d6;--c2:#5b5ff0;--rgb:36,88,214;--mx:50%;--my:0%}
+.card.tint2{--c1:#19b6ea;--c2:#2458d6;--rgb:25,150,220}
+.card.tint3{--c1:#8b6cf6;--c2:#5b5ff0;--rgb:123,92,240}
+.card.tint4{--c1:#12b886;--c2:#19b6ea;--rgb:18,170,130}
+.card.tint5{--c1:#f5a524;--c2:#f0587a;--rgb:240,130,60}
+.card.tint6{--c1:#5b5ff0;--c2:#19b6ea;--rgb:70,110,235}
+.card,.card.tint1,.card.tint2,.card.tint3,.card.tint4,.card.tint5,.card.tint6{
+  background:linear-gradient(180deg,#fff 58%,rgba(var(--rgb),.055));
+  border:1px solid var(--edge);border-radius:24px;padding:34px 30px 30px;isolation:isolate;
+  box-shadow:var(--rest);
+  transition:opacity .9s var(--ease),transform .55s var(--ease),box-shadow .45s var(--ease),border-color .45s var(--ease)}
+.card:hover{transform:translateY(-10px);transition-delay:0s;border-color:rgba(var(--rgb),.55);
+  box-shadow:0 1px 0 #fff inset,0 2px 4px rgba(20,40,100,.05),0 18px 36px -10px rgba(var(--rgb),.30),0 44px 70px -28px rgba(var(--rgb),.45)}
+.card:before{content:"";position:absolute;left:30px;top:0;width:52px;height:4px;border-radius:0 0 6px 6px;background:linear-gradient(90deg,var(--c1),var(--c2));transition:width .55s var(--ease),left .55s var(--ease),border-radius .55s var(--ease);z-index:2}
+.card:hover:before{left:0;width:100%;border-radius:0}
+.card:after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;opacity:0;transition:opacity .4s;background:radial-gradient(380px circle at var(--mx) var(--my),rgba(var(--rgb),.16),transparent 60%)}
+.card:hover:after{opacity:1}
+.card>*{position:relative;z-index:1}
+.card .ico{width:60px;height:60px;border-radius:19px;margin-bottom:26px;font-size:1.4rem;background:linear-gradient(140deg,var(--c1),var(--c2));color:#fff;box-shadow:0 14px 26px -8px rgba(var(--rgb),.6),0 0 0 6px rgba(var(--rgb),.09);transition:transform .5s var(--ease),box-shadow .5s var(--ease)}
+.card:hover .ico{background:linear-gradient(140deg,var(--c1),var(--c2));color:#fff;transform:translateY(-3px) rotate(-6deg) scale(1.07);box-shadow:0 20px 34px -8px rgba(var(--rgb),.7),0 0 0 9px rgba(var(--rgb),.12)}
+.card>.num{position:absolute;right:24px;top:20px;z-index:1;font-size:3.6rem;color:rgba(var(--rgb),.13);transition:color .4s,transform .5s var(--ease)}
+.card:hover>.num{color:rgba(var(--rgb),.26);transform:translateY(-3px)}
+.card h3{font-size:1.2rem;margin-bottom:10px;color:var(--navy)}
+.card p{color:#4e5b78}
+.card .tlink{margin-top:6px;color:rgb(var(--rgb));gap:10px}
+.card .tlink svg{width:28px;height:28px;padding:6px;border-radius:50%;background:rgba(var(--rgb),.12);transition:.4s var(--ease)}
+.card:hover .tlink svg{background:linear-gradient(140deg,var(--c1),var(--c2));color:#fff;transform:translateX(6px);box-shadow:0 8px 16px -4px rgba(var(--rgb),.6)}
+
+/* bento, project, article, timeline, tech, list, FAQ, option and fact surfaces */
+.bento .b{border-color:var(--edge);box-shadow:var(--rest)}
+.bento .b.dark{border-color:#17306a;box-shadow:0 26px 50px -22px rgba(7,24,54,.55)}
+.bento .b.blue{box-shadow:0 26px 50px -20px rgba(36,88,214,.55)}
+.pc,.acard{border-color:var(--edge);box-shadow:var(--rest)}
+.pc:hover,.acard:hover{border-color:rgba(36,88,214,.38)}
+.tl .t,.tech .tc,.sw .it,.fi,.facts,.sidebox,.sum{border-color:var(--edge);box-shadow:var(--rest2)}
+.opt{border-color:#c4d0ec;box-shadow:var(--rest2)}
+.opt:hover{border-color:#8fa9ee}
+.stats{border-color:var(--edge)}
+.form{border-color:var(--edge)}
+.fld input,.fld select,.fld textarea{border-color:#c4d0ec;background:#fff}
+.fb{border-color:#c4d0ec;box-shadow:var(--rest2)}
+.tag{border-color:#cbd7f4}
+.browser{border-color:var(--edge)}
+.ph{box-shadow:0 1px 2px rgba(20,40,100,.08),0 22px 44px -20px rgba(30,60,140,.32),0 0 0 1px rgba(36,88,214,.08)}
+.fi.on{border-color:rgba(36,88,214,.45)}
+
+/* cursor spotlight on bento + tech tiles (position set in main.js) */
+.tech .tc{position:relative;overflow:hidden}
+.bento .b:not(.dark):not(.blue),.tech .tc{--mx:50%;--my:0%}
+.bento .b:not(.dark):not(.blue):after,.tech .tc:after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .4s;background:radial-gradient(340px circle at var(--mx) var(--my),rgba(36,88,214,.10),transparent 60%)}
+.bento .b:not(.dark):not(.blue):hover:after,.tech .tc:hover:after{opacity:1}
+
+/* clients, testimonials, team, company details, contact info */
+.cl,.tm,.tcard,.cdet .cd,.cinfo,.plist a,.pillnav a,.cs-logo,.mapbox{border-color:var(--edge)}
+.cl,.cinfo,.plist a,.pillnav a,.cs-logo{box-shadow:var(--rest2)}
+.tm,.tcard,.cdet .cd{box-shadow:var(--rest);transition:transform .4s var(--ease),box-shadow .4s var(--ease),border-color .4s}
+.tm:hover,.tcard:hover,.cdet .cd:hover{transform:translateY(-6px);border-color:rgba(36,88,214,.4);box-shadow:var(--sh2)}
+.tcard{position:relative;overflow:hidden}
+.tcard:before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:var(--g1)}
+.cdet .cd .ico,.cinfo .ico{background:var(--g2);color:#fff;box-shadow:0 10px 20px -6px rgba(36,88,214,.5)}
+@media(hover:none){.tm:hover,.tcard:hover,.cdet .cd:hover{transform:none}}
+
+@media(max-width:760px){.card{padding:30px 24px 26px}.card>.num{font-size:3rem}}
+@media(hover:none){.card:hover{transform:none}}
+@media(prefers-reduced-motion:reduce){.card,.card:before,.card .ico,.card .tlink svg{transition:none!important}}

@@ -174,6 +174,17 @@
     }
   })();
 
+  /* cursor spotlight on cards (fine pointers only) */
+  if(window.matchMedia&&window.matchMedia('(hover: hover) and (pointer: fine)').matches){
+    $$('.card,.bento .b,.tech .tc').forEach(function(c){
+      var raf=0,x=0,y=0;
+      c.addEventListener('pointermove',function(e){
+        var r=c.getBoundingClientRect();x=e.clientX-r.left;y=e.clientY-r.top;
+        if(!raf)raf=requestAnimationFrame(function(){raf=0;c.style.setProperty('--mx',x+'px');c.style.setProperty('--my',y+'px')});
+      });
+    });
+  }
+
   /* year */
   $$('[data-year]').forEach(function(e){e.textContent=new Date().getFullYear()});
 })();
