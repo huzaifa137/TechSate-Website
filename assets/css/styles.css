@@ -800,6 +800,9 @@ html[data-theme=dark]{--soft:#8fa0c9;--gtext:linear-gradient(100deg,#7ba6ff 0%,#
 /* "How we work" number badge sat on white with a light-blue number */
 [data-theme=dark] .step .n{background:#0d1b3a;color:var(--blue);box-shadow:0 0 0 1px var(--line),var(--sh1)}
 
+/* client names are CSS-generated (.cl:before = the title) and were navy on dark; hover colour already flips via --blue */
+[data-theme=dark] .cl:before{color:var(--hd)}
+
 /* technology tags: brand colours lightened for dark backgrounds */
 [data-theme=dark] .tech .tc:nth-child(1){--tcol:#ff8a7a}
 [data-theme=dark] .tech .tc:nth-child(2){--tcol:#b4b8f0}
