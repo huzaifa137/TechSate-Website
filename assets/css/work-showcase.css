@@ -91,3 +91,17 @@
 }
 @media(hover:none){.wk-card:hover{transform:none}.wk-card:hover .wk-phone{transform:none}.wk-card:hover .wk-shot{transform:scale(1.02);object-position:left top}}
 @media(prefers-reduced-motion:reduce){.wk-card,.wk-shot,.wk-phone,.wk-arr,.work-bg i{transition:none!important;animation:none!important}}
+
+/* ---------- Dark mode (section panel, filters, cards) ----------
+   Tokens flip automatically; everything below replaces a light-only colour. */
+[data-theme=dark] .work-sec{border-color:var(--line);background:radial-gradient(880px 460px at 92% -6%,#12306b 0,transparent 64%),radial-gradient(760px 520px at 0% 104%,#0b3a63 0,transparent 66%),radial-gradient(560px 340px at 52% 46%,#1b1f5e 0,transparent 72%),linear-gradient(180deg,#081730,#060f24)}
+[data-theme=dark] .work-sec:before{background-image:radial-gradient(#27407f 1.1px,transparent 1.2px);opacity:.5}
+[data-theme=dark] .work-bg i{opacity:.16}
+[data-theme=dark] .wk-f small{background:#16295c;color:#9ec0ff}
+[data-theme=dark] .wk-f.on small{background:rgba(7,15,40,.4);color:#fff}
+[data-theme=dark] .wk-media:after{background:linear-gradient(180deg,rgba(13,27,58,0) 58%,rgba(13,27,58,.55) 80%,rgba(13,27,58,.96) 100%)}
+[data-theme=dark] .wk-idx{background:rgba(13,27,58,.88);border-color:var(--line);color:#b4c8ff;color:color-mix(in srgb,rgb(var(--rgb)) 40%,#fff)}
+[data-theme=dark] .wk-body p{color:var(--muted)}
+[data-theme=dark] .wk-go{color:#9ec0ff;color:color-mix(in srgb,rgb(var(--rgb)) 40%,#fff)}
+[data-theme=dark] .wk-arr{background:rgba(255,255,255,.1)}
+[data-theme=dark] .wk-card:hover .wk-arr{color:#fff}

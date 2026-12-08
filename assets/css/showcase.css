@@ -140,3 +140,10 @@
   .sc-slide[data-pos="0"] .sc-phone,.sc-chip,.sc-chip .live:after{animation:none!important}
   .sc-dot.on i{transform:scaleX(1)}
 }
+
+/* ---------- Dark mode (hero carousel controls and counter) ---------- */
+[data-theme=dark] .sc-count b{color:var(--hd)}
+[data-theme=dark] .sc-arrow{background:#0d1b3a;border-color:var(--line);color:var(--hd)}
+[data-theme=dark] .sc-arrow:hover{border-color:var(--blue);color:var(--blue)}
+[data-theme=dark] .sc-dot b{background:#27407f}
+[data-theme=dark] .sc-dot:hover b{background:#3a5bb0}

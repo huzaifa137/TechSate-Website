@@ -119,7 +119,7 @@ svg.i{width:1.25em;height:1.25em;fill:none;stroke:currentColor;stroke-width:1.8;
 /* mock UI primitives */
 .browser{background:#fff;border-radius:20px;border:1px solid #dfe6f7;box-shadow:var(--sh3);overflow:hidden}
 .bar{height:40px;background:#f4f6fc;border-bottom:1px solid #e6ebf6;display:flex;align-items:center;gap:7px;padding:0 16px}.bar i{width:10px;height:10px;border-radius:50%;background:#ff6b6b}.bar i:nth-child(2){background:#ffc14d}.bar i:nth-child(3){background:#3ddc97}
-.bar .url{margin-left:14px;flex:1;max-width:340px;height:24px;border-radius:99px;background:#fff;border:1px solid #e3e9f6;font:500 .68rem var(--f2);color:#66718d;display:flex;align-items:center;padding:0 12px;gap:6px}
+.bar .url{margin-left:14px;flex:1;max-width:340px;height:24px;border-radius:99px;background:#fff;border:1px solid #e3e9f6;font:500 .68rem var(--f2);color:#5a6580;display:flex;align-items:center;padding:0 12px;gap:6px}
 .dash{display:grid;grid-template-columns:62px 1fr;min-height:360px;font-family:var(--f2)}
 .dash .side{background:linear-gradient(180deg,#f7f9ff,#eef2ff);border-right:1px solid #e6ebf6;padding:16px 0;display:flex;flex-direction:column;align-items:center;gap:10px}
 .dash .side .lg{width:34px;height:34px;border-radius:11px;background:var(--g2);margin-bottom:8px;display:grid;place-items:center;color:#fff}
@@ -473,8 +473,8 @@ svg.i{width:1.25em;height:1.25em;fill:none;stroke:currentColor;stroke-width:1.8;
 /* logo in testimonial + case study */
 .cl-mark{width:54px;height:54px;border-radius:14px;background:#fff;border:1px solid var(--line);padding:6px}
 .cl-mark img{width:100%;height:100%;object-fit:contain;background:transparent}
-.cs-logo{width:92px;height:92px;border-radius:22px;background:#fff;border:1px solid var(--line);box-shadow:var(--sh1);display:grid;place-items:center;padding:12px;margin-bottom:22px}
-.cs-logo img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain}
+.cs-logo{width:92px;height:92px;border-radius:22px;background:#fff;border:1px solid var(--line);box-shadow:var(--sh1);display:block;padding:12px;margin-bottom:22px;overflow:hidden}
+.cs-logo img{display:block;width:100%;height:100%;max-width:none;max-height:none;object-fit:contain;object-position:center}
 
 @media(max-width:1100px){.cl-grid{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:760px){.cl-grid{grid-template-columns:repeat(2,1fr);gap:12px}.cl{height:120px}.cs-logo{width:76px;height:76px}}
@@ -758,3 +758,52 @@ html[dir=rtl] a[href^="tel:"]{direction:ltr;unicode-bidi:isolate}
 [data-theme=dark] .wk-card{background:#0d1b3a;border-color:var(--line);color:var(--hd)}[data-theme=dark] .wk-body h3{color:var(--hd)}
 [data-theme=dark] .wk-chip{background:rgba(13,27,58,.88);border-color:var(--line);color:var(--hd)}
 [data-theme=dark] .wk-media{background:linear-gradient(135deg,#102760,#0d3a6b)}
+
+/* ==========================================================================
+   DARK MODE: READABILITY SYSTEM
+   How dark mode works on this site (keep these rules when adding components):
+   1. Text on a dark surface uses the flipping tokens: --hd (headings),
+      --ink (body), --muted / --soft (secondary), --blue (accent / links).
+      Never use --navy, #fff-on-light greys or hard-coded dark hexes for text:
+      --navy does not flip and is reserved for always-dark backgrounds.
+   2. Surfaces that stay LIGHT in dark mode (browser / phone mock-up screens)
+      are "light islands": they restore the light tokens, so everything
+      inside keeps dark-on-light text.
+   3. Placeholders, per-brand tag colours and decorative numerals are set
+      explicitly below because the browser defaults are unreadable on dark.
+   4. Check any change with:  python tools/dark-mode-audit.py
+      (WCAG AA: 4.5:1 for text, 3:1 for large text, every page and state.)
+   ========================================================================== */
+html[data-theme=dark]{--soft:#8fa0c9;--gtext:linear-gradient(100deg,#7ba6ff 0%,#a8a4ff 45%,#4cc9f5 100%)}
+
+/* light islands: mock-up screens keep the light palette */
+[data-theme=dark] .browser,[data-theme=dark] .phone{color-scheme:light;color:#0e1d3d;--paper:#fbfcff;--ink:#0e1d3d;--hd:#071836;--muted:#58647f;--soft:#68738f;--lav:#f1f4ff;--lav2:#e8edff;--line:#d6dff3;--blue:#2458d6}
+
+/* cards: title, body and watermark number were navy / grey on dark navy */
+[data-theme=dark] .card h3{color:var(--hd)}
+[data-theme=dark] .card p{color:var(--muted)}
+[data-theme=dark] .card .num{color:#5372c4}
+[data-theme=dark] .card:hover>.num{color:#7f9fe6}
+
+/* form placeholders (the footer newsletter box is dark in both themes) */
+[data-theme=dark] ::placeholder{color:#8fa0c9;opacity:1}
+.nl input::placeholder{color:#a9b8da;opacity:1}
+
+/* call-to-action band: keep white text on the blue end of the gradient */
+[data-theme=dark] .cta{background:linear-gradient(120deg,#1a3aa8 0%,#2f45d6 55%,#1668b8 100%)}
+[data-theme=dark] .cta p{color:#f4f7ff}
+[data-theme=dark] .btn-outline-l:hover{background:#071836a6;border-color:#ffffff99}
+
+/* photo cards: stronger bottom overlay so white text stays readable when the photo zooms on hover */
+.ind:after{background:linear-gradient(180deg,#07183600 10%,#071836b8 48%,#071836f2 82%)}
+
+/* "How we work" number badge sat on white with a light-blue number */
+[data-theme=dark] .step .n{background:#0d1b3a;color:var(--blue);box-shadow:0 0 0 1px var(--line),var(--sh1)}
+
+/* technology tags: brand colours lightened for dark backgrounds */
+[data-theme=dark] .tech .tc:nth-child(1){--tcol:#ff8a7a}
+[data-theme=dark] .tech .tc:nth-child(2){--tcol:#b4b8f0}
+[data-theme=dark] .tech .tc:nth-child(3){--tcol:#4cc9f5}
+[data-theme=dark] .tech .tc:nth-child(4){--tcol:#ffd34d}
+[data-theme=dark] .tech .tc:nth-child(5){--tcol:#8db1ff}
+[data-theme=dark] .tech .tc:nth-child(6){--tcol:#ffbe5c}
