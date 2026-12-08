@@ -810,3 +810,48 @@ html[data-theme=dark]{--soft:#8fa0c9;--gtext:linear-gradient(100deg,#7ba6ff 0%,#
 [data-theme=dark] .tech .tc:nth-child(4){--tcol:#ffd34d}
 [data-theme=dark] .tech .tc:nth-child(5){--tcol:#8db1ff}
 [data-theme=dark] .tech .tc:nth-child(6){--tcol:#ffbe5c}
+
+/* ==========================================================================
+   LANGUAGE SWITCHER: globe + the active language, with a menu
+   Built by assets/js/i18n.js from the [data-lang-toggle] buttons.
+   Header: pill that opens a menu.  Mobile drawer (.lsw--inline): both
+   languages side by side.  Phones: the pill shortens to EN / AR.
+   ========================================================================== */
+.lsw{position:relative;display:inline-block;flex:none;line-height:1}
+.lsw-btn{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--hd);font:700 .85rem var(--f1);cursor:pointer;white-space:nowrap;transition:.25s var(--ease)}
+.lsw-btn:hover,.lsw.is-open .lsw-btn{border-color:var(--blue);color:var(--blue)}
+.lsw-btn:focus-visible,.lsw-item:focus-visible{outline:3px solid #2458d666;outline-offset:2px}
+.lsw-btn svg.i{width:18px;height:18px;flex:none}
+.lsw-btn svg.i.lsw-caret{width:12px;height:12px;opacity:.7;transition:transform .2s}
+.lsw.is-open .lsw-caret{transform:rotate(180deg)}
+.lsw-short{display:none}
+.lsw-menu{position:absolute;top:calc(100% + 8px);inset-inline-end:0;z-index:60;min-width:184px;margin:0;padding:6px;list-style:none;background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:var(--sh2);opacity:0;visibility:hidden;transform:translateY(-6px);transition:opacity .18s,transform .18s,visibility .18s}
+.lsw.is-open .lsw-menu{opacity:1;visibility:visible;transform:none}
+.lsw-item{display:flex;align-items:center;gap:10px;width:100%;padding:9px 10px;border:0;border-radius:11px;background:none;color:var(--hd);font:600 .9rem var(--f1);cursor:pointer;text-align:start;white-space:nowrap}
+.lsw-item:hover{background:var(--lav)}
+.lsw-item.is-active{background:var(--lav2);font-weight:800}
+.lsw-badge{display:inline-grid;place-items:center;width:30px;height:30px;flex:none;border-radius:50%;background:var(--g2);color:#fff;font:800 .68rem var(--f1);letter-spacing:.02em}
+.lsw svg.i.lsw-check{display:none;margin-inline-start:auto;width:16px;height:16px;flex:none;color:var(--blue)}
+.lsw-item.is-active svg.i.lsw-check{display:block}
+.lsw-item[lang=ar],.lsw-full[lang=ar],html[dir=rtl] .lsw-btn,html[dir=rtl] .lsw-item{font-family:"Cairo","Tajawal","Segoe UI",Tahoma,sans-serif;letter-spacing:0}
+/* drawer: both languages visible, one tap */
+.lsw--inline{flex:1;min-width:0;display:block}
+.lsw--inline .lsw-btn{display:none}
+.lsw--inline .lsw-menu{position:static;display:flex;gap:8px;min-width:0;padding:0;border:0;background:none;box-shadow:none;opacity:1;visibility:visible;transform:none}
+.lsw--inline .lsw-item{flex:1;min-width:0;height:44px;border:1px solid var(--line);background:#fff;border-radius:999px;padding:0 12px 0 8px}
+.lsw--inline .lsw-item.is-active{border-color:var(--blue);background:var(--lav2)}
+.lsw--inline .lsw-name{overflow:hidden;text-overflow:ellipsis}
+@media (max-width:560px){
+  .lsw-full{display:none}.lsw-short{display:inline}
+  .lsw-btn{padding:0 11px;gap:6px}
+}
+@media (max-width:380px){
+  .nav{gap:10px}.nav-cta{gap:6px}
+  .lsw-caret{display:none}
+  .lsw-btn{height:42px;padding:0 10px}
+}
+@media print{.lsw{display:none}}
+[data-theme=dark] .lsw-btn,[data-theme=dark] .lsw-menu,[data-theme=dark] .lsw--inline .lsw-item{background:#0d1b3a}
+[data-theme=dark] .lsw--inline .lsw-menu{background:none}
+[data-theme=dark] .lsw-item:hover{background:var(--lav2)}
+[data-theme=dark] .lsw-item.is-active,[data-theme=dark] .lsw--inline .lsw-item.is-active{background:var(--lav2)}
