@@ -7,6 +7,7 @@ use App\Http\Controllers\Admin\RecordController;
 use App\Http\Controllers\EnquiryController;
 use App\Http\Controllers\Admin\FaqController;
 use App\Http\Controllers\Admin\JobController;
+use App\Http\Controllers\Admin\MediaController;
 use App\Http\Controllers\Admin\OfferingController;
 use App\Http\Controllers\Admin\TestimonialController;
 use App\Http\Middleware\EnsureActive;
@@ -49,6 +50,10 @@ Route::middleware(['auth', EnsureActive::class])->group(function () {
     Route::resource('admin/articles', ArticleController::class)->only(['store', 'update', 'destroy'])->middleware(EnsureCanOpen::class.':insights');
     Route::resource('admin/jobs', JobController::class)->only(['store', 'update', 'destroy'])->middleware(EnsureCanOpen::class.':careers');
     Route::resource('admin/testimonials', TestimonialController::class)->only(['store', 'update', 'destroy'])->middleware(EnsureCanOpen::class.':testimonials');
+    Route::middleware(EnsureCanOpen::class.':media')->group(function () {
+        Route::post('admin/media/chunk', [MediaController::class, 'chunk']);
+        Route::delete('admin/media/{media}', [MediaController::class, 'destroy']);
+    });
     Route::put('admin/offerings/{offering}', [OfferingController::class, 'update'])->name('offerings.update')->middleware(EnsureCanOpen::class.':services');
     Route::controller(RecordController::class)->prefix('admin/data')->whereIn('type', ['clients', 'projects', 'invoices', 'tickets', 'leads', 'messages', 'portfolio'])->group(function () {
         Route::post('{type}', 'store');

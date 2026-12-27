@@ -1,35 +1,66 @@
 @extends('admin.layouts.app', ['page' => 'media', 'title' => 'Media library'])
 
 @section('content')
-@verbatim
 <div id="view">
-<div class="ph"><div><div class="crumbs"><a href="dashboard">Admin</a><span>/</span><span>Website content</span></div><h1>Media library</h1><p>Images used across the public website.</p></div><div class="acts"><button class="btn btn-primary" id="upBtn"><svg class="i"><use href="#i-upload"/></svg>Upload</button><input type="file" id="file" accept="image/*" multiple hidden></div></div>
-<div class="grid c4" id="kpis" style="margin-bottom:18px"></div>
-<div class="drop" id="drop" tabindex="0" role="button" aria-label="Upload images"><svg class="i" style="width:1.8em;height:1.8em"><use href="#i-upload"/></svg><p class="b mb0" style="color:inherit;margin-top:8px">Drop images here or click to upload</p><p class="xs mb0">PNG, JPG, WebP or SVG. Prefer WebP under 150 KB for fast pages.</p></div>
+<div class="ph"><div><h1>Media library</h1><p>Your uploads, plus the images that ship with the website.</p></div><div class="acts"><button class="btn btn-primary" id="upBtn"><svg class="i"><use href="#i-upload"/></svg>Upload</button><input type="file" id="file" multiple hidden></div></div>
+<div class="drop" id="drop" tabindex="0" role="button" aria-label="Upload files"><p class="b mb0">Drop files here or click to upload</p><p class="xs mb0">Images, video, audio, documents and archives, up to {{ config('media.max_mb') }} MB each.</p></div>
+<p class="sm" id="progress" role="status"></p>
 <div class="row wrap" style="margin:18px 0"><div class="ig grow" style="max-width:300px"><svg class="i"><use href="#i-search"/></svg><input class="in" id="q" placeholder="Search files" aria-label="Search files"></div><div class="seg" id="fl"></div></div>
 <div class="grid" id="grid" style="grid-template-columns:repeat(auto-fill,minmax(210px,1fr))"></div>
 </div>
-@endverbatim
 @endsection
 
 @section('scripts')
-@verbatim
+@php
+    $uploads = \App\Models\Media::latest('id')->get()->map(fn ($m) => ['id' => $m->id, 'name' => $m->name, 'path' => $m->path, 'folder' => $m->folder, 'bytes' => $m->bytes]);
+    $site = collect(\Illuminate\Support\Facades\File::allFiles(public_path('assets/img')))->map(fn ($f) => ['id' => null, 'name' => $f->getFilename(), 'path' => 'assets/img/'.str_replace('\\', '/', $f->getRelativePathname()), 'folder' => 'Website', 'bytes' => $f->getSize()]);
+@endphp
 <script>
 (function(){
- var C=TS.db.col('media'),$=TS.$,folder='all';
- function src(f){return f.data||('../assets/img/'+f.path)}
- function fl(){var a=C.all(),fs=['all'].concat(a.map(function(f){return f.folder}).filter(function(v,i,x){return x.indexOf(v)===i}));$('#fl').innerHTML=fs.map(function(f){return'<button class="'+(folder===f?'on':'')+'" data-f="'+f+'">'+(f==='all'?'All':f)+'</button>'}).join('')}
+ var files={{ \Illuminate\Support\Js::from($uploads->concat($site)->values()) }},base={{ \Illuminate\Support\Js::from(url('/')) }},api={{ \Illuminate\Support\Js::from(url('admin/media')) }},max={{ config('media.max_mb') }}*1048576;
+ var $=TS.$,folder='all',busy=false,CHUNK=1048576;
+ function size(b){return b<1048576?Math.max(1,Math.round(b/1024))+' KB':(b/1048576).toFixed(1)+' MB'}
+ function url(f){return base+'/'+f.path.split('/').map(encodeURIComponent).join('/')}
+ function isImg(f){return/\.(jpe?g|png|webp|gif|avif|svg)$/i.test(f.path)}
+ function draw(){
+  var names=['all'].concat(files.map(function(f){return f.folder}).filter(function(v,i,a){return a.indexOf(v)===i}));
+  $('#fl').innerHTML=names.map(function(n){return'<button class="'+(folder===n?'on':'')+'" data-f="'+n+'">'+(n==='all'?'All':n)+'</button>'}).join('');
+  var q=$('#q').value.toLowerCase();
+  $('#grid').innerHTML=files.map(function(f,i){if(folder!=='all'&&f.folder!==folder||q&&f.name.toLowerCase().indexOf(q)<0)return'';
+   return'<div class="card pcard" data-i="'+i+'" style="cursor:pointer" tabindex="0" role="button"><div style="aspect-ratio:4/3;display:grid;place-items:center;background:var(--tint);overflow:hidden">'+(isImg(f)?'<img loading="lazy" alt="" src="'+TS.esc(url(f))+'" style="max-width:100%;max-height:100%">':'<b>'+TS.esc(f.path.split('.').pop().toUpperCase())+'</b>')+'</div><div style="padding:12px 14px"><b class="sm" style="display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+TS.esc(f.name)+'</b><span class="xs soft">'+size(f.bytes)+' · '+f.folder+'</span></div></div>'}).join('')||'<p>No files match.</p>';
+ }
+ function open(f){
+  var foot=[{label:'Open file',cls:'btn-primary',on:function(){window.open(url(f),'_blank','noopener')}},{label:'Close'}];
+  if(f.id)foot.unshift({label:'Delete',cls:'btn-danger',icon:'trash',on:function(){TS.confirm({title:'Delete this file?',text:'Pages that link to it will lose it.',ok:'Delete'}).then(function(y){if(!y)return;
+   fetch(api+'/'+f.id,{method:'DELETE',headers:{'Accept':'application/json','X-CSRF-TOKEN':window.TS_CSRF}}).then(function(r){if(!r.ok)throw r;files.splice(files.indexOf(f),1);draw();TS.toast('File deleted')}).catch(function(){TS.toast('The file was not deleted.',true)})})}});
+  TS.modal({title:TS.esc(f.name),sub:f.folder+' · '+size(f.bytes),body:'<div class="field"><label>Address</label><input class="in" readonly value="'+TS.esc(url(f))+'"></div>',foot:foot});
+ }
+ function send(file){
+  if(file.size>max)return Promise.reject(file.name+' is too large.');
+  var id='10000000-1000-4000-8000-100000000000'.replace(/[018]/g,function(c){return(c^Math.random()*16>>c/4).toString(16)});
+  function step(offset){
+   var body=new FormData();body.append('upload',id);body.append('name',file.name);body.append('size',file.size);body.append('offset',offset);body.append('chunk',file.slice(offset,offset+CHUNK),'chunk');
+   $('#progress').textContent='Uploading '+file.name+': '+Math.round(offset/file.size*100)+'%';
+   return fetch(api+'/chunk',{method:'POST',headers:{'Accept':'application/json','X-CSRF-TOKEN':window.TS_CSRF},body:body}).then(function(r){return r.json().then(function(j){
+    if(!r.ok)throw file.name+': '+(j.message||'upload failed');return j.done?true:step(j.received)})});
+  }
+  return step(0);
+ }
+ function add(list){
+  if(busy)return TS.toast('Wait for the current upload to finish.',true);
+  var all=[].slice.call(list),failed=[];if(!all.length)return;busy=true;
+  all.reduce(function(p,file){return p.then(function(){return send(file)}).catch(function(e){failed.push(typeof e==='string'?e:file.name+': upload failed')})},Promise.resolve()).then(function(){
+   busy=false;if(!failed.length)return location.reload();$('#progress').textContent=failed.join(' · ')+' (reload to see the files that did upload)'});
+ }
+ window.addEventListener('beforeunload',function(e){if(busy){e.preventDefault();e.returnValue=''}});
  $('#fl').onclick=function(e){var b=e.target.closest('[data-f]');if(b){folder=b.dataset.f;draw()}};
- function draw(){fl();var q=$('#q').value.toLowerCase(),a=C.all().filter(function(f){return(folder==='all'||f.folder===folder)&&(!q||f.name.toLowerCase().indexOf(q)>-1)});
-  $('#kpis').innerHTML=TS.statCard({label:'Files',icon:'image',value:C.all().length,note:'in '+(fl,$('#fl').children.length-1)+' folders'})+TS.statCard({label:'Storage used',icon:'database',c:'c',value:'1.4 MB',note:'of 5 GB plan'})+TS.statCard({label:'Optimised (WebP)',icon:'zap',c:'g',value:Math.round(C.all().filter(function(f){return/webp$/i.test(f.name)}).length/C.all().length*100)+'%',note:'smaller, faster pages'})+TS.statCard({label:'Unused',icon:'alert',c:'a',value:'3',note:'safe to remove'});
-  $('#grid').innerHTML=a.map(function(f){return'<div class="card pcard" data-id="'+f.id+'" style="cursor:pointer" tabindex="0" role="button" aria-label="'+TS.esc(f.name)+'"><div style="aspect-ratio:4/3;background:var(--tint) center/contain no-repeat;background-image:url(\''+src(f)+'\');border-bottom:1px solid var(--line)"></div><div style="padding:12px 14px"><b class="sm" style="display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">'+TS.esc(f.name)+'</b><span class="xs soft">'+f.size+' · '+f.folder+'</span></div></div>'}).join('')||'<div class="card empty" style="grid-column:1/-1"><div class="ic">'+TS.ic('image')+'</div><h4>No files</h4><p class="mb0">Upload an image to get started.</p></div>'}
  $('#q').oninput=draw;
- $('#grid').onclick=function(e){var c=e.target.closest('[data-id]');if(!c)return;var f=C.get(c.dataset.id),url='assets/img/'+f.path;TS.modal({title:f.name,sub:f.folder+' · '+f.size,body:'<div style="background:var(--tint);border-radius:14px;padding:14px;text-align:center"><img src="'+src(f)+'" alt="" style="max-height:340px;margin:auto;border-radius:8px"></div><div class="field mt16"><label>Path on the website</label><div class="row"><input class="in grow" readonly value="'+TS.esc(f.data?'(uploaded in this browser)':url)+'"><button class="btn" id="cp">'+TS.ic('copy')+'Copy</button></div></div>',foot:[{label:'Delete',cls:'btn-danger',icon:'trash',on:function(){C.remove(f.id);draw();TS.toast('File removed from the library')}},{label:'Close'}],onOpen:function(m){$('#cp',m.el).onclick=function(){navigator.clipboard&&navigator.clipboard.writeText(url);TS.toast('Path copied')}}})};
- function add(files){[].forEach.call(files,function(file){if(!/^image\//.test(file.type)){TS.toast(file.name+' is not an image.',true);return}if(file.size>1.5e6){TS.toast(file.name+' is over 1.5 MB. Compress it first.',true);return}var r=new FileReader();r.onload=function(){C.add({name:file.name,path:'uploads/'+file.name,data:r.result,kind:'image',size:Math.round(file.size/1024)+' KB',folder:'Uploads'});TS.log('uploaded media',file.name,'image');draw();TS.toast('Uploaded '+file.name)};r.readAsDataURL(file)})}
- $('#upBtn').onclick=function(){$('#file').click()};$('#drop').onclick=function(){$('#file').click()};$('#drop').onkeydown=function(e){if(e.key==='Enter')$('#file').click()};$('#file').onchange=function(){add(this.files)};
- ['dragover','dragenter'].forEach(function(n){$('#drop').addEventListener(n,function(e){e.preventDefault();this.classList.add('over')})});['dragleave','drop'].forEach(function(n){$('#drop').addEventListener(n,function(e){e.preventDefault();this.classList.remove('over');if(n==='drop')add(e.dataTransfer.files)})});
+ $('#grid').onclick=function(e){var c=e.target.closest('[data-i]');if(c)open(files[c.dataset.i])};
+ $('#upBtn').onclick=$('#drop').onclick=function(){$('#file').click()};
+ $('#drop').onkeydown=function(e){if(e.key==='Enter')$('#file').click()};
+ $('#file').onchange=function(){add(this.files);this.value=''};
+ ['dragover','dragenter','dragleave','drop'].forEach(function(n){$('#drop').addEventListener(n,function(e){e.preventDefault();this.classList.toggle('over',n==='dragover'||n==='dragenter');if(n==='drop')add(e.dataTransfer.files)})});
  draw();
 })();
 </script>
-@endverbatim
 @endsection

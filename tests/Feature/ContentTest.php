@@ -153,4 +153,32 @@ class ContentTest extends TestCase
         $this->postJson('/admin/data/invoices', $invoice)->assertForbidden();
         $this->get('/admin/projects')->assertOk()->assertDontSee($id);
     }
+
+    public function test_large_files_upload_in_pieces_and_unsafe_types_are_refused(): void
+    {
+        config(['media.dir' => 'uploads-test']);
+        $this->signIn('huzaifa');
+        $send = fn (string $name, int $offset, int $size) => $this->post('/admin/media/chunk', [
+            'upload' => '11111111-1111-4111-8111-111111111111', 'name' => $name, 'size' => $size, 'offset' => $offset,
+            'chunk' => \Illuminate\Http\UploadedFile::fake()->createWithContent('chunk', str_repeat('a', 1024 * 1024)),
+        ], ['Accept' => 'application/json']);
+
+        $send('shell.php', 0, 1048576)->assertStatus(422);
+        $send('film.mp4', 0, 3145728)->assertOk();
+        $send('film.mp4', 0, 3145728)->assertOk(); // a restart is fine
+        $send('film.mp4', 2097152, 3145728)->assertStatus(409);
+        $send('film.mp4', 1048576, 3145728)->assertOk();
+        $send('film.mp4', 2097152, 3145728)->assertCreated();
+
+        $file = \App\Models\Media::firstOrFail();
+        $this->assertSame(3145728, filesize(public_path($file->path)));
+        $this->get('/admin/media')->assertOk()->assertSee('film.mp4');
+        $this->delete('/admin/media/'.$file->id)->assertNoContent();
+        $this->assertFileDoesNotExist(public_path($file->path));
+        \Illuminate\Support\Facades\File::deleteDirectory(public_path('uploads-test'));
+
+        \App\Models\User::where('email', 'grace@techsate.com')->update(['status' => 'Active']);
+        $this->signIn('grace');
+        $send('a.png', 0, 1048576)->assertForbidden();
+    }
 }
