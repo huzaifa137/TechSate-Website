@@ -32,7 +32,7 @@
 @can('page', 'messages')
 <a href="{{ route('admin.page', 'messages') }}" data-nav="messages" data-icon="inbox" class="{{ $page === 'messages' ? 'on' : '' }}" title="Inbox"><svg class="i" aria-hidden="true"><use href="#i-inbox"/></svg><span>Inbox</span></a>
 @endcan
-@if (collect(['portfolio', 'insights', 'services', 'careers', 'seo', 'media'])->contains(fn ($p) => auth()->user()->canOpen($p)))
+@if (collect(['portfolio', 'insights', 'services', 'careers', 'faqs', 'seo', 'media'])->contains(fn ($p) => auth()->user()->canOpen($p)))
 <div class="grp">Website content</div>
 @endif
 @can('page', 'portfolio')
@@ -46,6 +46,9 @@
 @endcan
 @can('page', 'careers')
 <a href="{{ route('admin.page', 'careers') }}" data-nav="careers" data-icon="users" class="{{ $page === 'careers' ? 'on' : '' }}" title="Careers"><svg class="i" aria-hidden="true"><use href="#i-users"/></svg><span>Careers</span></a>
+@endcan
+@can('page', 'faqs')
+<a href="{{ route('admin.page', 'faqs') }}" data-nav="faqs" data-icon="file" class="{{ $page === 'faqs' ? 'on' : '' }}" title="FAQ"><svg class="i" aria-hidden="true"><use href="#i-file"/></svg><span>FAQ</span></a>
 @endcan
 @can('page', 'seo')
 <a href="{{ route('admin.page', 'seo') }}" data-nav="seo" data-icon="search" class="{{ $page === 'seo' ? 'on' : '' }}" title="Pages & SEO"><svg class="i" aria-hidden="true"><use href="#i-search"/></svg><span>Pages & SEO</span></a>

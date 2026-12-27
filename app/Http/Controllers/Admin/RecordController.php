@@ -3,15 +3,17 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Models\CaseStudy;
 use App\Models\Lead;
 use App\Models\Message;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
+use Illuminate\Validation\Rule;
 
 /** Saves the console's changes to leads and inbox messages. */
 class RecordController extends Controller
 {
-    private const MODELS = ['leads' => Lead::class, 'messages' => Message::class];
+    private const MODELS = ['leads' => Lead::class, 'messages' => Message::class, 'portfolio' => CaseStudy::class];
 
     public function store(Request $request, string $type)
     {
@@ -25,7 +27,7 @@ class RecordController extends Controller
     {
         Gate::authorize('page', $type);
         $record = self::MODELS[$type]::findOrFail($id);
-        $record->update($this->data($request, $type, true));
+        $record->update($this->data($request, $type, true, $id));
 
         return response()->json($record->toConsole());
     }
@@ -38,10 +40,25 @@ class RecordController extends Controller
         return response()->noContent();
     }
 
-    private function data(Request $request, string $type, bool $partial): array
+    private function data(Request $request, string $type, bool $partial, ?string $id = null): array
     {
         $need = $partial ? 'sometimes|required' : 'required';
         $text = 'nullable|string|max:255';
+
+        if ($type === 'portfolio') {
+            $data = $request->validate([
+                'title' => "$need|string|max:150",
+                'slug' => [$partial ? 'sometimes' : 'required', 'required', 'alpha_dash:ascii', 'max:100', Rule::unique('case_studies')->ignore($id)],
+                'summary' => "$need|string|max:600",
+                'sector' => $text, 'type' => $text, 'label' => $text, 'categories' => $text,
+                'img' => ['nullable', 'string', 'max:200', 'regex:/^(?!.*\.\.)[\w\-\/.]+$/'],
+                'stack' => 'sometimes|array', 'stack.*' => 'string|max:60',
+                'year' => 'nullable|integer|min:2000|max:2100',
+                'published' => 'sometimes|boolean', 'featured' => 'sometimes|boolean',
+            ]);
+
+            return $partial ? $data : $data + ['position' => CaseStudy::max('position') + 1];
+        }
 
         return $request->validate($type === 'leads' ? [
             'name' => "$need|string|max:120",

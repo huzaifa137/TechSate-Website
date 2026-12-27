@@ -15,7 +15,7 @@ return [
         'Inbox' => ['messages'],
         'Portfolio & Insights' => ['portfolio', 'insights'],
         'Services & Careers' => ['services', 'careers'],
-        'Pages & SEO' => ['seo'],
+        'Pages & SEO' => ['seo', 'faqs'],
         'Media' => ['media'],
         'Team & roles' => ['team', 'roles', 'activity'],
         'Settings' => ['settings'],

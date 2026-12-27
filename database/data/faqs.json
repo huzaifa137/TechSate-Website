@@ -1,0 +1,52 @@
+[
+  {
+    "question": "Can you build a system for a large national institution?",
+    "answer": "Yes. We welcome conversations about complex institutional requirements and begin by understanding scope, stakeholders, integrations, security expectations and delivery constraints.",
+    "position": 1
+  },
+  {
+    "question": "What types of systems do you build?",
+    "answer": "Management systems, web portals, e-learning platforms, mobile/PWA apps, integrations and APIs, plus support for existing systems.",
+    "position": 2
+  },
+  {
+    "question": "What technologies do you use?",
+    "answer": "Primarily Laravel and PHP with MySQL, JavaScript and modern front-end practices. We choose mature technology that is easy to maintain and hand over.",
+    "position": 3
+  },
+  {
+    "question": "How long does a project take?",
+    "answer": "A focused first release can be delivered in weeks; larger programmes run over several months in iterative stages. We give a clear estimate after discovery.",
+    "position": 4
+  },
+  {
+    "question": "How is pricing structured?",
+    "answer": "We offer fixed-scope projects, dedicated teams and support retainers. Pricing depends on scope, complexity and timeline, and we share a transparent estimate after understanding your needs.",
+    "position": 5
+  },
+  {
+    "question": "Will we own the source code?",
+    "answer": "Ownership and licensing terms are agreed in the contract. Many clients take full ownership of custom-built systems along with documentation.",
+    "position": 6
+  },
+  {
+    "question": "How do you handle security and privacy?",
+    "answer": "Security is built into every project: role-based access, validation, secure sessions, tested backups and audit trails. We address sector-specific regulations with you during discovery.",
+    "position": 7
+  },
+  {
+    "question": "Do you provide training and support?",
+    "answer": "Yes. We offer staff training at handover and ongoing maintenance, monitoring and enhancements under support agreements.",
+    "position": 8
+  },
+  {
+    "question": "Can you work with our existing systems?",
+    "answer": "Often, yes. We review the architecture and propose integration, extension or modernisation options.",
+    "position": 9
+  },
+  {
+    "question": "How do we get started?",
+    "answer": "Use the project brief or contact form. We respond within one business day to arrange a discovery conversation.",
+    "position": 10
+  }
+]

@@ -1,0 +1,187 @@
+[
+  {
+    "title": "UMSC Sharia Directorate",
+    "slug": "umsc-sharia-directorate",
+    "sector": "Faith & community",
+    "type": "Enterprise system",
+    "label": "Institutional platform",
+    "categories": "institutional",
+    "summary": "A secure records and workflow platform for the Sharia Directorate of the Uganda Muslim Supreme Council.",
+    "stack": [
+      "Laravel",
+      "MySQL",
+      "RBAC"
+    ],
+    "img": "projects/umsc-sharia-directorate-desktop.png",
+    "year": 2023,
+    "published": true,
+    "featured": true,
+    "position": 1
+  },
+  {
+    "title": "Ugandan Sheikhs",
+    "slug": "ugandan-sheikhs",
+    "sector": "Faith & community",
+    "type": "Web platform",
+    "label": "Knowledge & media platform",
+    "categories": "media knowledge",
+    "summary": "A lecture and book streaming platform that brings Ugandan scholars’ teaching to listeners everywhere.",
+    "stack": [
+      "Laravel",
+      "Streaming",
+      "Vue"
+    ],
+    "img": "projects/ugandan-sheikhs-desktop.png",
+    "year": 2023,
+    "published": true,
+    "featured": true,
+    "position": 2
+  },
+  {
+    "title": "SMASA",
+    "slug": "smasa",
+    "sector": "Education",
+    "type": "Enterprise system",
+    "label": "School management system",
+    "categories": "education institutional",
+    "summary": "A modular school management system connecting administrators, teachers, parents and students.",
+    "stack": [
+      "Laravel",
+      "MySQL",
+      "Parents portal"
+    ],
+    "img": "projects/smasa-desktop.png",
+    "year": 2025,
+    "published": true,
+    "featured": true,
+    "position": 3
+  },
+  {
+    "title": "Al-Hilal Online Academy",
+    "slug": "alhilal-online-academy",
+    "sector": "Education",
+    "type": "Web platform",
+    "label": "Online learning platform",
+    "categories": "education",
+    "summary": "An online academy platform delivering structured courses, lessons and progress tracking to students anywhere.",
+    "stack": [
+      "Laravel",
+      "Course engine"
+    ],
+    "img": "projects/alhilal-online-academy-desktop.png",
+    "year": 2024,
+    "published": true,
+    "featured": false,
+    "position": 4
+  },
+  {
+    "title": "ITEB",
+    "slug": "iteb",
+    "sector": "Education",
+    "type": "Enterprise system",
+    "label": "Examination board system",
+    "categories": "education institutional",
+    "summary": "A registration, approval and certification platform for the Idaad and Thanawi Examinations Board (U), serving well over a hundred schools.",
+    "stack": [
+      "Laravel",
+      "PDF certificates",
+      "Workflows"
+    ],
+    "img": "projects/iteb-desktop.webp",
+    "year": 2024,
+    "published": true,
+    "featured": true,
+    "position": 5
+  },
+  {
+    "title": "KAMSSA",
+    "slug": "kamssa",
+    "sector": "Education",
+    "type": "Enterprise system",
+    "label": "Examinations management system",
+    "categories": "education institutional",
+    "summary": "An examinations platform for the Kampala Integrated Secondary Schools Examinations Bureau: subject registration, marks entry, grading and reports.",
+    "stack": [
+      "Laravel",
+      "Marks entry",
+      "Reports"
+    ],
+    "img": "projects/kamssa-desktop.webp",
+    "year": 2024,
+    "published": true,
+    "featured": false,
+    "position": 6
+  },
+  {
+    "title": "WAKATA",
+    "slug": "wakata",
+    "sector": "Retail & e-commerce",
+    "type": "Web platform",
+    "label": "Educational e-commerce platform",
+    "categories": "commerce education",
+    "summary": "An online bookshop and exam-prep store with a full back office for books, past papers, exam sets, orders, payments and deliveries.",
+    "stack": [
+      "Laravel",
+      "Payments"
+    ],
+    "img": "projects/wakata-desktop.webp",
+    "year": 2024,
+    "published": true,
+    "featured": false,
+    "position": 7
+  },
+  {
+    "title": "Lease Ventures",
+    "slug": "lease-ventures",
+    "sector": "Finance & leasing",
+    "type": "Website",
+    "label": "Vehicle leasing website",
+    "categories": "automotive commerce",
+    "summary": "A showcase website for a vehicle leasing business, with a browsable fleet, quote requests and instant WhatsApp enquiries.",
+    "stack": [
+      "HTML/CSS",
+      "WhatsApp"
+    ],
+    "img": "projects/lease-ventures-desktop.webp",
+    "year": 2025,
+    "published": true,
+    "featured": false,
+    "position": 8
+  },
+  {
+    "title": "SOZO Property Consultants",
+    "slug": "sozo",
+    "sector": "Real estate",
+    "type": "Web platform",
+    "label": "Real estate management system",
+    "categories": "realestate",
+    "summary": "A land and property sales platform: plots, houses, instalment payments, receipts and client follow-up in one system.",
+    "stack": [
+      "Laravel",
+      "Instalments"
+    ],
+    "img": "projects/sozo-desktop.webp",
+    "year": 2025,
+    "published": true,
+    "featured": false,
+    "position": 9
+  },
+  {
+    "title": "SafeMom Uganda",
+    "slug": "safemom",
+    "sector": "NGO & development",
+    "type": "Website",
+    "label": "NGO website",
+    "categories": "ngo",
+    "summary": "A public website for SafeMom Uganda presenting its programmes, expansion plan and impact, with clear routes to get support or donate.",
+    "stack": [
+      "HTML/CSS",
+      "Donations"
+    ],
+    "img": "projects/safemom-desktop.webp",
+    "year": 2026,
+    "published": true,
+    "featured": false,
+    "position": 10
+  }
+]
