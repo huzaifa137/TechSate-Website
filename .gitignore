@@ -1,3 +1,31 @@
 # contact endpoint runtime files
 api/storage/rl_*.json
 api/storage/enquiries.jsonl
+
+# Laravel
+*.log
+.DS_Store
+.env
+.env.backup
+.env.production
+.phpactor.json
+.phpunit.result.cache
+/.fleet
+/.idea
+/.nova
+/.phpunit.cache
+/.vscode
+/.zed
+/auth.json
+/node_modules
+/public/build
+/public/hot
+/public/storage
+/storage/*.key
+/storage/pail
+/vendor
+Homestead.json
+Homestead.yaml
+Thumbs.db
+public/api/storage/*.jsonl
+public/api/storage/rl_*.json

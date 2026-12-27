@@ -1,3 +1,5 @@
+> The project is moving to Laravel: read `PROJECT_STATUS.md` first.
+
 # Admin upgrade: process and handover
 
 **Next Claude session: read this, then `admin/project_status.md` (architecture and conventions).**

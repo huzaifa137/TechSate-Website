@@ -26,3 +26,6 @@ To run it, open admin/login.html from a local server (python -m http.server 8000
 - Accessibility/SEO polish (skip link, focus styles, canonical + Open Graph, breadcrumb data).
 - Case studies contain a commented `OUTCOMES BLOCK` ready for real results.
 - `python tools/localize-images.py` self-hosts any remaining Unsplash photos as WebP.
+
+## Laravel
+The site now runs on Laravel. See `PROJECT_STATUS.md` for setup and progress.
