@@ -107,14 +107,14 @@ navigator.serviceWorker.getRegistrations().then(function(rs){if(!rs.length)retur
   /* form delivery: POST to the endpoint, fall back to the visitor's email app */
   var me=d.querySelector('script[src$="assets/js/main.js"]');
   var ROOT=me?me.getAttribute('src').replace('assets/js/main.js',''):'';
-  var API_PATH=ROOT+'api/contact.php'; // change to '/api/contact' for Laravel, or a Formspree URL
+  var API_PATH=ROOT+'api/contact';
   var T0=Date.now();
   $$('input[name="ts"]').forEach(function(i){i.value=T0});
   function T(s){return(window.TSI18N&&window.TSI18N.t)?window.TSI18N.t(s):s}
   function deliver(payload,done){
     if(location.protocol==='file:'){done(false,'',true);return}
     var ctrl=window.AbortController?new AbortController():null,to=setTimeout(function(){if(ctrl)ctrl.abort()},12000);
-    fetch(API_PATH,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload),signal:ctrl?ctrl.signal:undefined})
+    fetch(API_PATH,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json','X-CSRF-TOKEN':(d.querySelector('meta[name="csrf-token"]')||{}).content||''},body:JSON.stringify(payload),signal:ctrl?ctrl.signal:undefined})
       .then(function(r){return r.json().catch(function(){return{}}).then(function(j){return{s:r.status,j:j}})})
       .then(function(x){clearTimeout(to);if(x.j&&x.j.ok)done(true);else if(x.j&&x.j.error&&x.s>=400&&x.s!==404&&x.s!==500)done(false,x.j.error,false);else done(false,'',true)})
       .catch(function(){clearTimeout(to);done(false,'',true)});
@@ -182,7 +182,7 @@ navigator.serviceWorker.getRegistrations().then(function(rs){if(!rs.length)retur
     if(send)send.addEventListener('click',function(){
       collect();var st=$('#wiz-status');
       var msg='PROJECT BRIEF\n\nType: '+data.type+'\nCapabilities: '+data.features+'\nTimeline: '+data.timeline+'\nBudget: '+data.budget+'\n\nOrganisation: '+data.org+'\nContact: '+data.name+' ('+data.role+')\nEmail: '+data.email+'\n\nAbout the project:\n'+data.brief;
-      var p={name:data.name,email:data.email,organisation:data.org,project:data.type,message:msg,subject:'Project brief — '+(data.org||data.name),website:($('[name="website"]',wz)||{}).value||'',ts:($('[name="ts"]',wz)||{}).value||''};
+      var p={name:data.name,email:data.email,organisation:data.org,project:data.type,budget:data.budget,timeline:data.timeline,message:msg,subject:'Project brief — '+(data.org||data.name),website:($('[name="website"]',wz)||{}).value||'',ts:($('[name="ts"]',wz)||{}).value||''};
       send.disabled=true;status(st,T('Sending…'));
       deliver(p,function(ok,err,fb){send.disabled=false;
         if(ok)status(st,T('Thank you. Your brief has been sent. We will reply within one business day.'));

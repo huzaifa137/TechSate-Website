@@ -1,0 +1,58 @@
+<?php
+
+namespace App\Http\Controllers\Admin;
+
+use App\Http\Controllers\Controller;
+use App\Models\Lead;
+use App\Models\Message;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Gate;
+
+/** Saves the console's changes to leads and inbox messages. */
+class RecordController extends Controller
+{
+    private const MODELS = ['leads' => Lead::class, 'messages' => Message::class];
+
+    public function store(Request $request, string $type)
+    {
+        Gate::authorize('page', $type);
+        $model = self::MODELS[$type];
+
+        return response()->json((new $model)->create($this->data($request, $type, false))->toConsole(), 201);
+    }
+
+    public function update(Request $request, string $type, string $id)
+    {
+        Gate::authorize('page', $type);
+        $record = self::MODELS[$type]::findOrFail($id);
+        $record->update($this->data($request, $type, true));
+
+        return response()->json($record->toConsole());
+    }
+
+    public function destroy(string $type, string $id)
+    {
+        Gate::authorize('page', $type);
+        self::MODELS[$type]::findOrFail($id)->delete();
+
+        return response()->noContent();
+    }
+
+    private function data(Request $request, string $type, bool $partial): array
+    {
+        $need = $partial ? 'sometimes|required' : 'required';
+        $text = 'nullable|string|max:255';
+
+        return $request->validate($type === 'leads' ? [
+            'name' => "$need|string|max:120",
+            'org' => $text, 'email' => 'nullable|email|max:160', 'phone' => $text, 'service' => $text,
+            'source' => $text, 'budget' => $text, 'timeline' => $text, 'owner' => $text,
+            'stage' => 'sometimes|in:new,contacted,qualified,proposal,won,lost',
+            'value' => 'sometimes|integer|min:0', 'notes' => 'nullable|string|max:8000',
+        ] : [
+            'from' => "$need|string|max:200", 'email' => "$need|email|max:160", 'org' => $text,
+            'subject' => "$need|string|max:200", 'body' => "$need|string|max:8000",
+            'read' => 'sometimes|boolean', 'starred' => 'sometimes|boolean', 'folder' => 'sometimes|in:inbox,sent,trash',
+        ]);
+    }
+}

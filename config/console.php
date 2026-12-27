@@ -1,6 +1,8 @@
 <?php
 
 return [
+    'enquiry_email' => env('ENQUIRY_EMAIL', 'hello@techsate.com'),
+
     'roles' => ['Super Admin', 'Admin', 'Project Manager', 'Developer', 'Designer', 'Support', 'Finance', 'Content Editor'],
 
     // Module => admin pages it opens. The dashboard is open to every signed-in user.

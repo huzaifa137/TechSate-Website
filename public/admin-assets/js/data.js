@@ -205,14 +205,30 @@ Col.prototype={
  update:function(id,patch){var a=this.all(),r;a.forEach(function(x){if(x.id===id){Object.assign(x,patch);r=x}});this._w(a);return r},
  remove:function(id){this._w(this.all().filter(function(x){return x.id!==id}))}
 };
+/* Collections held in the database (window.TS_DATA): read from memory, write through to the server. */
+function send(method,path,body){
+  fetch(window.TS_URL+'/'+path,{method:method,keepalive:true,headers:{'Content-Type':'application/json','Accept':'application/json','X-CSRF-TOKEN':window.TS_CSRF},body:body?JSON.stringify(body):undefined})
+    .then(function(r){if(!r.ok)throw r}).catch(function(){TS.toast('That change was not saved.',true);setTimeout(function(){location.reload()},1800)});
+}
+function Remote(name){this.name=name}
+Remote.prototype={
+ all:function(){return JSON.parse(JSON.stringify(window.TS_DATA[this.name]))},
+ get:Col.prototype.get,
+ add:function(o){var self=this,row=Object.assign({},o),temp='tmp'+Date.now();row.id=temp;window.TS_DATA[this.name].unshift(row);
+  fetch(window.TS_URL+'/'+this.name,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json','X-CSRF-TOKEN':window.TS_CSRF},body:JSON.stringify(o)})
+   .then(function(r){if(!r.ok)throw r;return r.json()}).then(function(j){row.id=j.id;location.reload()}).catch(function(){window.TS_DATA[self.name]=window.TS_DATA[self.name].filter(function(x){return x!==row});TS.toast('That was not saved.',true)});
+  return row},
+ update:function(id,patch){var r=window.TS_DATA[this.name].filter(function(x){return x.id===id})[0];if(r){Object.assign(r,patch);send('PATCH',this.name+'/'+id,patch)}return r},
+ remove:function(id){window.TS_DATA[this.name]=window.TS_DATA[this.name].filter(function(x){return x.id!==id});send('DELETE',this.name+'/'+id)}
+};
 TS.db={
- col:function(n){return new Col(n)},
+ col:function(n){return window.TS_DATA&&window.TS_DATA[n]?new Remote(n):new Col(n)},
  reset:function(){Object.keys(localStorage).filter(function(k){return k.indexOf('tsa:')===0}).forEach(function(k){localStorage.removeItem(k)})},
  init:function(){try{if(localStorage.getItem('tsa:__v')!==VERSION){TS.db.reset();localStorage.setItem('tsa:__v',VERSION)}}catch(e){}}
 };
 TS.db.init();
 TS.lookup={
- user:function(id){return TS.db.col('users').get(id)||{name:'Unknown',id:id}},
+ user:function(id){return TS.db.col('users').get(id)||{name:'Unassigned',id:id}},
  client:function(id){return TS.db.col('clients').get(id)||{name:'—',id:id}},
  project:function(id){return TS.db.col('projects').get(id)||{name:'—',id:id}}
 };

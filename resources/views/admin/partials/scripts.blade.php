@@ -1,5 +1,12 @@
 @auth
 <form id="logoutForm" method="POST" action="{{ route('logout') }}" hidden>@csrf</form>
+@php
+    $records = [
+        'leads' => auth()->user()->canOpen('leads') ? \App\Models\Lead::latest()->get()->map->toConsole() : [],
+        'messages' => auth()->user()->canOpen('messages') ? \App\Models\Message::latest()->get()->map->toConsole() : [],
+    ];
+@endphp
+<script>window.TS_DATA={{ \Illuminate\Support\Js::from($records) }};window.TS_CSRF='{{ csrf_token() }}';window.TS_URL='{{ url('admin/data') }}';</script>
 <script>window.TS_AUTH=@json(auth()->user()->only('name', 'email', 'role'));</script>
 @endauth
 <script src="{{ asset('admin-assets/js/data.js') }}"></script>

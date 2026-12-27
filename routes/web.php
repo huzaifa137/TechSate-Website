@@ -2,6 +2,8 @@
 
 use App\Http\Controllers\Admin\AccessController;
 use App\Http\Controllers\Admin\AuthController;
+use App\Http\Controllers\Admin\RecordController;
+use App\Http\Controllers\EnquiryController;
 use App\Http\Middleware\EnsureActive;
 use App\Models\User;
 use Illuminate\Support\Facades\DB;
@@ -18,6 +20,9 @@ Route::get('/{path}.html', function (Request $request, string $path) {
     return redirect(url($path ?: '/').($query ? '?'.$query : ''), 301);
 })->where('path', '[A-Za-z0-9\-/]+');
 
+/* Website forms */
+Route::post('/api/contact', [EnquiryController::class, 'store'])->middleware('throttle:5,60');
+
 /* Admin sign-in */
 Route::middleware('guest')->group(function () {
     Route::view('/admin/login', 'admin.pages.login')->name('login');
@@ -28,6 +33,11 @@ Route::middleware('guest')->group(function () {
 Route::middleware(['auth', EnsureActive::class])->group(function () {
     Route::post('/admin/logout', [AuthController::class, 'destroy'])->name('logout');
     Route::redirect('/admin', '/admin/dashboard');
+    Route::controller(RecordController::class)->prefix('admin/data')->whereIn('type', ['leads', 'messages'])->group(function () {
+        Route::post('{type}', 'store');
+        Route::patch('{type}/{id}', 'update');
+        Route::delete('{type}/{id}', 'destroy');
+    });
     Route::middleware('can:manage-access')->group(function () {
         Route::put('/admin/users/{user}', [AccessController::class, 'updateUser'])->name('access.user');
         Route::put('/admin/permissions', [AccessController::class, 'updateMatrix'])->name('access.matrix');
