@@ -26,14 +26,16 @@
   <div class="box">
    <h2>Welcome back</h2>
    <p>Sign in to the TechSate admin console.</p>
-   <div id="err" class="callout hide" role="alert" style="background:#ffe6ec;border-color:#f7c3cf;margin-bottom:16px"><svg class="i" aria-hidden="true" style="color:#c0304f"><use href="#i-alert"/></svg><p id="errT" style="color:#8a1f38"></p></div>
-   <form id="lf" novalidate>
-    <div class="field"><label for="em">Work email</label><div class="ig"><svg class="i" aria-hidden="true"><use href="#i-mail"/></svg><input class="in" id="em" type="email" autocomplete="username" placeholder="you@techsate.com" required></div></div>
-    <div class="field"><div class="row between"><label for="pw">Password</label><a href="#" id="fg" class="xs b">Forgot password?</a></div><div class="pwd"><input class="in" id="pw" type="password" autocomplete="current-password" placeholder="Enter your password" required><button type="button" id="eye" aria-label="Show password"><svg class="i" aria-hidden="true"><use href="#i-eye"/></svg></button></div></div>
-    <label class="row sm" style="margin:4px 0 20px;cursor:pointer"><input type="checkbox" class="chk" id="rm"> Keep me signed in on this device</label>
+@endverbatim
+   <div id="err" class="callout {{ $errors->any() ? '' : 'hide' }}" role="alert" style="background:#ffe6ec;border-color:#f7c3cf;margin-bottom:16px"><svg class="i" aria-hidden="true" style="color:#c0304f"><use href="#i-alert"/></svg><p id="errT" style="color:#8a1f38">{{ $errors->first() }}</p></div>
+   <form id="lf" method="POST" action="{{ route('login') }}" novalidate>
+    @csrf
+    <div class="field"><label for="em">Work email</label><div class="ig"><svg class="i" aria-hidden="true"><use href="#i-mail"/></svg><input class="in" id="em" name="email" value="{{ old('email') }}" type="email" autocomplete="username" placeholder="you@techsate.com" required></div></div>
+    <div class="field"><div class="row between"><label for="pw">Password</label><a href="#" id="fg" class="xs b">Forgot password?</a></div><div class="pwd"><input class="in" id="pw" name="password" type="password" autocomplete="current-password" placeholder="Enter your password" required><button type="button" id="eye" aria-label="Show password"><svg class="i" aria-hidden="true"><use href="#i-eye"/></svg></button></div></div>
+    <label class="row sm" style="margin:4px 0 20px;cursor:pointer"><input type="checkbox" class="chk" id="rm" name="remember" value="1"> Keep me signed in on this device</label>
     <button class="btn btn-primary" style="width:100%;height:46px" id="go">Sign in</button>
    </form>
-   <div class="callout" style="margin-top:22px" id="demo"><svg class="i" aria-hidden="true"><use href="#i-key"/></svg><p><b>Demo mode.</b> Enter any email and password to continue. Data is stored in this browser only.</p></div>
+@verbatim
    <p class="xs soft" style="margin-top:22px;text-align:center"><a href="../">Back to techsate.com</a></p>
   </div>
  </section>
@@ -47,19 +49,16 @@
 <script>
 (function(){
  var $=TS.$;
- if(TS.session()){location.replace('dashboard');return}
  var f=$('#lf'),err=$('#err');
  function show(m){$('#errT').textContent=m;err.classList.remove('hide')}
  $('#th').onclick=function(){TS.setTheme(document.documentElement.dataset.theme==='dark'?'light':'dark')};
  TS.$$('.picks button').forEach(function(p){p.onclick=function(){var i=$('#shot');i.src='../assets/img/projects/'+p.getAttribute('data-src');i.alt=p.textContent+' platform';TS.$$('.picks button').forEach(function(x){x.setAttribute('aria-pressed',x===p)})}});
  $('#lg').onclick=TS.toggleLang;
  $('#eye').onclick=function(){var p=$('#pw'),s=p.type==='password';p.type=s?'text':'password';this.setAttribute('aria-label',s?'Hide password':'Show password')};
- $('#fg').onclick=function(e){e.preventDefault();TS.modal({title:'Reset your password',sub:'Password reset starts working once real sign-in is connected.',body:'<p>Demo mode needs no reset: any password works.</p>',foot:[{label:'Close',cls:'btn-primary'}]})};
- f.onsubmit=function(e){e.preventDefault();err.classList.add('hide');var em=$('#em').value,pw=$('#pw').value;
-  if(!em||!pw){show('Enter your email and password.');return}
-  var b=$('#go');b.disabled=true;b.textContent='Signing in…';
-  setTimeout(function(){var r=TS.login(em,pw,$('#rm').checked);if(r.ok){location.href='dashboard'}else{b.disabled=false;b.textContent='Sign in';show(r.msg)}},500)};
- 
+ $('#fg').onclick=function(e){e.preventDefault();TS.modal({title:'Reset your password',sub:'Self-service reset is not available yet.',body:'<p>Ask your administrator to reset your password.</p>',foot:[{label:'Close',cls:'btn-primary'}]})};
+ f.onsubmit=function(e){err.classList.add('hide');
+  if(!$('#em').value||!$('#pw').value){e.preventDefault();show('Enter your email and password.');return}
+  var b=$('#go');b.disabled=true;b.textContent='Signing in…'};
 })();
 </script>
 @endverbatim

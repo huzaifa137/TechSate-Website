@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Admin\AuthController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
@@ -12,13 +13,22 @@ Route::get('/{path}.html', function (Request $request, string $path) {
     return redirect(url($path ?: '/').($query ? '?'.$query : ''), 301);
 })->where('path', '[A-Za-z0-9\-/]+');
 
-/* Admin. Still the demo sign-in: step 5 adds the auth middleware to this group. */
-Route::redirect('/admin', '/admin/dashboard');
-Route::get('/admin/{page}', function (string $page) {
-    abort_unless(view()->exists('admin.pages.'.$page), 404);
+/* Admin sign-in */
+Route::middleware('guest')->group(function () {
+    Route::view('/admin/login', 'admin.pages.login')->name('login');
+    Route::post('/admin/login', [AuthController::class, 'store'])->middleware('throttle:5,1');
+});
 
-    return view('admin.pages.'.$page);
-})->where('page', '[a-z\-]+')->name('admin.page');
+/* Admin console: signed-in users only */
+Route::middleware('auth')->group(function () {
+    Route::post('/admin/logout', [AuthController::class, 'destroy'])->name('logout');
+    Route::redirect('/admin', '/admin/dashboard');
+    Route::get('/admin/{page}', function (string $page) {
+        abort_unless($page !== 'login' && view()->exists('admin.pages.'.$page), 404);
+
+        return view('admin.pages.'.$page);
+    })->where('page', '[a-z\-]+')->name('admin.page');
+});
 
 /* Public site */
 Route::view('/', 'pages.index', ['nav' => '/']);

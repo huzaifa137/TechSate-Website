@@ -42,19 +42,12 @@ function tr(root){if(TS.lang!=='ar'||!root)return;if(root.nodeType===3){var k=ro
 
 /* ---------- auth ---------- */
 var page=B.getAttribute('data-page')||'';
-TS.session=function(){try{var s=JSON.parse(sessionStorage.getItem('tsa:session')||'null');if(s)return s;var r=JSON.parse(localStorage.getItem('tsa:remember')||'null');return r&&Date.now()-r.at<30*864e5?r:null}catch(e){return null}};
-TS.login=function(email,pw,remember){
-  /* OPEN DEMO SIGN-IN: any email + any password works. Known team emails sign in as that person; anything else signs in as the Super Admin.
-     Replace with a real Laravel auth endpoint (POST /admin/login) before going live, and set TS.OPEN_LOGIN=false meanwhile. */
-  if(TS.OPEN_LOGIN===false&&pw!=='techsate')return{ok:false,msg:'Email or password is incorrect.'};
-  if(!String(email).trim()||!pw)return{ok:false,msg:'Enter an email and a password.'};
-  var u=TS.db.col('users').all().filter(function(x){return x.email.toLowerCase()===String(email).trim().toLowerCase()})[0]||TS.db.col('users').get('u1');
-  if(u.status==='Suspended')u=TS.db.col('users').get('u1');
-  var v=JSON.stringify({id:u.id,at:Date.now()});sessionStorage.setItem('tsa:session',v);
-  try{if(remember)localStorage.setItem('tsa:remember',v);else localStorage.removeItem('tsa:remember')}catch(e){}return{ok:true}};
-TS.logout=function(){sessionStorage.removeItem('tsa:session');try{localStorage.removeItem('tsa:remember')}catch(e){}location.href='login'};
-TS.me=function(){var s=TS.session();return s?TS.db.col('users').get(s.id):null};
-if(page!=='login'&&!TS.session()){location.replace('login');return}
+/* Laravel owns sign-in; the signed-in user arrives in window.TS_AUTH. Sample records are matched by email. */
+TS.me=function(){var a=window.TS_AUTH;if(!a)return null;
+  var u=TS.db.col('users').all().filter(function(x){return x.email.toLowerCase()===a.email.toLowerCase()})[0]||{id:'me'};
+  return Object.assign({},u,a)};
+TS.session=function(){return TS.me()};
+TS.logout=function(){d.getElementById('logoutForm').submit()};
 
 /* ---------- toast / modal / confirm ---------- */
 TS.toast=function(msg,err){var h=$('.toasts')||(function(){var e=d.createElement('div');e.className='toasts';e.setAttribute('role','status');B.appendChild(e);return e})();

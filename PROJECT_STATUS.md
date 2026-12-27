@@ -13,8 +13,8 @@ Rules: keep the design and URLs as they are; one `.patch` per step or two; updat
 - [x] 1. Laravel skeleton; assets, admin and API moved under `public/`
 - [x] 2. Public site as Blade: `layouts/site`, `partials/header`, `partials/footer`, one view per page in `views/pages`
 - [x] 3. Admin in Blade (`admin/layouts`, `admin/partials`, `admin/pages`); clean URLs everywhere, `.html` redirects. Assets in `public/admin-assets`
-- [ ] 4. Database (MySQL), `users` table, seeders for demo logins
-- [ ] 5. Real sign-in, sign-out, `auth` middleware on `/admin`
+- [x] 4. Database (MySQL), `users` table, seeders for demo logins
+- [x] 5. Real sign-in, sign-out, `auth` middleware on `/admin`
 - [ ] 6. Roles and permissions
 - [ ] 7. Contact and start-project forms saved as leads and messages (replaces `public/api`)
 - [ ] 8. Website content in the database: portfolio, FAQ, testimonials, clients, insights, services, careers
@@ -25,12 +25,17 @@ Rules: keep the design and URLs as they are; one `.patch` per step or two; updat
     composer install
     copy .env.example .env
     php artisan key:generate
+    (start MySQL in XAMPP and create a database named techsate)
+    php artisan migrate --seed
     php artisan serve
-Open http://127.0.0.1:8000 (admin: /admin/login, still the demo sign-in).
+Open http://127.0.0.1:8000 (admin: /admin/login).
+Local demo login: huzaifa@techsate.com / ChangeMe!2026
 
 ## Notes
 - The static Site content page was removed (it edited `.html` files). Step 8 rebuilds it on the database.
 - Admin menu: edit `resources/views/admin/partials/sidebar.blade.php`.
-- `/admin` is still open demo access until step 5. Do not deploy publicly before then.
+- `/admin` needs a sign-in. Any active user can open every page until step 6 adds permissions.
+- Demo accounts share a public password: never put them on a live server.
+- Console records are still sample data in the browser until steps 7 to 9.
 - Point the web server at `public/`, never the project root.
 - PHP 8.2 and Laravel 12 are near the end of security support. Move to PHP 8.3+ and Laravel 13 before launch.
