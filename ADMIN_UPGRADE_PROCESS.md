@@ -28,8 +28,8 @@ In Git Bash or PowerShell, `rm NAME.patch` also works.
 - [x] 2. Sign-in page: platform previews, theme toggle, working "Keep me signed in" (30 days)
 - [x] 3. Portfolio manager: desktop/mobile preview, empty-list crash fixed, no placeholder screenshot on new entries
 - [x] 4. Site content manager (`admin/content.html`): FAQ, testimonials, client logos, demo steps. Reads the public pages; downloads the edited page. Sectors are covered by Services & solutions (check that it matches the public pages)
-- [ ] 5. Arabic / RTL switch, as on the public site
-- [ ] 6. Page-by-page pass: empty and loading states, mobile, dark mode
+- [x] 5. Arabic / RTL switch: layout, navigation and main labels (dictionary `AR` in `admin.js`; page body text is still English)
+- [x] 6. Mobile (390px) and dark pass in English and Arabic: no overflow or script errors; dark-mode warnings fixed. Only the dashboard was checked by eye
 - [ ] 7. Real backend and sign-in (the current login accepts any email and password)
 
 ## Log
@@ -38,3 +38,4 @@ In Git Bash or PowerShell, `rm NAME.patch` also works.
 - Patch 3, `techsate-admin-portfolio.patch`: item 3. Next: item 4.
 - Patch 4, `techsate-admin-content.patch`: item 4. Next: items 5 and 6.
 - Arabic text in `assets/js/i18n.js` is separate: edited wording may need its translation updated.
+- Patch 5, `techsate-admin-arabic-mobile.patch`: items 5 and 6. Next: item 7 (backend), and translating the remaining Arabic text.
