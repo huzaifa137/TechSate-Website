@@ -36,16 +36,17 @@ TS.setTheme=function(t){d.documentElement.dataset.theme=t==='dark'?'dark':'';try
 
 /* ---------- auth ---------- */
 var page=B.getAttribute('data-page')||'';
-TS.session=function(){try{return JSON.parse(sessionStorage.getItem('tsa:session')||'null')}catch(e){return null}};
-TS.login=function(email,pw){
+TS.session=function(){try{var s=JSON.parse(sessionStorage.getItem('tsa:session')||'null');if(s)return s;var r=JSON.parse(localStorage.getItem('tsa:remember')||'null');return r&&Date.now()-r.at<30*864e5?r:null}catch(e){return null}};
+TS.login=function(email,pw,remember){
   /* OPEN DEMO SIGN-IN: any email + any password works. Known team emails sign in as that person; anything else signs in as the Super Admin.
      Replace with a real Laravel auth endpoint (POST /admin/login) before going live, and set TS.OPEN_LOGIN=false meanwhile. */
   if(TS.OPEN_LOGIN===false&&pw!=='techsate')return{ok:false,msg:'Email or password is incorrect.'};
   if(!String(email).trim()||!pw)return{ok:false,msg:'Enter an email and a password.'};
   var u=TS.db.col('users').all().filter(function(x){return x.email.toLowerCase()===String(email).trim().toLowerCase()})[0]||TS.db.col('users').get('u1');
   if(u.status==='Suspended')u=TS.db.col('users').get('u1');
-  sessionStorage.setItem('tsa:session',JSON.stringify({id:u.id,at:Date.now()}));return{ok:true}};
-TS.logout=function(){sessionStorage.removeItem('tsa:session');location.href='login.html'};
+  var v=JSON.stringify({id:u.id,at:Date.now()});sessionStorage.setItem('tsa:session',v);
+  try{if(remember)localStorage.setItem('tsa:remember',v);else localStorage.removeItem('tsa:remember')}catch(e){}return{ok:true}};
+TS.logout=function(){sessionStorage.removeItem('tsa:session');try{localStorage.removeItem('tsa:remember')}catch(e){}location.href='login.html'};
 TS.me=function(){var s=TS.session();return s?TS.db.col('users').get(s.id):null};
 if(page!=='login'&&!TS.session()){location.replace('login.html');return}
 

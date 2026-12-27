@@ -22,14 +22,18 @@
    <h1>Run every project, client and page from one place.</h1>
    <p>Leads, delivery, billing, support and your website content, built for the way TechSate works with institutions.</p>
   </div>
-  <div class="live" aria-hidden="true">
-   <div class="row between"><b style="font:700 .86rem var(--f1)">This week at TechSate</b><span class="xs" style="color:#8ea3d0">Sample data</span></div>
-   <div class="row"><i></i>3 new leads from the project wizard</div>
-   <div class="row"><i></i>SOZO platform launches in 9 days</div>
-   <div class="row"><i></i>2 support tickets need a reply today</div>
+  <div class="stage">
+   <div class="frame"><img id="shot" src="../assets/img/projects/smasa-desktop.png" alt="SMASA school management system"></div>
+   <div class="picks" role="group" aria-label="Preview a delivered platform">
+    <button type="button" aria-pressed="true" data-src="smasa-desktop.png">SMASA</button>
+    <button type="button" aria-pressed="false" data-src="iteb-desktop.webp">ITEB</button>
+    <button type="button" aria-pressed="false" data-src="ugandan-sheikhs-desktop.png">Ugandan Sheikhs</button>
+    <button type="button" aria-pressed="false" data-src="sozo-desktop.webp">SOZO</button>
+   </div>
   </div>
  </section>
  <section class="form">
+  <button type="button" class="icon-btn theme" id="th" aria-label="Toggle theme"><svg class="i" aria-hidden="true"><use href="#i-moon"/></svg></button>
   <div class="box">
    <h2>Welcome back</h2>
    <p>Sign in to the TechSate admin console.</p>
@@ -41,7 +45,7 @@
     <button class="btn btn-primary" style="width:100%;height:46px" id="go">Sign in</button>
    </form>
    <div class="callout" style="margin-top:22px" id="demo"><svg class="i" aria-hidden="true"><use href="#i-key"/></svg><p><b>Demo mode.</b> Enter any email and password to continue. Data is stored in this browser only.</p></div>
-   <p class="xs soft" style="margin-top:22px;text-align:center">Protected area. Activity is logged. <a href="../index.html">Back to techsate.com</a></p>
+   <p class="xs soft" style="margin-top:22px;text-align:center"><a href="../index.html">Back to techsate.com</a></p>
   </div>
  </section>
 </div>
@@ -56,12 +60,14 @@
  if(TS.session()){location.replace('index.html');return}
  var f=$('#lf'),err=$('#err');
  function show(m){$('#errT').textContent=m;err.classList.remove('hide')}
+ $('#th').onclick=function(){TS.setTheme(document.documentElement.dataset.theme==='dark'?'light':'dark')};
+ TS.$$('.picks button').forEach(function(p){p.onclick=function(){var i=$('#shot');i.src='../assets/img/projects/'+p.getAttribute('data-src');i.alt=p.textContent+' platform';TS.$$('.picks button').forEach(function(x){x.setAttribute('aria-pressed',x===p)})}});
  $('#eye').onclick=function(){var p=$('#pw'),s=p.type==='password';p.type=s?'text':'password';this.setAttribute('aria-label',s?'Hide password':'Show password')};
- $('#fg').onclick=function(e){e.preventDefault();TS.modal({title:'Reset your password',sub:'We will email a reset link to your work address.',body:'<div class="field"><label for="re">Work email</label><input class="in" id="re" type="email" placeholder="you@techsate.com"></div>',foot:[{label:'Cancel'},{label:'Send reset link',cls:'btn-primary',on:function(){TS.toast('If that address exists, a reset link is on its way.')}}]})};
+ $('#fg').onclick=function(e){e.preventDefault();TS.modal({title:'Reset your password',sub:'Password reset starts working once real sign-in is connected.',body:'<p>Demo mode needs no reset: any password works.</p>',foot:[{label:'Close',cls:'btn-primary'}]})};
  f.onsubmit=function(e){e.preventDefault();err.classList.add('hide');var em=$('#em').value,pw=$('#pw').value;
   if(!em||!pw){show('Enter your email and password.');return}
   var b=$('#go');b.disabled=true;b.textContent='Signing in…';
-  setTimeout(function(){var r=TS.login(em,pw);if(r.ok){location.href='index.html'}else{b.disabled=false;b.textContent='Sign in';show(r.msg)}},500)};
+  setTimeout(function(){var r=TS.login(em,pw,$('#rm').checked);if(r.ok){location.href='index.html'}else{b.disabled=false;b.textContent='Sign in';show(r.msg)}},500)};
  
 })();
 </script>

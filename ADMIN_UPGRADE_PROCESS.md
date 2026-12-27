@@ -25,7 +25,7 @@ In Git Bash or PowerShell, `rm NAME.patch` also works.
 
 ## Plan
 - [x] 1. Shell polish (pill buttons, card radius), dashboard hero, platform screenshots, theme shared with public site
-- [ ] 2. Sign-in page matching the public hero
+- [x] 2. Sign-in page: platform previews, theme toggle, working "Keep me signed in" (30 days)
 - [ ] 3. Portfolio manager: screenshot cards, previews, link to case study pages
 - [ ] 4. Website content gaps: audit public pages (demos, FAQ, sectors, testimonials, client logos) against admin managers
 - [ ] 5. Arabic / RTL switch, as on the public site
@@ -34,3 +34,4 @@ In Git Bash or PowerShell, `rm NAME.patch` also works.
 
 ## Log
 - Patch 1, `techsate-admin-v2-dashboard.patch`: item 1.
+- Patch 2, `techsate-admin-signin.patch`: item 2. Next: item 3.
