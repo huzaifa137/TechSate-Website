@@ -7,6 +7,7 @@ use Database\Factories\UserFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
+use Illuminate\Support\Facades\DB;
 
 class User extends Authenticatable
 {
@@ -35,6 +36,18 @@ class User extends Authenticatable
         'password',
         'remember_token',
     ];
+
+    public function canOpen(string $page): bool
+    {
+        if ($this->role === 'Super Admin' || $page === 'dashboard') {
+            return true;
+        }
+
+        $module = collect(config('console.modules'))->search(fn (array $pages) => in_array($page, $pages, true));
+
+        return $module !== false
+            && DB::table('role_permissions')->where(['role' => $this->role, 'module' => $module])->exists();
+    }
 
     /**
      * Get the attributes that should be cast.

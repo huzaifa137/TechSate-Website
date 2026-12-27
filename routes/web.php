@@ -1,6 +1,11 @@
 <?php
 
+use App\Http\Controllers\Admin\AccessController;
 use App\Http\Controllers\Admin\AuthController;
+use App\Http\Middleware\EnsureActive;
+use App\Models\User;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Gate;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
@@ -20,11 +25,24 @@ Route::middleware('guest')->group(function () {
 });
 
 /* Admin console: signed-in users only */
-Route::middleware('auth')->group(function () {
+Route::middleware(['auth', EnsureActive::class])->group(function () {
     Route::post('/admin/logout', [AuthController::class, 'destroy'])->name('logout');
     Route::redirect('/admin', '/admin/dashboard');
+    Route::middleware('can:manage-access')->group(function () {
+        Route::put('/admin/users/{user}', [AccessController::class, 'updateUser'])->name('access.user');
+        Route::put('/admin/permissions', [AccessController::class, 'updateMatrix'])->name('access.matrix');
+    });
     Route::get('/admin/{page}', function (string $page) {
         abort_unless($page !== 'login' && view()->exists('admin.pages.'.$page), 404);
+
+        Gate::authorize('page', $page);
+
+        if ($page === 'roles') {
+            return view('admin.pages.roles', [
+                'users' => User::orderBy('name')->get(),
+                'granted' => DB::table('role_permissions')->get()->groupBy('role')->map->pluck('module'),
+            ]);
+        }
 
         return view('admin.pages.'.$page);
     })->where('page', '[a-z\-]+')->name('admin.page');

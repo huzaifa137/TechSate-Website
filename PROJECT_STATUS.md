@@ -15,7 +15,7 @@ Rules: keep the design and URLs as they are; one `.patch` per step or two; updat
 - [x] 3. Admin in Blade (`admin/layouts`, `admin/partials`, `admin/pages`); clean URLs everywhere, `.html` redirects. Assets in `public/admin-assets`
 - [x] 4. Database (MySQL), `users` table, seeders for demo logins
 - [x] 5. Real sign-in, sign-out, `auth` middleware on `/admin`
-- [ ] 6. Roles and permissions
+- [x] 6. Roles and permissions
 - [ ] 7. Contact and start-project forms saved as leads and messages (replaces `public/api`)
 - [ ] 8. Website content in the database: portfolio, FAQ, testimonials, clients, insights, services, careers
 - [ ] 9. Business modules: clients, leads, projects, invoices, tickets
@@ -34,7 +34,7 @@ Local demo login: huzaifa@techsate.com / ChangeMe!2026
 ## Notes
 - The static Site content page was removed (it edited `.html` files). Step 8 rebuilds it on the database.
 - Admin menu: edit `resources/views/admin/partials/sidebar.blade.php`.
-- `/admin` needs a sign-in. Any active user can open every page until step 6 adds permissions.
+- `/admin` needs a sign-in. Pages follow the role matrix (`config/console.php` sets the starting values).
 - Demo accounts share a public password: never put them on a live server.
 - Console records are still sample data in the browser until steps 7 to 9.
 - Point the web server at `public/`, never the project root.
