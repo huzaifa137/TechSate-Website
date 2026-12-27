@@ -1,0 +1,32 @@
+[
+  {
+    "slug": "questions-before-commissioning-a-national-system",
+    "title": "Five questions to answer before commissioning a large-scale system",
+    "category": "Planning",
+    "excerpt": "A sharper brief creates a stronger foundation. Start with these five questions.",
+    "image": "editorial/insight-five-questions.webp",
+    "minutes": 5,
+    "body": "> Good software is a clear understanding of people, processes and outcomes, expressed in code.\n\n## 1. Who exactly will use it?\n\nList every group of users: officers, managers, citizens, partners and auditors. Systems fail when they are designed for an imaginary average user. Each group has different goals, devices, skills and permissions.\n\n## 2. What decisions does it need to support?\n\nA system is only valuable if it helps someone make a better or faster decision. Identify the five to ten decisions your leaders and officers make most often, then work backwards to the data and reports they need.\n\n## 3. What does it need to connect to?\n\nMost institutions already have spreadsheets, databases, payment providers or national systems. Early clarity on integrations prevents expensive surprises. Even a rough list of connections shapes architecture and budget.\n\n## 4. How will you handle change?\n\nTechnology rarely fails because of code. It fails because people do not adopt it. Plan training, champions inside the organisation and a realistic transition period from the old way of working.\n\n## 5. Who will own it after launch?\n\nDecide who will fund and look after the system for the next five years. Hosting, security updates and enhancements are part of the real cost. A clear ownership model protects your investment.",
+    "published_on": "2026-12-03"
+  },
+  {
+    "slug": "designing-permissions-that-scale",
+    "title": "Role-based access control: designing permissions that scale",
+    "category": "Engineering",
+    "excerpt": "Permissions are the backbone of institutional software. Here is how to design them well.",
+    "image": "editorial/insight-rbac-permissions.webp",
+    "minutes": 6,
+    "body": "> Good software is a clear understanding of people, processes and outcomes, expressed in code.\n\n## Start with roles, not people\n\nInstead of assigning dozens of individual permissions to each user, define a small set of roles that mirror real job functions: registrar, accountant, branch manager, auditor. Users receive roles, and roles receive permissions.\n\n## Separate what from where\n\nMany organisations need two dimensions: what a user can do, and where they can do it. A district officer may have the same capabilities as a head-office officer but only for their own district. Model scope explicitly.\n\n## Enforce on the server, always\n\nHiding a button in the interface is not security. Every action must be checked on the server, because anything the browser can request can be forged. Treat the interface as a convenience and the server as the authority.\n\n## Log sensitive actions\n\nFor approvals, deletions, exports and permission changes, record who did what and when. Audit trails resolve disputes, support investigations and deter misuse.\n\n## Plan for change\n\nOrganisations restructure. Choose a model that lets administrators create and adjust roles without a developer. Good permission design survives reorganisations.",
+    "published_on": "2026-12-02"
+  },
+  {
+    "slug": "why-laravel-for-institutional-platforms",
+    "title": "Why Laravel remains a strong choice for institutional platforms",
+    "category": "Technology",
+    "excerpt": "Mature, productive and well-supported: the case for Laravel in long-lived systems.",
+    "image": "editorial/insight-laravel-platform.webp",
+    "minutes": 5,
+    "body": "> Good software is a clear understanding of people, processes and outcomes, expressed in code.\n\n## A mature, active ecosystem\n\nLaravel has years of production use behind it, regular releases and a large community. For institutions, that means documentation, packages and developers are easy to find, and you are not betting on a fashion.\n\n## Security features built in\n\nAuthentication scaffolding, CSRF protection, input validation, hashed passwords and protection against SQL injection are part of the framework. Good defaults make secure systems the easy path.\n\n## Productivity without chaos\n\nMigrations, queues, scheduled tasks, notifications and testing tools let small teams deliver more, with conventions that keep large codebases understandable.\n\n## Easy to hand over\n\nBecause Laravel follows clear conventions, a new competent developer can understand a project quickly. That protects you from dependence on any single vendor, including us.\n\n## Right-sized for Africa’s reality\n\nIt runs well on affordable hosting, supports building lightweight APIs for mobile apps, and integrates easily with payment gateways, SMS and email providers common in the region.",
+    "published_on": "2026-12-01"
+  }
+]

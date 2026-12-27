@@ -1,15 +1,19 @@
 <?php
 
 use App\Http\Controllers\Admin\AccessController;
+use App\Http\Controllers\Admin\ArticleController;
 use App\Http\Controllers\Admin\AuthController;
 use App\Http\Controllers\Admin\RecordController;
 use App\Http\Controllers\EnquiryController;
 use App\Http\Controllers\Admin\FaqController;
+use App\Http\Controllers\Admin\JobController;
 use App\Http\Controllers\Admin\TestimonialController;
 use App\Http\Middleware\EnsureActive;
 use App\Http\Middleware\EnsureCanOpen;
+use App\Models\Article;
 use App\Models\CaseStudy;
 use App\Models\Faq;
+use App\Models\JobOpening;
 use App\Models\Testimonial;
 use App\Models\User;
 use Illuminate\Support\Facades\DB;
@@ -40,6 +44,8 @@ Route::middleware(['auth', EnsureActive::class])->group(function () {
     Route::post('/admin/logout', [AuthController::class, 'destroy'])->name('logout');
     Route::redirect('/admin', '/admin/dashboard');
     Route::resource('admin/faqs', FaqController::class)->only(['store', 'update', 'destroy'])->middleware(EnsureCanOpen::class.':faqs');
+    Route::resource('admin/articles', ArticleController::class)->only(['store', 'update', 'destroy'])->middleware(EnsureCanOpen::class.':insights');
+    Route::resource('admin/jobs', JobController::class)->only(['store', 'update', 'destroy'])->middleware(EnsureCanOpen::class.':careers');
     Route::resource('admin/testimonials', TestimonialController::class)->only(['store', 'update', 'destroy'])->middleware(EnsureCanOpen::class.':testimonials');
     Route::controller(RecordController::class)->prefix('admin/data')->whereIn('type', ['leads', 'messages', 'portfolio'])->group(function () {
         Route::post('{type}', 'store');
@@ -67,6 +73,13 @@ Route::middleware(['auth', EnsureActive::class])->group(function () {
 });
 
 /* Public site */
+Route::get('/insights', fn () => view('pages.insights', ['articles' => Article::published()->orderByDesc('published_on')->get()]));
+Route::get('/insights/{slug}', function (string $slug) {
+    $article = Article::published()->where('slug', $slug)->firstOrFail();
+
+    return view('pages.insight', ['article' => $article, 'more' => Article::published()->whereKeyNot($article->id)->orderByDesc('published_on')->limit(2)->get()]);
+});
+Route::get('/careers', fn () => view('pages.careers', ['jobs' => JobOpening::where('open', true)->orderBy('position')->get()]));
 Route::get('/faq', fn () => view('pages.faq', ['faqs' => Faq::orderBy('position')->orderBy('id')->get()]));
 Route::get('/work', fn () => view('pages.work', ['studies' => CaseStudy::where('published', true)->orderBy('position')->get()]));
 Route::get('/', function () {

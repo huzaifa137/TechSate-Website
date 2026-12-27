@@ -1,0 +1,16 @@
+@extends('layouts.site', ['nav' => 'work'])
+
+@section('meta')
+<title>{{ $article->title }} | TechSate Insights</title><meta name="description" content="{{ $article->excerpt }}"><meta name="theme-color" content="#071836"><meta property="og:title" content="{{ $article->title }} | TechSate Insights"><meta property="og:description" content="{{ $article->excerpt }}"><meta property="og:type" content="article"><link rel="canonical" href="https://www.techsate.com/insights/{{ $article->slug }}"><meta property="og:image" content="https://www.techsate.com/assets/img/og-image.png">
+@endsection
+
+@section('top')
+<div class="rp"></div>
+@endsection
+
+@section('content')
+<main id="main"><section class="ph-hero solo"><div class="container"><div><div class="crumbs"><a href="{{ url('/') }}">Home</a> / <a href="{{ url('insights') }}">Insights</a> / <span>{{ $article->category }}</span></div><span class="eyebrow">{{ $article->category }}</span><h1>{{ $article->title }}</h1><p class="lead">{{ $article->excerpt }}</p></div></div></section><section class="section tight"><div class="container two"><article class="art-body">@if ($article->image)<div class="ph" style="height:400px;margin-bottom:36px"><img src="{{ url('assets/img/'.$article->image) }}" width="1600" height="800" alt="{{ $article->title }}"></div>@endif
+{!! $article->html() !!}<p><a class="btn btn-primary" href="{{ url('contact') }}">Discuss your project <svg class="i  fl" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a></p></article><aside class="sidebox"><h2 style="font-size:1rem;margin-bottom:8px">About this article</h2><p style="font-size:.9rem">Written by the TechSate engineering team. {{ $article->minutes }} min read</p><h2 style="font-size:1rem;margin:20px 0 8px">Planning a system?</h2><p style="font-size:.9rem">Talk to us about your goals. We will respond within one business day.</p><a class="btn btn-dark sm" href="{{ url('start-project') }}" style="width:100%">Start a project</a></aside></div></section><section class="section bg-lav"><div class="container"><div class="sh rv"><div><span class="eyebrow">Keep reading</span><h2>More from TechSate.</h2></div></div><div class="grid g2" style="grid-template-columns:repeat(2,1fr)">@foreach ($more as $item)
+<a class="acard rv " href="{{ url('insights/'.$item->slug) }}"><div class="ph">@if ($item->image)<img loading="lazy" src="{{ url('assets/img/'.$item->image) }}" width="1600" height="800" alt="{{ $item->title }}">@endif</div><div class="ab"><small>{{ $item->category }}</small><h3>{{ $item->title }}</h3><span class="rt">{{ $item->minutes }} min read</span></div></a>
+@endforeach</div></div></section><section class="section tight"><div class="container"><div class="cta rv"><div><h2>Have a system to build? Let's give it the right foundation.</h2><p>Tell us about your organisation, your users and the outcome you need. We'll respond within one business day with a clear next step.</p></div><div class="acts"><a class="btn btn-light" href="{{ url('start-project') }}">Start a project <svg class="i  fl" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a><a class="btn btn-outline-l" href="{{ url('contact') }}">Talk to our team</a></div></div></div></section></main>
+@endsection

@@ -35,6 +35,26 @@ class ContentTest extends TestCase
         $this->get('/')->assertOk()->assertDontSee('data-name="SMASA"', false)->assertDontSee('tm-grid');
     }
 
+    public function test_articles_and_roles_are_managed_in_admin(): void
+    {
+        $article = ['title' => 'New post', 'slug' => 'new-post', 'category' => 'News', 'excerpt' => 'Short.', 'minutes' => 2,
+            'body' => "## Heading\n\n<script>alert(1)</script>\n\nText."];
+
+        $this->signIn('mariam');
+        $this->post('/admin/articles', $article)->assertForbidden();
+
+        $this->signIn('huzaifa');
+        $this->get('/admin/insights')->assertOk();
+        $this->get('/admin/careers')->assertOk();
+        $this->post('/admin/articles', $article)->assertSessionHasNoErrors();
+        $this->get('/insights/new-post')->assertNotFound(); // still a draft
+        \App\Models\Article::where('slug', 'new-post')->update(['published_on' => '2020-01-01']);
+        $this->get('/insights/new-post')->assertOk()->assertSee('<h2>Heading</h2>', false)->assertDontSee('alert(1)');
+
+        $this->post('/admin/jobs', ['title' => 'Intern', 'summary' => 'Learn.', 'position' => 9, 'open' => 1])->assertSessionHasNoErrors();
+        $this->get('/careers')->assertSee('Intern');
+    }
+
     public function test_editor_manages_content_and_others_cannot(): void
     {
         $faq = ['question' => 'A new question?', 'answer' => 'Yes.', 'position' => 1];

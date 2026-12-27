@@ -1,0 +1,22 @@
+[
+  {
+    "title": "Laravel / PHP Engineer",
+    "summary": "Build and maintain secure back-end systems and APIs.",
+    "position": 1
+  },
+  {
+    "title": "Frontend Developer",
+    "summary": "Craft responsive, accessible interfaces with HTML, CSS and JavaScript.",
+    "position": 2
+  },
+  {
+    "title": "UI/UX Designer",
+    "summary": "Design intuitive, beautiful experiences for complex systems.",
+    "position": 3
+  },
+  {
+    "title": "QA & Support Engineer",
+    "summary": "Test releases and support clients after launch.",
+    "position": 4
+  }
+]
