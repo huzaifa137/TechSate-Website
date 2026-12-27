@@ -10,6 +10,7 @@ use App\Http\Controllers\Admin\FaqController;
 use App\Http\Controllers\Admin\JobController;
 use App\Http\Controllers\Admin\MediaController;
 use App\Http\Controllers\Admin\OfferingController;
+use App\Http\Controllers\Admin\PasswordResetController;
 use App\Http\Controllers\Admin\TestimonialController;
 use App\Http\Middleware\EnsureActive;
 use App\Http\Middleware\EnsureCanOpen;
@@ -41,6 +42,10 @@ Route::post('/api/contact', [EnquiryController::class, 'store'])->middleware('th
 Route::middleware('guest')->group(function () {
     Route::view('/admin/login', 'admin.pages.login')->name('login');
     Route::post('/admin/login', [AuthController::class, 'store'])->middleware('throttle:5,1');
+    Route::view('/admin/forgot-password', 'admin.pages.forgot')->name('password.request');
+    Route::post('/admin/forgot-password', [PasswordResetController::class, 'send'])->middleware('throttle:5,10')->name('password.email');
+    Route::get('/admin/reset-password/{token}', fn (string $token) => view('admin.pages.reset', ['token' => $token]))->name('password.reset');
+    Route::post('/admin/reset-password', [PasswordResetController::class, 'update'])->middleware('throttle:5,10')->name('password.update');
 });
 
 /* Admin console: signed-in users only */
@@ -69,7 +74,7 @@ Route::middleware(['auth', EnsureActive::class])->group(function () {
         Route::put('/admin/permissions', [AccessController::class, 'updateMatrix'])->name('access.matrix');
     });
     Route::get('/admin/{page}', function (string $page) {
-        abort_unless($page !== 'login' && view()->exists('admin.pages.'.$page), 404);
+        abort_unless(! in_array($page, ['login', 'forgot', 'reset'], true) && view()->exists('admin.pages.'.$page), 404);
 
         Gate::authorize('page', $page);
 

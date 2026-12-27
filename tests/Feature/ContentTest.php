@@ -219,4 +219,25 @@ class ContentTest extends TestCase
             ->expectsQuestion('Repeat it', 'another-long-secret')->assertSuccessful();
         $this->assertDatabaseHas('users', ['email' => 'boss@techsate.com', 'role' => 'Super Admin', 'status' => 'Active']);
     }
+
+    public function test_password_can_be_reset_by_email(): void
+    {
+        \Illuminate\Support\Facades\Notification::fake();
+        $user = User::where('email', 'huzaifa@techsate.com')->firstOrFail();
+
+        $this->get('/admin/forgot-password')->assertOk();
+        $this->post('/admin/forgot-password', ['email' => 'nobody@techsate.com'])->assertSessionHas('saved');
+        $this->post('/admin/forgot-password', ['email' => $user->email])->assertSessionHas('saved');
+
+        $token = null;
+        \Illuminate\Support\Facades\Notification::assertSentTo($user, \Illuminate\Auth\Notifications\ResetPassword::class, function ($n) use (&$token) {
+            $token = $n->token;
+
+            return true;
+        });
+        $this->get('/admin/reset-password/'.$token)->assertOk();
+        $this->post('/admin/reset-password', ['token' => $token, 'email' => $user->email, 'password' => 'brand-new-secret-1', 'password_confirmation' => 'brand-new-secret-1'])
+            ->assertRedirect('/admin/login');
+        $this->assertTrue(\Illuminate\Support\Facades\Hash::check('brand-new-secret-1', $user->fresh()->password));
+    }
 }
