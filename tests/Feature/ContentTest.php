@@ -119,4 +119,20 @@ class ContentTest extends TestCase
         $this->get('/admin/clients')->assertOk()->assertSee('Acme School');
         $this->deleteJson("/admin/data/clients/$id")->assertNoContent();
     }
+
+    public function test_projects_are_stored_and_budgets_guarded(): void
+    {
+        $this->signIn('huzaifa');
+        $id = $this->postJson('/admin/data/projects', ['name' => 'New build', 'client' => 'c3', 'budget' => null, 'team' => [], 'stack' => []])->assertCreated()->json('id');
+        $this->patchJson("/admin/data/projects/$id", ['progress' => 40, 'tasks' => [['t' => 'Design', 'done' => true]]])->assertOk()->assertJsonPath('tasks.0.t', 'Design');
+        $this->get('/admin/projects')->assertOk()->assertSee('New build');
+
+        $this->signIn('aisha');
+        $this->deleteJson("/admin/data/projects/$id")->assertNoContent();
+
+        \App\Models\User::where('email', 'mariam@techsate.com')->update(['role' => 'Support']);
+        $this->signIn('mariam');
+        $this->postJson('/admin/data/projects', ['name' => 'X'])->assertForbidden();
+        $this->get('/admin/clients')->assertOk()->assertSee('SMASA School')->assertDontSee('64200000');
+    }
 }

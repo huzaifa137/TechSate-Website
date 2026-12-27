@@ -7,6 +7,7 @@ use App\Models\CaseStudy;
 use App\Models\Client;
 use App\Models\Lead;
 use App\Models\Message;
+use App\Models\Project;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Validation\Rule;
@@ -14,7 +15,7 @@ use Illuminate\Validation\Rule;
 /** Saves the console's changes to clients, leads, inbox messages and portfolio. */
 class RecordController extends Controller
 {
-    private const MODELS = ['clients' => Client::class, 'leads' => Lead::class, 'messages' => Message::class, 'portfolio' => CaseStudy::class];
+    private const MODELS = ['clients' => Client::class, 'projects' => Project::class, 'leads' => Lead::class, 'messages' => Message::class, 'portfolio' => CaseStudy::class];
 
     public function store(Request $request, string $type)
     {
@@ -70,6 +71,20 @@ class RecordController extends Controller
                 'sector' => $text, 'contact' => $text, 'phone' => $text, 'city' => $text, 'slug' => 'nullable|alpha_dash:ascii|max:100',
                 'email' => 'nullable|email|max:160', 'since' => 'nullable|date_format:Y-m-d',
                 'health' => 'sometimes|integer|min:0|max:100', 'revenue' => 'sometimes|integer|min:0',
+            ]);
+        }
+
+        if ($type === 'projects') {
+            return $request->validate([
+                'name' => "$need|string|max:200",
+                'client' => $text, 'type' => $text, 'phase' => $text, 'health' => $text, 'lead' => $text, 'priority' => $text,
+                'status' => 'sometimes|in:Planning,In progress,Live',
+                'start' => 'nullable|date_format:Y-m-d', 'due' => 'nullable|date_format:Y-m-d',
+                'progress' => 'sometimes|integer|min:0|max:100',
+                'budget' => 'nullable|integer|min:0', 'spent' => 'nullable|integer|min:0',
+                'team' => 'sometimes|array', 'team.*' => 'string|max:26',
+                'stack' => 'sometimes|array', 'stack.*' => 'string|max:60',
+                'tasks' => 'sometimes|array|max:100', 'tasks.*' => 'array',
             ]);
         }
 

@@ -6,7 +6,11 @@
     $clients = auth()->user()->canOpen('clients')
         ? ['clients' => \App\Models\Client::orderBy('name')->get()->map->toConsole()]
         : ($names ? ['clients' => \App\Models\Client::orderBy('name')->get(['id', 'name'])] : []);
-    $records = $clients + [
+    $needsProjects = collect(['clients', 'invoices', 'tickets'])->contains(fn ($page) => auth()->user()->canOpen($page));
+    $projects = auth()->user()->canOpen('projects')
+        ? ['projects' => \App\Models\Project::latest()->get()->map->toConsole()]
+        : ($needsProjects ? ['projects' => \App\Models\Project::latest()->get()->map->toConsole(false)] : []);
+    $records = $clients + $projects + [
         'leads' => auth()->user()->canOpen('leads') ? \App\Models\Lead::latest()->get()->map->toConsole() : [],
         'messages' => auth()->user()->canOpen('messages') ? \App\Models\Message::latest()->get()->map->toConsole() : [],
     ] + (auth()->user()->canOpen('portfolio') ? ['portfolio' => \App\Models\CaseStudy::orderBy('position')->get()->map->toConsole()] : []);

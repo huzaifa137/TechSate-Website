@@ -215,8 +215,8 @@ Remote.prototype={
  all:function(){return JSON.parse(JSON.stringify(window.TS_DATA[this.name]))},
  get:Col.prototype.get,
  add:function(o,done){var self=this,row=Object.assign({},o),temp='tmp'+Date.now();row.id=temp;window.TS_DATA[this.name].unshift(row);
-  fetch(window.TS_URL+'/'+this.name,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json','X-CSRF-TOKEN':window.TS_CSRF},body:JSON.stringify(o)})
-   .then(function(r){if(!r.ok)throw r;return r.json()}).then(function(j){row.id=j.id;if(done)done(j.id);location.reload()}).catch(function(){window.TS_DATA[self.name]=window.TS_DATA[self.name].filter(function(x){return x!==row});TS.toast('That was not saved.',true)});
+  row.saved=fetch(window.TS_URL+'/'+this.name,{method:'POST',keepalive:true,headers:{'Content-Type':'application/json','Accept':'application/json','X-CSRF-TOKEN':window.TS_CSRF},body:JSON.stringify(o)})
+   .then(function(r){if(!r.ok)throw r;return r.json()}).then(function(j){row.id=j.id;return Promise.resolve(done&&done(j.id)).then(function(){location.reload()})}).catch(function(){window.TS_DATA[self.name]=window.TS_DATA[self.name].filter(function(x){return x!==row});TS.toast('That was not saved.',true)});
   return row},
  update:function(id,patch){var r=window.TS_DATA[this.name].filter(function(x){return x.id===id})[0];if(r){Object.assign(r,patch);send('PATCH',this.name+'/'+id,patch)}return r},
  remove:function(id){window.TS_DATA[this.name]=window.TS_DATA[this.name].filter(function(x){return x.id!==id});send('DELETE',this.name+'/'+id)}

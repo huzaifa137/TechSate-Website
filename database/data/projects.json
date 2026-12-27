@@ -1,0 +1,278 @@
+[
+ {
+  "id": "p1",
+  "name": "Sharia Directorate Records Platform",
+  "client": "c1",
+  "type": "Enterprise system",
+  "status": "Live",
+  "phase": "Support",
+  "progress": 100,
+  "health": "Good",
+  "start": "2023-02-20",
+  "due": "2023-11-30",
+  "budget": 96000000,
+  "spent": 88400000,
+  "lead": "u3",
+  "team": [
+   "u4",
+   "u5",
+   "u7"
+  ],
+  "stack": [
+   "Laravel",
+   "MySQL",
+   "RBAC"
+  ],
+  "priority": "Medium"
+ },
+ {
+  "id": "p2",
+  "name": "Lecture & Book Streaming Platform",
+  "client": "c2",
+  "type": "Web platform",
+  "status": "Live",
+  "phase": "Support",
+  "progress": 100,
+  "health": "Good",
+  "start": "2023-06-10",
+  "due": "2024-01-20",
+  "budget": 54000000,
+  "spent": 51200000,
+  "lead": "u3",
+  "team": [
+   "u4",
+   "u5"
+  ],
+  "stack": [
+   "Laravel",
+   "Audio streaming",
+   "Vue"
+  ],
+  "priority": "Low"
+ },
+ {
+  "id": "p3",
+  "name": "SMASA School Management System",
+  "client": "c3",
+  "type": "Enterprise system",
+  "status": "In progress",
+  "phase": "Build",
+  "progress": 78,
+  "health": "Good",
+  "start": "2025-09-01",
+  "due": "2027-02-14",
+  "budget": 128000000,
+  "spent": 94000000,
+  "lead": "u3",
+  "team": [
+   "u4",
+   "u5",
+   "u6",
+   "u7"
+  ],
+  "stack": [
+   "Laravel",
+   "MySQL",
+   "Parents portal"
+  ],
+  "priority": "High"
+ },
+ {
+  "id": "p4",
+  "name": "Online Academy Platform",
+  "client": "c4",
+  "type": "Web platform",
+  "status": "In progress",
+  "phase": "Testing",
+  "progress": 88,
+  "health": "At risk",
+  "start": "2025-07-14",
+  "due": "2027-01-13",
+  "budget": 74000000,
+  "spent": 70500000,
+  "lead": "u3",
+  "team": [
+   "u4",
+   "u6",
+   "u7"
+  ],
+  "stack": [
+   "Laravel",
+   "Course engine"
+  ],
+  "priority": "High"
+ },
+ {
+  "id": "p5",
+  "name": "ITEB Registration & Certification",
+  "client": "c5",
+  "type": "Enterprise system",
+  "status": "In progress",
+  "phase": "Build",
+  "progress": 64,
+  "health": "Good",
+  "start": "2026-01-12",
+  "due": "2027-03-13",
+  "budget": 112000000,
+  "spent": 61000000,
+  "lead": "u1",
+  "team": [
+   "u4",
+   "u5",
+   "u7"
+  ],
+  "stack": [
+   "Laravel",
+   "PDF certificates",
+   "Workflows"
+  ],
+  "priority": "High"
+ },
+ {
+  "id": "p6",
+  "name": "KAMSSA Examinations Platform",
+  "client": "c6",
+  "type": "Enterprise system",
+  "status": "In progress",
+  "phase": "Design",
+  "progress": 32,
+  "health": "Delayed",
+  "start": "2026-03-02",
+  "due": "2027-04-17",
+  "budget": 88000000,
+  "spent": 36500000,
+  "lead": "u3",
+  "team": [
+   "u4",
+   "u6"
+  ],
+  "stack": [
+   "Laravel",
+   "Marks entry",
+   "Reports"
+  ],
+  "priority": "Medium"
+ },
+ {
+  "id": "p7",
+  "name": "WAKATA Bookshop & Back Office",
+  "client": "c7",
+  "type": "Web platform",
+  "status": "Live",
+  "phase": "Support",
+  "progress": 100,
+  "health": "Good",
+  "start": "2024-08-25",
+  "due": "2025-03-14",
+  "budget": 61000000,
+  "spent": 58800000,
+  "lead": "u3",
+  "team": [
+   "u4",
+   "u5"
+  ],
+  "stack": [
+   "Laravel",
+   "Payments",
+   "Orders"
+  ],
+  "priority": "Low"
+ },
+ {
+  "id": "p8",
+  "name": "Lease Ventures Fleet Website",
+  "client": "c8",
+  "type": "Website",
+  "status": "Live",
+  "phase": "Support",
+  "progress": 100,
+  "health": "Good",
+  "start": "2025-01-20",
+  "due": "2025-04-02",
+  "budget": 32000000,
+  "spent": 29900000,
+  "lead": "u3",
+  "team": [
+   "u5",
+   "u6"
+  ],
+  "stack": [
+   "HTML/CSS",
+   "WhatsApp quotes"
+  ],
+  "priority": "Low"
+ },
+ {
+  "id": "p9",
+  "name": "SOZO Property Sales Platform",
+  "client": "c9",
+  "type": "Web platform",
+  "status": "In progress",
+  "phase": "Launch",
+  "progress": 94,
+  "health": "Good",
+  "start": "2025-12-01",
+  "due": "2027-01-06",
+  "budget": 69000000,
+  "spent": 64200000,
+  "lead": "u1",
+  "team": [
+   "u4",
+   "u5",
+   "u7"
+  ],
+  "stack": [
+   "Laravel",
+   "Instalments",
+   "Receipts"
+  ],
+  "priority": "High"
+ },
+ {
+  "id": "p10",
+  "name": "SafeMom Public Website",
+  "client": "c10",
+  "type": "Website",
+  "status": "In progress",
+  "phase": "Content",
+  "progress": 55,
+  "health": "Good",
+  "start": "2026-10-15",
+  "due": "2027-01-27",
+  "budget": 24000000,
+  "spent": 11800000,
+  "lead": "u3",
+  "team": [
+   "u5",
+   "u6"
+  ],
+  "stack": [
+   "HTML/CSS",
+   "Donations"
+  ],
+  "priority": "Medium"
+ },
+ {
+  "id": "p11",
+  "name": "Nile Basin Mobile Banking Prototype",
+  "client": "c11",
+  "type": "Mobile app",
+  "status": "Planning",
+  "phase": "Discovery",
+  "progress": 8,
+  "health": "Good",
+  "start": "2027-01-07",
+  "due": "2027-05-27",
+  "budget": 140000000,
+  "spent": 0,
+  "lead": "u1",
+  "team": [
+   "u6"
+  ],
+  "stack": [
+   "Flutter",
+   "REST API"
+  ],
+  "priority": "Medium"
+ }
+]

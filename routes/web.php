@@ -50,7 +50,7 @@ Route::middleware(['auth', EnsureActive::class])->group(function () {
     Route::resource('admin/jobs', JobController::class)->only(['store', 'update', 'destroy'])->middleware(EnsureCanOpen::class.':careers');
     Route::resource('admin/testimonials', TestimonialController::class)->only(['store', 'update', 'destroy'])->middleware(EnsureCanOpen::class.':testimonials');
     Route::put('admin/offerings/{offering}', [OfferingController::class, 'update'])->name('offerings.update')->middleware(EnsureCanOpen::class.':services');
-    Route::controller(RecordController::class)->prefix('admin/data')->whereIn('type', ['clients', 'leads', 'messages', 'portfolio'])->group(function () {
+    Route::controller(RecordController::class)->prefix('admin/data')->whereIn('type', ['clients', 'projects', 'leads', 'messages', 'portfolio'])->group(function () {
         Route::post('{type}', 'store');
         Route::patch('{type}/{id}', 'update');
         Route::delete('{type}/{id}', 'destroy');
