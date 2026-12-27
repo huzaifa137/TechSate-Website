@@ -1,7 +1,12 @@
 @auth
 <form id="logoutForm" method="POST" action="{{ route('logout') }}" hidden>@csrf</form>
 @php
-    $records = [
+    // Project, invoice and ticket pages need client names, but not contact or billing details.
+    $names = collect(['projects', 'invoices', 'tickets'])->contains(fn ($page) => auth()->user()->canOpen($page));
+    $clients = auth()->user()->canOpen('clients')
+        ? ['clients' => \App\Models\Client::orderBy('name')->get()->map->toConsole()]
+        : ($names ? ['clients' => \App\Models\Client::orderBy('name')->get(['id', 'name'])] : []);
+    $records = $clients + [
         'leads' => auth()->user()->canOpen('leads') ? \App\Models\Lead::latest()->get()->map->toConsole() : [],
         'messages' => auth()->user()->canOpen('messages') ? \App\Models\Message::latest()->get()->map->toConsole() : [],
     ] + (auth()->user()->canOpen('portfolio') ? ['portfolio' => \App\Models\CaseStudy::orderBy('position')->get()->map->toConsole()] : []);

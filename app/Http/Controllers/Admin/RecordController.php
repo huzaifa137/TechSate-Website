@@ -4,16 +4,17 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\CaseStudy;
+use App\Models\Client;
 use App\Models\Lead;
 use App\Models\Message;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Validation\Rule;
 
-/** Saves the console's changes to leads and inbox messages. */
+/** Saves the console's changes to clients, leads, inbox messages and portfolio. */
 class RecordController extends Controller
 {
-    private const MODELS = ['leads' => Lead::class, 'messages' => Message::class, 'portfolio' => CaseStudy::class];
+    private const MODELS = ['clients' => Client::class, 'leads' => Lead::class, 'messages' => Message::class, 'portfolio' => CaseStudy::class];
 
     public function store(Request $request, string $type)
     {
@@ -60,6 +61,16 @@ class RecordController extends Controller
             ]);
 
             return $partial ? $data : $data + ['position' => CaseStudy::max('position') + 1];
+        }
+
+        if ($type === 'clients') {
+            return $request->validate([
+                'name' => "$need|string|max:150",
+                'status' => 'sometimes|in:Active,Onboarding,Prospect',
+                'sector' => $text, 'contact' => $text, 'phone' => $text, 'city' => $text, 'slug' => 'nullable|alpha_dash:ascii|max:100',
+                'email' => 'nullable|email|max:160', 'since' => 'nullable|date_format:Y-m-d',
+                'health' => 'sometimes|integer|min:0|max:100', 'revenue' => 'sometimes|integer|min:0',
+            ]);
         }
 
         return $request->validate($type === 'leads' ? [

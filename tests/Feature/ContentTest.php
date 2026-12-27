@@ -105,4 +105,18 @@ class ContentTest extends TestCase
         $this->get('/services/cloud-support')->assertSee('Managed Hosting');
         $this->get('/services/nope')->assertNotFound();
     }
+
+    public function test_clients_are_stored_and_guarded(): void
+    {
+        $this->signIn('mariam');
+        $this->postJson('/admin/data/clients', ['name' => 'X'])->assertForbidden();
+        $this->get('/admin/projects')->assertOk()->assertSee('SMASA')->assertDontSee('office@smasa.example');
+
+        $this->signIn('huzaifa');
+        $id = $this->postJson('/admin/data/clients', ['name' => 'Acme School'])->assertCreated()->json('id');
+        $this->patchJson("/admin/data/clients/$id", ['status' => 'Active'])->assertOk();
+        $this->patchJson('/admin/data/clients/c3', ['health' => 50])->assertOk();
+        $this->get('/admin/clients')->assertOk()->assertSee('Acme School');
+        $this->deleteJson("/admin/data/clients/$id")->assertNoContent();
+    }
 }

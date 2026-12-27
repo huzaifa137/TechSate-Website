@@ -20,6 +20,7 @@ Rules: keep the design and URLs as they are; one `.patch` per step or two; updat
 - [x] 8. Website content in the database: portfolio, FAQ, testimonials, clients, insights, services, careers
   - Services & solutions: names, introductions, card text and bullets are editable. Detail-page sections, page titles and menu labels stay in Blade.
 - [ ] 9. Business modules: clients, leads, projects, invoices, tickets
+  - Done: leads, clients. To do: projects, then invoices and tickets.
 - [ ] 10. Media uploads, settings, activity log, tests, deployment
 
 ## Run locally (Windows, from the project folder)
