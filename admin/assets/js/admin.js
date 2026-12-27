@@ -125,7 +125,7 @@ var NAV=[
  ['Overview',[['dashboard','index.html','Dashboard','grid'],['analytics','analytics.html','Analytics','activity']]],
  ['Sales & clients',[['leads','leads.html','Leads','target'],['clients','clients.html','Clients','briefcase'],['invoices','invoices.html','Invoices','receipt']]],
  ['Delivery',[['projects','projects.html','Projects','rocket'],['tickets','tickets.html','Support tickets','life'],['messages','messages.html','Inbox','inbox']]],
- ['Website content',[['portfolio','portfolio.html','Portfolio','monitor'],['insights','insights.html','Insights','file'],['services','services.html','Services & solutions','layers'],['careers','careers.html','Careers','users'],['seo','seo.html','Pages & SEO','search'],['media','media.html','Media library','image']]],
+ ['Website content',[['content','content.html','Site content','file'],['portfolio','portfolio.html','Portfolio','monitor'],['insights','insights.html','Insights','file'],['services','services.html','Services & solutions','layers'],['careers','careers.html','Careers','users'],['seo','seo.html','Pages & SEO','search'],['media','media.html','Media library','image']]],
  ['Organisation',[['team','team.html','Team','user'],['roles','roles.html','Users & roles','key'],['activity','activity.html','Activity log','clock'],['settings','settings.html','Settings','settings']]]
 ];
 TS.nav=NAV;
