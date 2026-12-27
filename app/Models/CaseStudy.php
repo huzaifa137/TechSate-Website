@@ -9,7 +9,7 @@ class CaseStudy extends Model
 {
     use HasUlids;
 
-    protected $fillable = ['title', 'slug', 'sector', 'type', 'label', 'categories', 'summary', 'stack', 'img', 'year', 'published', 'featured', 'position'];
+    protected $fillable = ['title', 'slug', 'sector', 'type', 'label', 'categories', 'summary', 'stack', 'img', 'year', 'published', 'featured', 'position', 'tag', 'slide_img', 'slide_mobile', 'logo', 'slide_order'];
 
     protected $casts = ['stack' => 'array', 'published' => 'boolean', 'featured' => 'boolean', 'year' => 'integer'];
 

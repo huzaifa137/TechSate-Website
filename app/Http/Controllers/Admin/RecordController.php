@@ -46,12 +46,14 @@ class RecordController extends Controller
         $text = 'nullable|string|max:255';
 
         if ($type === 'portfolio') {
+            $image = ['nullable', 'string', 'max:200', 'regex:/^(?!.*\.\.)[\w\-\/.]+$/'];
             $data = $request->validate([
                 'title' => "$need|string|max:150",
                 'slug' => [$partial ? 'sometimes' : 'required', 'required', 'alpha_dash:ascii', 'max:100', Rule::unique('case_studies')->ignore($id)],
                 'summary' => "$need|string|max:600",
                 'sector' => $text, 'type' => $text, 'label' => $text, 'categories' => $text,
-                'img' => ['nullable', 'string', 'max:200', 'regex:/^(?!.*\.\.)[\w\-\/.]+$/'],
+                'img' => $image, 'slide_img' => $image, 'slide_mobile' => $image, 'logo' => $image,
+                'tag' => $text, 'slide_order' => 'sometimes|integer|min:0|max:9999',
                 'stack' => 'sometimes|array', 'stack.*' => 'string|max:60',
                 'year' => 'nullable|integer|min:2000|max:2100',
                 'published' => 'sometimes|boolean', 'featured' => 'sometimes|boolean',

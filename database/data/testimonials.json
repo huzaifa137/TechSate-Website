@@ -1,0 +1,23 @@
+[
+  {
+    "quote": "We no longer chase balances through notebooks. Every sale, payment and receipt is in one place, and the team knows who is due each day.",
+    "author": "Director, Sozo Properties",
+    "organisation": "SOZO Property Consultants",
+    "logo": "clients/sozo.webp",
+    "position": 1
+  },
+  {
+    "quote": "Registration, approval and certificates now run through one system, and we can see at a glance which schools are ready.",
+    "author": "Director, Prof.Dr.Ziyad Swaleh Lubanga",
+    "organisation": "ITEB",
+    "logo": "clients/iteb.webp",
+    "position": 2
+  },
+  {
+    "quote": "Customers browse the fleet, then message us on WhatsApp straight from the site. Enquiries arrive ready to act on.",
+    "author": "Director, Mr.Andrew",
+    "organisation": "Lease Ventures",
+    "logo": "clients/lease-ventures.webp",
+    "position": 3
+  }
+]

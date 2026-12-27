@@ -27,6 +27,14 @@ class ContentTest extends TestCase
         $this->get('/work')->assertDontSee('work/smasa"', false);
     }
 
+    public function test_home_page_follows_the_database(): void
+    {
+        $this->get('/')->assertOk()->assertSee('data-name="SMASA"', false)->assertSee('clients/iteb.webp');
+        CaseStudy::query()->update(['featured' => false, 'logo' => null]);
+        \App\Models\Testimonial::query()->delete();
+        $this->get('/')->assertOk()->assertDontSee('data-name="SMASA"', false)->assertDontSee('tm-grid');
+    }
+
     public function test_editor_manages_content_and_others_cannot(): void
     {
         $faq = ['question' => 'A new question?', 'answer' => 'Yes.', 'position' => 1];
@@ -43,5 +51,18 @@ class ContentTest extends TestCase
         $this->get('/admin/portfolio')->assertOk()->assertSee($study->id);
         $this->patchJson('/admin/data/portfolio/'.$study->id, ['published' => false])->assertOk();
         $this->patchJson('/admin/data/portfolio/'.$study->id, ['slug' => 'smasa'])->assertStatus(422);
+    }
+
+    public function test_testimonials_are_managed_by_permitted_roles(): void
+    {
+        $quote = ['quote' => 'Very good.', 'author' => 'Head Teacher', 'position' => 1];
+
+        $this->signIn('mariam');
+        $this->post('/admin/testimonials', $quote)->assertForbidden();
+
+        $this->signIn('huzaifa');
+        $this->get('/admin/testimonials')->assertOk();
+        $this->post('/admin/testimonials', $quote)->assertSessionHasNoErrors();
+        $this->get('/')->assertSee('Very good.');
     }
 }

@@ -5,10 +5,12 @@ use App\Http\Controllers\Admin\AuthController;
 use App\Http\Controllers\Admin\RecordController;
 use App\Http\Controllers\EnquiryController;
 use App\Http\Controllers\Admin\FaqController;
+use App\Http\Controllers\Admin\TestimonialController;
 use App\Http\Middleware\EnsureActive;
 use App\Http\Middleware\EnsureCanOpen;
 use App\Models\CaseStudy;
 use App\Models\Faq;
+use App\Models\Testimonial;
 use App\Models\User;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Gate;
@@ -38,6 +40,7 @@ Route::middleware(['auth', EnsureActive::class])->group(function () {
     Route::post('/admin/logout', [AuthController::class, 'destroy'])->name('logout');
     Route::redirect('/admin', '/admin/dashboard');
     Route::resource('admin/faqs', FaqController::class)->only(['store', 'update', 'destroy'])->middleware(EnsureCanOpen::class.':faqs');
+    Route::resource('admin/testimonials', TestimonialController::class)->only(['store', 'update', 'destroy'])->middleware(EnsureCanOpen::class.':testimonials');
     Route::controller(RecordController::class)->prefix('admin/data')->whereIn('type', ['leads', 'messages', 'portfolio'])->group(function () {
         Route::post('{type}', 'store');
         Route::patch('{type}/{id}', 'update');
@@ -66,7 +69,16 @@ Route::middleware(['auth', EnsureActive::class])->group(function () {
 /* Public site */
 Route::get('/faq', fn () => view('pages.faq', ['faqs' => Faq::orderBy('position')->orderBy('id')->get()]));
 Route::get('/work', fn () => view('pages.work', ['studies' => CaseStudy::where('published', true)->orderBy('position')->get()]));
-Route::view('/', 'pages.index', ['nav' => '/']);
+Route::get('/', function () {
+    $studies = CaseStudy::where('published', true)->get();
+
+    return view('pages.index', [
+        'nav' => '/',
+        'slides' => $studies->where('featured', true)->sortBy(['slide_order', 'position'])->values(),
+        'clients' => $studies->whereNotNull('logo')->sortBy('position')->values(),
+        'testimonials' => Testimonial::orderBy('position')->orderBy('id')->get(),
+    ]);
+});
 Route::get('/{path}', function (string $path) {
     $view = 'pages.'.str_replace('/', '.', $path);
     abort_unless(view()->exists($view), 404);

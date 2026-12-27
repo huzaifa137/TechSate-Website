@@ -32,11 +32,14 @@
 @can('page', 'messages')
 <a href="{{ route('admin.page', 'messages') }}" data-nav="messages" data-icon="inbox" class="{{ $page === 'messages' ? 'on' : '' }}" title="Inbox"><svg class="i" aria-hidden="true"><use href="#i-inbox"/></svg><span>Inbox</span></a>
 @endcan
-@if (collect(['portfolio', 'insights', 'services', 'careers', 'faqs', 'seo', 'media'])->contains(fn ($p) => auth()->user()->canOpen($p)))
+@if (collect(['portfolio', 'testimonials', 'insights', 'services', 'careers', 'faqs', 'seo', 'media'])->contains(fn ($p) => auth()->user()->canOpen($p)))
 <div class="grp">Website content</div>
 @endif
 @can('page', 'portfolio')
 <a href="{{ route('admin.page', 'portfolio') }}" data-nav="portfolio" data-icon="monitor" class="{{ $page === 'portfolio' ? 'on' : '' }}" title="Portfolio"><svg class="i" aria-hidden="true"><use href="#i-monitor"/></svg><span>Portfolio</span></a>
+@endcan
+@can('page', 'testimonials')
+<a href="{{ route('admin.page', 'testimonials') }}" data-nav="testimonials" data-icon="star" class="{{ $page === 'testimonials' ? 'on' : '' }}" title="Testimonials"><svg class="i" aria-hidden="true"><use href="#i-star"/></svg><span>Testimonials</span></a>
 @endcan
 @can('page', 'insights')
 <a href="{{ route('admin.page', 'insights') }}" data-nav="insights" data-icon="file" class="{{ $page === 'insights' ? 'on' : '' }}" title="Insights"><svg class="i" aria-hidden="true"><use href="#i-file"/></svg><span>Insights</span></a>

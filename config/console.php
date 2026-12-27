@@ -13,7 +13,7 @@ return [
         'Projects' => ['projects'],
         'Tickets' => ['tickets'],
         'Inbox' => ['messages'],
-        'Portfolio & Insights' => ['portfolio', 'insights'],
+        'Portfolio & Insights' => ['portfolio', 'insights', 'testimonials'],
         'Services & Careers' => ['services', 'careers'],
         'Pages & SEO' => ['seo', 'faqs'],
         'Media' => ['media'],

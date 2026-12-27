@@ -1,0 +1,82 @@
+{
+  "umsc-sharia-directorate": {
+    "tag": "Faith & Community",
+    "slide_img": "showcase/umsc-sharia-directorate-desktop.webp",
+    "slide_mobile": "showcase/umsc-sharia-directorate-mobile.webp",
+    "slide_order": 1,
+    "featured": true,
+    "logo": "clients/umsc-sharia-directorate.webp"
+  },
+  "smasa": {
+    "tag": "Education",
+    "slide_img": "showcase/smasa-desktop.webp",
+    "slide_mobile": "showcase/smasa-mobile.webp",
+    "slide_order": 2,
+    "featured": true,
+    "logo": "clients/smasa.webp"
+  },
+  "alhilal-online-academy": {
+    "tag": "Education",
+    "slide_img": "showcase/alhilal-online-academy-desktop.webp",
+    "slide_mobile": "showcase/alhilal-online-academy-mobile.webp",
+    "slide_order": 3,
+    "featured": true,
+    "logo": "clients/alhilal-online-academy.webp"
+  },
+  "ugandan-sheikhs": {
+    "tag": "Media & Community",
+    "slide_img": "showcase/ugandan-sheikhs-desktop.webp",
+    "slide_mobile": "showcase/ugandan-sheikhs-mobile.webp",
+    "slide_order": 4,
+    "featured": true,
+    "logo": "clients/ugandan-sheikhs.webp"
+  },
+  "iteb": {
+    "tag": "Examinations",
+    "slide_img": "projects/iteb-desktop.webp",
+    "slide_mobile": "projects/iteb-mobile.webp",
+    "slide_order": 5,
+    "featured": true,
+    "logo": "clients/iteb.webp"
+  },
+  "kamssa": {
+    "tag": "Examinations",
+    "slide_img": "projects/kamssa-desktop.webp",
+    "slide_mobile": "projects/kamssa-mobile.webp",
+    "slide_order": 6,
+    "featured": true,
+    "logo": "clients/kamssa.webp"
+  },
+  "wakata": {
+    "tag": "Commerce",
+    "slide_img": "projects/wakata-desktop.webp",
+    "slide_mobile": "projects/wakata-mobile.webp",
+    "slide_order": 7,
+    "featured": true,
+    "logo": "clients/wakata.webp"
+  },
+  "sozo": {
+    "tag": "Real Estate",
+    "slide_img": "projects/sozo-desktop.webp",
+    "slide_mobile": "projects/sozo-mobile.webp",
+    "slide_order": 8,
+    "featured": true,
+    "logo": "clients/sozo.webp"
+  },
+  "safemom": {
+    "tag": "NGO & Health",
+    "slide_img": "projects/safemom-desktop.webp",
+    "slide_mobile": "projects/safemom-mobile.webp",
+    "slide_order": 9,
+    "featured": true,
+    "logo": "clients/safemom.webp"
+  },
+  "lease-ventures": {
+    "tag": "Business",
+    "slide_img": "projects/lease-ventures-desktop.webp",
+    "slide_mobile": "projects/lease-ventures-mobile.webp",
+    "slide_order": 10,
+    "featured": true,
+    "logo": "clients/lease-ventures.webp"
+  }
+}
