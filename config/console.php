@@ -18,7 +18,6 @@ return [
         'Pages & SEO' => ['seo', 'faqs'],
         'Media' => ['media'],
         'Team & roles' => ['team', 'roles', 'activity'],
-        'Settings' => ['settings'],
         'Analytics' => ['analytics'],
     ],
 

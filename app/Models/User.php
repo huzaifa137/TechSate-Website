@@ -39,7 +39,7 @@ class User extends Authenticatable
 
     public function canOpen(string $page): bool
     {
-        if ($this->role === 'Super Admin' || $page === 'dashboard') {
+        if ($this->role === 'Super Admin' || in_array($page, ['dashboard', 'settings'], true)) {
             return true;
         }
 

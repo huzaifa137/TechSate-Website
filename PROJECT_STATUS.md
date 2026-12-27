@@ -23,6 +23,7 @@ Rules: keep the design and URLs as they are; one `.patch` per step or two; updat
   - All in the database. Team members in projects and leads are still sample ids.
 - [ ] 10. Media uploads, settings, activity log, tests, deployment
   - Done: media uploads (500 MB per file, `MEDIA_MAX_MB`). Files live in `public/uploads`, outside git: back them up on the server.
+  - Done: activity log, own profile and password. Company, notification and integration settings were demos and are removed until needed.
 
 ## Run locally (Windows, from the project folder)
     composer install

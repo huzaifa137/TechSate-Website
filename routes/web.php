@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Admin\AccessController;
+use App\Http\Controllers\Admin\AccountController;
 use App\Http\Controllers\Admin\ArticleController;
 use App\Http\Controllers\Admin\AuthController;
 use App\Http\Controllers\Admin\RecordController;
@@ -46,6 +47,8 @@ Route::middleware('guest')->group(function () {
 Route::middleware(['auth', EnsureActive::class])->group(function () {
     Route::post('/admin/logout', [AuthController::class, 'destroy'])->name('logout');
     Route::redirect('/admin', '/admin/dashboard');
+    Route::put('/admin/account', [AccountController::class, 'profile'])->name('account.profile');
+    Route::put('/admin/account/password', [AccountController::class, 'password'])->middleware('throttle:5,1')->name('account.password');
     Route::resource('admin/faqs', FaqController::class)->only(['store', 'update', 'destroy'])->middleware(EnsureCanOpen::class.':faqs');
     Route::resource('admin/articles', ArticleController::class)->only(['store', 'update', 'destroy'])->middleware(EnsureCanOpen::class.':insights');
     Route::resource('admin/jobs', JobController::class)->only(['store', 'update', 'destroy'])->middleware(EnsureCanOpen::class.':careers');

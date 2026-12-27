@@ -43,6 +43,8 @@ class AccessController extends Controller
             DB::table('role_permissions')->insert($rows);
         });
 
+        \App\Models\Activity::record('changed role permissions');
+
         return back()->with('saved', 'Permissions saved.');
     }
 }

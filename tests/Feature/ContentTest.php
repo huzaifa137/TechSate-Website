@@ -181,4 +181,22 @@ class ContentTest extends TestCase
         $this->signIn('grace');
         $send('a.png', 0, 1048576)->assertForbidden();
     }
+
+    public function test_changes_are_logged_and_people_manage_their_own_password(): void
+    {
+        $this->assertSame(0, \App\Models\Activity::count()); // seeding is not logged
+
+        $this->signIn('mariam');
+        $this->get('/admin/settings')->assertOk();
+        $new = ['password' => 'a-much-longer-secret', 'password_confirmation' => 'a-much-longer-secret'];
+        $this->put('/admin/account/password', $new + ['current_password' => 'wrong'])->assertSessionHasErrors('current_password');
+        $this->put('/admin/account/password', $new + ['current_password' => 'ChangeMe!2026'])->assertSessionHasNoErrors();
+        $this->assertTrue(\Illuminate\Support\Facades\Hash::check('a-much-longer-secret', auth()->user()->fresh()->password));
+        $this->put('/admin/account', ['name' => 'Mariam N', 'email' => 'new@techsate.com'])->assertSessionHasErrors('current_password');
+        $this->get('/admin/activity')->assertForbidden();
+
+        $this->signIn('huzaifa');
+        $this->postJson('/admin/data/clients', ['name' => 'Logged School'])->assertCreated();
+        $this->get('/admin/activity')->assertOk()->assertSee('Created client')->assertSee('Logged School')->assertSee('Changed password');
+    }
 }
