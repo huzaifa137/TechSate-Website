@@ -199,4 +199,24 @@ class ContentTest extends TestCase
         $this->postJson('/admin/data/clients', ['name' => 'Logged School'])->assertCreated();
         $this->get('/admin/activity')->assertOk()->assertSee('Created client')->assertSee('Logged School')->assertSee('Changed password');
     }
+
+    public function test_staff_accounts_can_be_added_and_the_site_links_to_sign_in(): void
+    {
+        $this->get('/')->assertSee('Staff sign in');
+        $new = ['name' => 'Real Person', 'email' => 'real@techsate.com', 'role' => 'Developer', 'password' => 'long-enough-secret'];
+
+        $this->signIn('aisha');
+        $this->post('/admin/users', $new)->assertForbidden();
+
+        $this->signIn('huzaifa');
+        $this->post('/admin/users', $new)->assertSessionHasNoErrors();
+        $this->get('/admin/team')->assertOk()->assertSee('Real Person');
+        $this->get('/admin/projects')->assertSee('Real Person');
+        $this->get('/')->assertSee('Admin dashboard');
+
+        $this->artisan('admin:user', ['email' => 'boss@techsate.com'])
+            ->expectsQuestion('Password (12 characters or more)', 'another-long-secret')
+            ->expectsQuestion('Repeat it', 'another-long-secret')->assertSuccessful();
+        $this->assertDatabaseHas('users', ['email' => 'boss@techsate.com', 'role' => 'Super Admin', 'status' => 'Active']);
+    }
 }

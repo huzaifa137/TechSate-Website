@@ -24,6 +24,19 @@ class AccessController extends Controller
         return back()->with('saved', $user->name.' updated.');
     }
 
+    public function storeUser(Request $request): RedirectResponse
+    {
+        $data = $request->validate([
+            'name' => 'required|string|max:120',
+            'email' => 'required|email|max:160|unique:users',
+            'role' => ['required', Rule::in(config('console.roles'))],
+            'password' => 'required|string|min:12',
+        ]);
+        User::create($data + ['status' => 'Active']);
+
+        return back()->with('saved', $data['name'].' added.');
+    }
+
     public function updateMatrix(Request $request): RedirectResponse
     {
         $input = $request->input('perms', []);

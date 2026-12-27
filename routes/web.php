@@ -64,6 +64,7 @@ Route::middleware(['auth', EnsureActive::class])->group(function () {
         Route::delete('{type}/{id}', 'destroy');
     });
     Route::middleware('can:manage-access')->group(function () {
+        Route::post('/admin/users', [AccessController::class, 'storeUser'])->name('access.store');
         Route::put('/admin/users/{user}', [AccessController::class, 'updateUser'])->name('access.user');
         Route::put('/admin/permissions', [AccessController::class, 'updateMatrix'])->name('access.matrix');
     });

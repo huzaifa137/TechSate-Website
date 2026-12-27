@@ -59,7 +59,7 @@
                 </div>
             </div>
             <div class="fbot"><span>© <span data-year>2026</span> TechSate Technologies. All rights
-                    reserved.</span><span><a href="{{ url('privacy') }}">Privacy</a><a href="{{ url('terms') }}">Terms</a><a
+                    reserved.</span><span><a href="{{ url('privacy') }}">Privacy</a><a href="{{ url('terms') }}">Terms</a><a href="{{ url(auth()->check() ? 'admin/dashboard' : 'admin/login') }}" rel="nofollow">{{ auth()->check() ? 'Admin dashboard' : 'Staff sign in' }}</a><a
                         href="{{ url('sitemap.xml') }}">Sitemap</a></span></div>
             <button class="btt" aria-label="Back to top"><svg class="i " aria-hidden="true">
                     <use href="#i-up" />

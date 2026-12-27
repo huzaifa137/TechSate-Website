@@ -15,7 +15,9 @@
         'invoices' => auth()->user()->canOpen('invoices') ? \App\Models\Invoice::latest()->orderByDesc('id')->get()->map->toConsole() : [],
         'tickets' => auth()->user()->canOpen('tickets') ? \App\Models\Ticket::latest()->orderByDesc('id')->get()->map->toConsole() : [],
     ];
-    $records = $clients + $projects + $billing + [
+    // Real accounts for owner and team lists. "u1" style ids keep the links in existing records.
+    $team = ['users' => \App\Models\User::orderBy('id')->get()->map(fn ($u) => ['id' => 'u'.$u->id, 'name' => $u->name, 'email' => $u->email, 'role' => $u->role, 'title' => $u->role, 'status' => $u->status, 'phone' => '', 'skills' => []])];
+    $records = $team + $clients + $projects + $billing + [
         'leads' => auth()->user()->canOpen('leads') ? \App\Models\Lead::latest()->get()->map->toConsole() : [],
         'messages' => auth()->user()->canOpen('messages') ? \App\Models\Message::latest()->get()->map->toConsole() : [],
     ] + (auth()->user()->canOpen('portfolio') ? ['portfolio' => \App\Models\CaseStudy::orderBy('position')->get()->map->toConsole()] : []);
