@@ -1,4 +1,4 @@
-@extends('layouts.site', ['nav' => 'about.html'])
+@extends('layouts.site', ['nav' => 'about'])
 
 @section('meta')
 <title>About | TechSate Technologies</title>
@@ -16,13 +16,13 @@
     
     
     
-    <link rel="canonical" href="https://www.techsate.com/about.html">
+    <link rel="canonical" href="https://www.techsate.com/about">
     <meta property="og:image" content="https://www.techsate.com/assets/img/og-image.png">
-    <meta property="og:url" content="https://www.techsate.com/about.html">
+    <meta property="og:url" content="https://www.techsate.com/about">
     
     
     <script
-        type="application/ld+json">{"@@context": "https://schema.org", "@@type": "BreadcrumbList", "itemListElement": [{"@@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.techsate.com/"}, {"@@type": "ListItem", "position": 2, "name": "About", "item": "https://www.techsate.com/about.html"}]}</script>
+        type="application/ld+json">{"@@context": "https://schema.org", "@@type": "BreadcrumbList", "itemListElement": [{"@@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.techsate.com/"}, {"@@type": "ListItem", "position": 2, "name": "About", "item": "https://www.techsate.com/about"}]}</script>
 @endsection
 
 @section('content')
@@ -30,7 +30,7 @@
         <section class="ph-hero">
             <div class="container">
                 <div>
-                    <div class="crumbs"><a href="index.html">Home</a> / <span>About</span></div><span
+                    <div class="crumbs"><a href="{{ url('/') }}">Home</a> / <span>About</span></div><span
                         class="eyebrow">About TechSate</span>
                     <h1>We build technology that keeps up with ambitious institutions.</h1>
                     <p class="lead">TechSate Technologies is a Kampala-based software engineering company. We design and
@@ -39,7 +39,7 @@
                 <div class="ph-art">
                     <div class="phone-wrap" style="position:relative">
                         <div class="ph " style="height:360px"><img loading="lazy"
-                                src="assets/img/editorial/about-team.webp" width="1200" height="900"
+                                src="{{ url('assets/img/editorial/about-team.webp') }}" width="1200" height="900"
                                 alt="Illustration of designers and engineers working from one shared delivery board">
                             <div class="cap"><svg class="i " aria-hidden="true">
                                     <use href="#i-check-circle" />
@@ -53,7 +53,7 @@
             <div class="container splitimg">
                 <div class="vis rv" style="position:relative">
                     <div class="ph " style="height:560px"><img loading="lazy"
-                            src="assets/img/editorial/about-story.webp" width="1200" height="1200"
+                            src="{{ url('assets/img/editorial/about-story.webp') }}" width="1200" height="1200"
                             alt="Illustration of people, processes and outcomes shown as three connected steps"></div>
                     <div class="floatbadge" style="left:-24px;top:40px"><span class="ico"><svg class="i "
                                 aria-hidden="true">
@@ -253,36 +253,36 @@
                     </div>
                     <p>Schools, examination bodies, institutions and businesses across Uganda.</p>
                 </div>
-                <div class="cl-grid rv"><a class="cl" style="--i:0" href="work/umsc-sharia-directorate.html"
+                <div class="cl-grid rv"><a class="cl" style="--i:0" href="{{ url('work/umsc-sharia-directorate') }}"
                         aria-label="UMSC Sharia Directorate case study" title="UMSC Sharia Directorate"><img
-                            src="assets/img/clients/umsc-sharia-directorate.webp" alt="UMSC Sharia Directorate logo"
+                            src="{{ url('assets/img/clients/umsc-sharia-directorate.webp') }}" alt="UMSC Sharia Directorate logo"
                             width="317" height="400" loading="lazy" decoding="async"></a><a class="cl" style="--i:1"
-                        href="work/ugandan-sheikhs.html" aria-label="Ugandan Sheikhs case study"
-                        title="Ugandan Sheikhs"><img src="assets/img/clients/ugandan-sheikhs.webp"
+                        href="{{ url('work/ugandan-sheikhs') }}" aria-label="Ugandan Sheikhs case study"
+                        title="Ugandan Sheikhs"><img src="{{ url('assets/img/clients/ugandan-sheikhs.webp') }}"
                             alt="Ugandan Sheikhs logo" width="400" height="400" loading="lazy" decoding="async"></a><a
-                        class="cl" style="--i:2" href="work/smasa.html" aria-label="SMASA case study" title="SMASA"><img
-                            src="assets/img/clients/smasa.webp" alt="SMASA logo" width="392" height="400" loading="lazy"
-                            decoding="async"></a><a class="cl" style="--i:3" href="work/alhilal-online-academy.html"
+                        class="cl" style="--i:2" href="{{ url('work/smasa') }}" aria-label="SMASA case study" title="SMASA"><img
+                            src="{{ url('assets/img/clients/smasa.webp') }}" alt="SMASA logo" width="392" height="400" loading="lazy"
+                            decoding="async"></a><a class="cl" style="--i:3" href="{{ url('work/alhilal-online-academy') }}"
                         aria-label="Al-Hilal Online Academy case study" title="Al-Hilal Online Academy"><img
-                            src="assets/img/clients/alhilal-online-academy.webp" alt="Al-Hilal Online Academy logo"
+                            src="{{ url('assets/img/clients/alhilal-online-academy.webp') }}" alt="Al-Hilal Online Academy logo"
                             width="400" height="400" loading="lazy" decoding="async"></a><a class="cl" style="--i:4"
-                        href="work/iteb.html" aria-label="ITEB case study" title="ITEB"><img
-                            src="assets/img/clients/iteb.webp" alt="ITEB logo" width="381" height="387" loading="lazy"
-                            decoding="async"></a><a class="cl" style="--i:5" href="work/kamssa.html"
-                        aria-label="KAMSSA case study" title="KAMSSA"><img src="assets/img/clients/kamssa.webp"
+                        href="{{ url('work/iteb') }}" aria-label="ITEB case study" title="ITEB"><img
+                            src="{{ url('assets/img/clients/iteb.webp') }}" alt="ITEB logo" width="381" height="387" loading="lazy"
+                            decoding="async"></a><a class="cl" style="--i:5" href="{{ url('work/kamssa') }}"
+                        aria-label="KAMSSA case study" title="KAMSSA"><img src="{{ url('assets/img/clients/kamssa.webp') }}"
                             alt="KAMSSA logo" width="400" height="400" loading="lazy" decoding="async"></a><a class="cl"
-                        style="--i:6" href="work/wakata.html" aria-label="WAKATA case study" title="WAKATA"><img
-                            src="assets/img/clients/wakata.webp" alt="WAKATA logo" width="400" height="384"
+                        style="--i:6" href="{{ url('work/wakata') }}" aria-label="WAKATA case study" title="WAKATA"><img
+                            src="{{ url('assets/img/clients/wakata.webp') }}" alt="WAKATA logo" width="400" height="384"
                             loading="lazy" decoding="async"></a><a class="cl" style="--i:7"
-                        href="work/lease-ventures.html" aria-label="Lease Ventures case study"
-                        title="Lease Ventures"><img src="assets/img/clients/lease-ventures.webp"
+                        href="{{ url('work/lease-ventures') }}" aria-label="Lease Ventures case study"
+                        title="Lease Ventures"><img src="{{ url('assets/img/clients/lease-ventures.webp') }}"
                             alt="Lease Ventures logo" width="400" height="307" loading="lazy" decoding="async"></a><a
-                        class="cl" style="--i:8" href="work/sozo.html" aria-label="SOZO Property Consultants case study"
-                        title="SOZO Property Consultants"><img src="assets/img/clients/sozo.webp"
+                        class="cl" style="--i:8" href="{{ url('work/sozo') }}" aria-label="SOZO Property Consultants case study"
+                        title="SOZO Property Consultants"><img src="{{ url('assets/img/clients/sozo.webp') }}"
                             alt="SOZO Property Consultants logo" width="240" height="240" loading="lazy"
-                            decoding="async"></a><a class="cl" style="--i:9" href="work/safemom.html"
+                            decoding="async"></a><a class="cl" style="--i:9" href="{{ url('work/safemom') }}"
                         aria-label="SafeMom Uganda case study" title="SafeMom Uganda"><img
-                            src="assets/img/clients/safemom.webp" alt="SafeMom Uganda logo" width="400" height="383"
+                            src="{{ url('assets/img/clients/safemom.webp') }}" alt="SafeMom Uganda logo" width="400" height="383"
                             loading="lazy" decoding="async"></a></div>
             </div>
         </section>
@@ -297,7 +297,7 @@
                     <figure class="tm rv d1">
                         <blockquote>“We no longer chase balances through notebooks. Every sale, payment and receipt is
                             in one place, and the team knows who is due each day.”</blockquote>
-                        <figcaption><span class="cl-mark"><img src="assets/img/clients/sozo.webp" alt="" width="240"
+                        <figcaption><span class="cl-mark"><img src="{{ url('assets/img/clients/sozo.webp') }}" alt="" width="240"
                                     height="240" loading="lazy" decoding="async"></span>
                             <div><b>Director, Sozo Properties</b><span>SOZO Property Consultants</span></div>
                         </figcaption>
@@ -305,7 +305,7 @@
                     <figure class="tm rv d2">
                         <blockquote>“Registration, approval and certificates now run through one system, and we can see
                             at a glance which schools are ready.”</blockquote>
-                        <figcaption><span class="cl-mark"><img src="assets/img/clients/iteb.webp" alt="" width="381"
+                        <figcaption><span class="cl-mark"><img src="{{ url('assets/img/clients/iteb.webp') }}" alt="" width="381"
                                     height="387" loading="lazy" decoding="async"></span>
                             <div><b>Director, Prof.Dr.Ziyad Swaleh Lubanga</b><span>ITEB</span></div>
                         </figcaption>
@@ -313,7 +313,7 @@
                     <figure class="tm rv d3">
                         <blockquote>“Customers browse the fleet, then message us on WhatsApp straight from the site.
                             Enquiries arrive ready to act on.”</blockquote>
-                        <figcaption><span class="cl-mark"><img src="assets/img/clients/lease-ventures.webp" alt=""
+                        <figcaption><span class="cl-mark"><img src="{{ url('assets/img/clients/lease-ventures.webp') }}" alt=""
                                     width="400" height="307" loading="lazy" decoding="async"></span>
                             <div><b>Director, Mr.Andrew</b><span>Lease Ventures</span></div>
                         </figcaption>
@@ -378,10 +378,10 @@
                         <p>Tell us about your organisation, your users and the outcome you need. We'll respond within
                             one business day with a clear next step.</p>
                     </div>
-                    <div class="acts"><a class="btn btn-light" href="start-project.html">Start a project <svg
+                    <div class="acts"><a class="btn btn-light" href="{{ url('start-project') }}">Start a project <svg
                                 class="i  fl" aria-hidden="true">
                                 <use href="#i-arrow-up-right" />
-                            </svg></a><a class="btn btn-outline-l" href="contact.html">Talk to our team</a></div>
+                            </svg></a><a class="btn btn-outline-l" href="{{ url('contact') }}">Talk to our team</a></div>
                 </div>
             </div>
         </section>

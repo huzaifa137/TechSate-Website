@@ -1,30 +1,19 @@
-<!doctype html>
-<html lang="en" class="nojs">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Media library | TechSate Admin</title>
-<meta name="robots" content="noindex,nofollow">
-<meta name="theme-color" content="#071836">
-<link rel="icon" type="image/png" href="../assets/img/favicon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/admin.css">
-<script>try{var t=localStorage.getItem('ts-theme')||localStorage.getItem('tsa:theme');document.documentElement.dataset.theme=t==='dark'?'dark':'';if(localStorage.getItem('ts-lang')==='ar'){document.documentElement.lang='ar';document.documentElement.dir='rtl'}}catch(e){}</script>
-</head>
-<body data-page="media" data-title="Media library">
+@extends('admin.layouts.app', ['page' => 'media', 'title' => 'Media library'])
+
+@section('content')
+@verbatim
 <div id="view">
-<div class="ph"><div><div class="crumbs"><a href="index.html">Admin</a><span>/</span><span>Website content</span></div><h1>Media library</h1><p>Images used across the public website.</p></div><div class="acts"><button class="btn btn-primary" id="upBtn"><svg class="i"><use href="#i-upload"/></svg>Upload</button><input type="file" id="file" accept="image/*" multiple hidden></div></div>
+<div class="ph"><div><div class="crumbs"><a href="dashboard">Admin</a><span>/</span><span>Website content</span></div><h1>Media library</h1><p>Images used across the public website.</p></div><div class="acts"><button class="btn btn-primary" id="upBtn"><svg class="i"><use href="#i-upload"/></svg>Upload</button><input type="file" id="file" accept="image/*" multiple hidden></div></div>
 <div class="grid c4" id="kpis" style="margin-bottom:18px"></div>
 <div class="drop" id="drop" tabindex="0" role="button" aria-label="Upload images"><svg class="i" style="width:1.8em;height:1.8em"><use href="#i-upload"/></svg><p class="b mb0" style="color:inherit;margin-top:8px">Drop images here or click to upload</p><p class="xs mb0">PNG, JPG, WebP or SVG. Prefer WebP under 150 KB for fast pages.</p></div>
 <div class="row wrap" style="margin:18px 0"><div class="ig grow" style="max-width:300px"><svg class="i"><use href="#i-search"/></svg><input class="in" id="q" placeholder="Search files" aria-label="Search files"></div><div class="seg" id="fl"></div></div>
 <div class="grid" id="grid" style="grid-template-columns:repeat(auto-fill,minmax(210px,1fr))"></div>
 </div>
+@endverbatim
+@endsection
 
-<script src="assets/js/data.js"></script>
-<script src="assets/js/sprite.js"></script>
-<script src="assets/js/admin.js"></script>
+@section('scripts')
+@verbatim
 <script>
 (function(){
  var C=TS.db.col('media'),$=TS.$,folder='all';
@@ -42,5 +31,5 @@
  draw();
 })();
 </script>
-</body>
-</html>
+@endverbatim
+@endsection

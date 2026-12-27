@@ -1,4 +1,4 @@
-@extends('layouts.site', ['nav' => 'index.html'])
+@extends('layouts.site', ['nav' => '/'])
 
 @section('meta')
 <title>TechSate Technologies | Software for institutions that matter</title>
@@ -42,10 +42,10 @@
                     <h1>Digital systems built for <span class="grad">institutions that matter.</span></h1>
                     <p class="lead">TechSate Technologies designs and engineers secure, scalable software for government
                         bodies, universities, NGOs, banks and growing enterprises across Africa and beyond.</p>
-                    <div class="hero-cta"><a class="btn btn-primary" href="start-project.html">Start a project <svg
+                    <div class="hero-cta"><a class="btn btn-primary" href="{{ url('start-project') }}">Start a project <svg
                                 class="i  fl" aria-hidden="true">
                                 <use href="#i-arrow-up-right" />
-                            </svg></a><a class="btn btn-ghost" href="work.html"><svg class="i " aria-hidden="true">
+                            </svg></a><a class="btn btn-ghost" href="{{ url('work') }}"><svg class="i " aria-hidden="true">
                                 <use href="#i-play" />
                             </svg> View our work</a></div>
                     <div class="proof">
@@ -71,7 +71,7 @@
                         <article class="sc-slide" data-pos="0" data-name="UMSC Sharia Directorate"
                             data-tag="Faith &amp; Community"
                             data-desc="A secure records and workflow platform for the Sharia Directorate of the Uganda Muslim Supreme Council."
-                            data-href="work/umsc-sharia-directorate.html" aria-roledescription="slide"
+                            data-href="{{ url('work/umsc-sharia-directorate') }}" aria-roledescription="slide"
                             aria-label="1 of 10" aria-hidden="false">
                             <div class="sc-in">
                                 <div class="sc-device browser">
@@ -80,22 +80,22 @@
                                                 <use href="#i-lock" />
                                             </svg> UMSC Sharia Directorate</span></div>
                                     <div class="sc-shot"><img
-                                            src="assets/img/showcase/umsc-sharia-directorate-desktop.webp"
+                                            src="{{ url('assets/img/showcase/umsc-sharia-directorate-desktop.webp') }}"
                                             alt="UMSC Sharia Directorate on desktop" width="1400" height="875"
                                             draggable="false" decoding="async" fetchpriority="high"></div>
                                 </div>
                                 <div class="sc-phone">
-                                    <div class="scr"><img src="assets/img/showcase/umsc-sharia-directorate-mobile.webp"
+                                    <div class="scr"><img src="{{ url('assets/img/showcase/umsc-sharia-directorate-mobile.webp') }}"
                                             alt="UMSC Sharia Directorate on mobile" width="420" height="860"
                                             draggable="false" decoding="async" loading="eager"></div>
                                 </div>
-                                <a class="sc-hit" href="work/umsc-sharia-directorate.html" draggable="false"
+                                <a class="sc-hit" href="{{ url('work/umsc-sharia-directorate') }}" draggable="false"
                                     aria-label="UMSC Sharia Directorate case study" tabindex="0"></a>
                             </div>
                         </article>
                         <article class="sc-slide" data-pos="1" data-name="SMASA" data-tag="Education"
                             data-desc="A modular school management system connecting administrators, teachers, parents and students."
-                            data-href="work/smasa.html" aria-roledescription="slide" aria-label="2 of 10"
+                            data-href="{{ url('work/smasa') }}" aria-roledescription="slide" aria-label="2 of 10"
                             aria-hidden="true">
                             <div class="sc-in">
                                 <div class="sc-device browser">
@@ -103,22 +103,22 @@
                                                 aria-hidden="true">
                                                 <use href="#i-lock" />
                                             </svg> SMASA</span></div>
-                                    <div class="sc-shot"><img src="assets/img/showcase/smasa-desktop.webp"
+                                    <div class="sc-shot"><img src="{{ url('assets/img/showcase/smasa-desktop.webp') }}"
                                             alt="SMASA on desktop" width="1400" height="875" draggable="false"
                                             decoding="async" loading="lazy"></div>
                                 </div>
                                 <div class="sc-phone">
-                                    <div class="scr"><img src="assets/img/showcase/smasa-mobile.webp"
+                                    <div class="scr"><img src="{{ url('assets/img/showcase/smasa-mobile.webp') }}"
                                             alt="SMASA on mobile" width="420" height="860" draggable="false"
                                             decoding="async" loading="lazy"></div>
                                 </div>
-                                <a class="sc-hit" href="work/smasa.html" draggable="false" aria-label="SMASA case study"
+                                <a class="sc-hit" href="{{ url('work/smasa') }}" draggable="false" aria-label="SMASA case study"
                                     tabindex="-1"></a>
                             </div>
                         </article>
                         <article class="sc-slide" data-pos="2" data-name="Al-Hilal Online Academy" data-tag="Education"
                             data-desc="An online academy delivering structured courses, lessons and progress tracking to students anywhere."
-                            data-href="work/alhilal-online-academy.html" aria-roledescription="slide"
+                            data-href="{{ url('work/alhilal-online-academy') }}" aria-roledescription="slide"
                             aria-label="3 of 10" aria-hidden="true">
                             <div class="sc-in">
                                 <div class="sc-device browser">
@@ -127,23 +127,23 @@
                                                 <use href="#i-lock" />
                                             </svg> Al-Hilal Online Academy</span></div>
                                     <div class="sc-shot"><img
-                                            src="assets/img/showcase/alhilal-online-academy-desktop.webp"
+                                            src="{{ url('assets/img/showcase/alhilal-online-academy-desktop.webp') }}"
                                             alt="Al-Hilal Online Academy on desktop" width="1400" height="875"
                                             draggable="false" decoding="async" loading="lazy"></div>
                                 </div>
                                 <div class="sc-phone">
-                                    <div class="scr"><img src="assets/img/showcase/alhilal-online-academy-mobile.webp"
+                                    <div class="scr"><img src="{{ url('assets/img/showcase/alhilal-online-academy-mobile.webp') }}"
                                             alt="Al-Hilal Online Academy on mobile" width="420" height="860"
                                             draggable="false" decoding="async" loading="lazy"></div>
                                 </div>
-                                <a class="sc-hit" href="work/alhilal-online-academy.html" draggable="false"
+                                <a class="sc-hit" href="{{ url('work/alhilal-online-academy') }}" draggable="false"
                                     aria-label="Al-Hilal Online Academy case study" tabindex="-1"></a>
                             </div>
                         </article>
                         <article class="sc-slide" data-pos="3" data-name="Ugandan Sheikhs"
                             data-tag="Media &amp; Community"
                             data-desc="A lecture and book streaming platform that brings Ugandan scholars’ teaching to listeners everywhere."
-                            data-href="work/ugandan-sheikhs.html" aria-roledescription="slide" aria-label="4 of 10"
+                            data-href="{{ url('work/ugandan-sheikhs') }}" aria-roledescription="slide" aria-label="4 of 10"
                             aria-hidden="true">
                             <div class="sc-in">
                                 <div class="sc-device browser">
@@ -151,22 +151,22 @@
                                                 aria-hidden="true">
                                                 <use href="#i-lock" />
                                             </svg> Ugandan Sheikhs</span></div>
-                                    <div class="sc-shot"><img src="assets/img/showcase/ugandan-sheikhs-desktop.webp"
+                                    <div class="sc-shot"><img src="{{ url('assets/img/showcase/ugandan-sheikhs-desktop.webp') }}"
                                             alt="Ugandan Sheikhs on desktop" width="1400" height="875" draggable="false"
                                             decoding="async" loading="lazy"></div>
                                 </div>
                                 <div class="sc-phone">
-                                    <div class="scr"><img src="assets/img/showcase/ugandan-sheikhs-mobile.webp"
+                                    <div class="scr"><img src="{{ url('assets/img/showcase/ugandan-sheikhs-mobile.webp') }}"
                                             alt="Ugandan Sheikhs on mobile" width="420" height="860" draggable="false"
                                             decoding="async" loading="lazy"></div>
                                 </div>
-                                <a class="sc-hit" href="work/ugandan-sheikhs.html" draggable="false"
+                                <a class="sc-hit" href="{{ url('work/ugandan-sheikhs') }}" draggable="false"
                                     aria-label="Ugandan Sheikhs case study" tabindex="-1"></a>
                             </div>
                         </article>
                         <article class="sc-slide" data-pos="hide" data-name="ITEB" data-tag="Examinations"
                             data-desc="Registration, approval and certification for the Idaad and Thanawi Examinations Board (U) and its schools."
-                            data-href="work/iteb.html" aria-roledescription="slide" aria-label="5 of 10"
+                            data-href="{{ url('work/iteb') }}" aria-roledescription="slide" aria-label="5 of 10"
                             aria-hidden="true">
                             <div class="sc-in">
                                 <div class="sc-device browser">
@@ -174,22 +174,22 @@
                                                 aria-hidden="true">
                                                 <use href="#i-lock" />
                                             </svg> ITEB</span></div>
-                                    <div class="sc-shot"><img src="assets/img/projects/iteb-desktop.webp"
+                                    <div class="sc-shot"><img src="{{ url('assets/img/projects/iteb-desktop.webp') }}"
                                             alt="ITEB on desktop" width="1400" height="875" draggable="false"
                                             decoding="async" loading="lazy"></div>
                                 </div>
                                 <div class="sc-phone">
-                                    <div class="scr"><img src="assets/img/projects/iteb-mobile.webp"
+                                    <div class="scr"><img src="{{ url('assets/img/projects/iteb-mobile.webp') }}"
                                             alt="ITEB on mobile" width="420" height="860" draggable="false"
                                             decoding="async" loading="lazy"></div>
                                 </div>
-                                <a class="sc-hit" href="work/iteb.html" draggable="false" aria-label="ITEB case study"
+                                <a class="sc-hit" href="{{ url('work/iteb') }}" draggable="false" aria-label="ITEB case study"
                                     tabindex="-1"></a>
                             </div>
                         </article>
                         <article class="sc-slide" data-pos="hide" data-name="KAMSSA" data-tag="Examinations"
                             data-desc="Subject registration, marks entry, grading and reporting across the bureau’s member schools."
-                            data-href="work/kamssa.html" aria-roledescription="slide" aria-label="6 of 10"
+                            data-href="{{ url('work/kamssa') }}" aria-roledescription="slide" aria-label="6 of 10"
                             aria-hidden="true">
                             <div class="sc-in">
                                 <div class="sc-device browser">
@@ -197,22 +197,22 @@
                                                 aria-hidden="true">
                                                 <use href="#i-lock" />
                                             </svg> KAMSSA</span></div>
-                                    <div class="sc-shot"><img src="assets/img/projects/kamssa-desktop.webp"
+                                    <div class="sc-shot"><img src="{{ url('assets/img/projects/kamssa-desktop.webp') }}"
                                             alt="KAMSSA on desktop" width="1400" height="875" draggable="false"
                                             decoding="async" loading="lazy"></div>
                                 </div>
                                 <div class="sc-phone">
-                                    <div class="scr"><img src="assets/img/projects/kamssa-mobile.webp"
+                                    <div class="scr"><img src="{{ url('assets/img/projects/kamssa-mobile.webp') }}"
                                             alt="KAMSSA on mobile" width="420" height="860" draggable="false"
                                             decoding="async" loading="lazy"></div>
                                 </div>
-                                <a class="sc-hit" href="work/kamssa.html" draggable="false"
+                                <a class="sc-hit" href="{{ url('work/kamssa') }}" draggable="false"
                                     aria-label="KAMSSA case study" tabindex="-1"></a>
                             </div>
                         </article>
                         <article class="sc-slide" data-pos="hide" data-name="WAKATA" data-tag="Commerce"
                             data-desc="An online bookshop and exam-prep store with a full back office for orders, payments and deliveries."
-                            data-href="work/wakata.html" aria-roledescription="slide" aria-label="7 of 10"
+                            data-href="{{ url('work/wakata') }}" aria-roledescription="slide" aria-label="7 of 10"
                             aria-hidden="true">
                             <div class="sc-in">
                                 <div class="sc-device browser">
@@ -220,23 +220,23 @@
                                                 aria-hidden="true">
                                                 <use href="#i-lock" />
                                             </svg> WAKATA</span></div>
-                                    <div class="sc-shot"><img src="assets/img/projects/wakata-desktop.webp"
+                                    <div class="sc-shot"><img src="{{ url('assets/img/projects/wakata-desktop.webp') }}"
                                             alt="WAKATA on desktop" width="1400" height="875" draggable="false"
                                             decoding="async" loading="lazy"></div>
                                 </div>
                                 <div class="sc-phone">
-                                    <div class="scr"><img src="assets/img/projects/wakata-mobile.webp"
+                                    <div class="scr"><img src="{{ url('assets/img/projects/wakata-mobile.webp') }}"
                                             alt="WAKATA on mobile" width="420" height="860" draggable="false"
                                             decoding="async" loading="lazy"></div>
                                 </div>
-                                <a class="sc-hit" href="work/wakata.html" draggable="false"
+                                <a class="sc-hit" href="{{ url('work/wakata') }}" draggable="false"
                                     aria-label="WAKATA case study" tabindex="-1"></a>
                             </div>
                         </article>
                         <article class="sc-slide" data-pos="-3" data-name="SOZO Property Consultants"
                             data-tag="Real Estate"
                             data-desc="Land and property sales: plots, houses, instalment payments, receipts and client follow-up in one system."
-                            data-href="work/sozo.html" aria-roledescription="slide" aria-label="8 of 10"
+                            data-href="{{ url('work/sozo') }}" aria-roledescription="slide" aria-label="8 of 10"
                             aria-hidden="true">
                             <div class="sc-in">
                                 <div class="sc-device browser">
@@ -244,22 +244,22 @@
                                                 aria-hidden="true">
                                                 <use href="#i-lock" />
                                             </svg> SOZO Property Consultants</span></div>
-                                    <div class="sc-shot"><img src="assets/img/projects/sozo-desktop.webp"
+                                    <div class="sc-shot"><img src="{{ url('assets/img/projects/sozo-desktop.webp') }}"
                                             alt="SOZO Property Consultants on desktop" width="1400" height="875"
                                             draggable="false" decoding="async" loading="lazy"></div>
                                 </div>
                                 <div class="sc-phone">
-                                    <div class="scr"><img src="assets/img/projects/sozo-mobile.webp"
+                                    <div class="scr"><img src="{{ url('assets/img/projects/sozo-mobile.webp') }}"
                                             alt="SOZO Property Consultants on mobile" width="420" height="860"
                                             draggable="false" decoding="async" loading="lazy"></div>
                                 </div>
-                                <a class="sc-hit" href="work/sozo.html" draggable="false"
+                                <a class="sc-hit" href="{{ url('work/sozo') }}" draggable="false"
                                     aria-label="SOZO Property Consultants case study" tabindex="-1"></a>
                             </div>
                         </article>
                         <article class="sc-slide" data-pos="-2" data-name="SafeMom Uganda" data-tag="NGO &amp; Health"
                             data-desc="A public website presenting programmes, expansion plans and impact, with clear routes to get support or give."
-                            data-href="work/safemom.html" aria-roledescription="slide" aria-label="9 of 10"
+                            data-href="{{ url('work/safemom') }}" aria-roledescription="slide" aria-label="9 of 10"
                             aria-hidden="true">
                             <div class="sc-in">
                                 <div class="sc-device browser">
@@ -267,22 +267,22 @@
                                                 aria-hidden="true">
                                                 <use href="#i-lock" />
                                             </svg> SafeMom Uganda</span></div>
-                                    <div class="sc-shot"><img src="assets/img/projects/safemom-desktop.webp"
+                                    <div class="sc-shot"><img src="{{ url('assets/img/projects/safemom-desktop.webp') }}"
                                             alt="SafeMom Uganda on desktop" width="1400" height="875" draggable="false"
                                             decoding="async" loading="lazy"></div>
                                 </div>
                                 <div class="sc-phone">
-                                    <div class="scr"><img src="assets/img/projects/safemom-mobile.webp"
+                                    <div class="scr"><img src="{{ url('assets/img/projects/safemom-mobile.webp') }}"
                                             alt="SafeMom Uganda on mobile" width="420" height="860" draggable="false"
                                             decoding="async" loading="lazy"></div>
                                 </div>
-                                <a class="sc-hit" href="work/safemom.html" draggable="false"
+                                <a class="sc-hit" href="{{ url('work/safemom') }}" draggable="false"
                                     aria-label="SafeMom Uganda case study" tabindex="-1"></a>
                             </div>
                         </article>
                         <article class="sc-slide" data-pos="-1" data-name="Lease Ventures" data-tag="Business"
                             data-desc="A vehicle leasing showcase with a browsable fleet, quote requests and instant WhatsApp enquiries."
-                            data-href="work/lease-ventures.html" aria-roledescription="slide" aria-label="10 of 10"
+                            data-href="{{ url('work/lease-ventures') }}" aria-roledescription="slide" aria-label="10 of 10"
                             aria-hidden="true">
                             <div class="sc-in">
                                 <div class="sc-device browser">
@@ -290,16 +290,16 @@
                                                 aria-hidden="true">
                                                 <use href="#i-lock" />
                                             </svg> Lease Ventures</span></div>
-                                    <div class="sc-shot"><img src="assets/img/projects/lease-ventures-desktop.webp"
+                                    <div class="sc-shot"><img src="{{ url('assets/img/projects/lease-ventures-desktop.webp') }}"
                                             alt="Lease Ventures on desktop" width="1400" height="875" draggable="false"
                                             decoding="async" loading="lazy"></div>
                                 </div>
                                 <div class="sc-phone">
-                                    <div class="scr"><img src="assets/img/projects/lease-ventures-mobile.webp"
+                                    <div class="scr"><img src="{{ url('assets/img/projects/lease-ventures-mobile.webp') }}"
                                             alt="Lease Ventures on mobile" width="420" height="860" draggable="false"
                                             decoding="async" loading="lazy"></div>
                                 </div>
-                                <a class="sc-hit" href="work/lease-ventures.html" draggable="false"
+                                <a class="sc-hit" href="{{ url('work/lease-ventures') }}" draggable="false"
                                     aria-label="Lease Ventures case study" tabindex="-1"></a>
                             </div>
                         </article>
@@ -314,7 +314,7 @@
                             <p class="sc-desc">A secure records and workflow platform for the Sharia Directorate of the
                                 Uganda Muslim Supreme Council.</p>
                         </div>
-                        <a class="sc-go" href="work/umsc-sharia-directorate.html"
+                        <a class="sc-go" href="{{ url('work/umsc-sharia-directorate') }}"
                             aria-label="View the UMSC Sharia Directorate case study"><svg class="i" aria-hidden="true">
                                 <use href="#i-arrow-up-right" />
                             </svg></a>
@@ -426,36 +426,36 @@
                     </div>
                     <p>Schools, examination bodies, institutions and businesses across Uganda.</p>
                 </div>
-                <div class="cl-grid rv"><a class="cl" style="--i:0" href="work/umsc-sharia-directorate.html"
+                <div class="cl-grid rv"><a class="cl" style="--i:0" href="{{ url('work/umsc-sharia-directorate') }}"
                         aria-label="UMSC Sharia Directorate case study" title="UMSC Sharia Directorate"><img
-                            src="assets/img/clients/umsc-sharia-directorate.webp" alt="UMSC Sharia Directorate logo"
+                            src="{{ url('assets/img/clients/umsc-sharia-directorate.webp') }}" alt="UMSC Sharia Directorate logo"
                             width="317" height="400" loading="lazy" decoding="async"></a><a class="cl" style="--i:1"
-                        href="work/ugandan-sheikhs.html" aria-label="Ugandan Sheikhs case study"
-                        title="Ugandan Sheikhs"><img src="assets/img/clients/ugandan-sheikhs.webp"
+                        href="{{ url('work/ugandan-sheikhs') }}" aria-label="Ugandan Sheikhs case study"
+                        title="Ugandan Sheikhs"><img src="{{ url('assets/img/clients/ugandan-sheikhs.webp') }}"
                             alt="Ugandan Sheikhs logo" width="400" height="400" loading="lazy" decoding="async"></a><a
-                        class="cl" style="--i:2" href="work/smasa.html" aria-label="SMASA case study" title="SMASA"><img
-                            src="assets/img/clients/smasa.webp" alt="SMASA logo" width="392" height="400" loading="lazy"
-                            decoding="async"></a><a class="cl" style="--i:3" href="work/alhilal-online-academy.html"
+                        class="cl" style="--i:2" href="{{ url('work/smasa') }}" aria-label="SMASA case study" title="SMASA"><img
+                            src="{{ url('assets/img/clients/smasa.webp') }}" alt="SMASA logo" width="392" height="400" loading="lazy"
+                            decoding="async"></a><a class="cl" style="--i:3" href="{{ url('work/alhilal-online-academy') }}"
                         aria-label="Al-Hilal Online Academy case study" title="Al-Hilal Online Academy"><img
-                            src="assets/img/clients/alhilal-online-academy.webp" alt="Al-Hilal Online Academy logo"
+                            src="{{ url('assets/img/clients/alhilal-online-academy.webp') }}" alt="Al-Hilal Online Academy logo"
                             width="400" height="400" loading="lazy" decoding="async"></a><a class="cl" style="--i:4"
-                        href="work/iteb.html" aria-label="ITEB case study" title="ITEB"><img
-                            src="assets/img/clients/iteb.webp" alt="ITEB logo" width="381" height="387" loading="lazy"
-                            decoding="async"></a><a class="cl" style="--i:5" href="work/kamssa.html"
-                        aria-label="KAMSSA case study" title="KAMSSA"><img src="assets/img/clients/kamssa.webp"
+                        href="{{ url('work/iteb') }}" aria-label="ITEB case study" title="ITEB"><img
+                            src="{{ url('assets/img/clients/iteb.webp') }}" alt="ITEB logo" width="381" height="387" loading="lazy"
+                            decoding="async"></a><a class="cl" style="--i:5" href="{{ url('work/kamssa') }}"
+                        aria-label="KAMSSA case study" title="KAMSSA"><img src="{{ url('assets/img/clients/kamssa.webp') }}"
                             alt="KAMSSA logo" width="400" height="400" loading="lazy" decoding="async"></a><a class="cl"
-                        style="--i:6" href="work/wakata.html" aria-label="WAKATA case study" title="WAKATA"><img
-                            src="assets/img/clients/wakata.webp" alt="WAKATA logo" width="400" height="384"
+                        style="--i:6" href="{{ url('work/wakata') }}" aria-label="WAKATA case study" title="WAKATA"><img
+                            src="{{ url('assets/img/clients/wakata.webp') }}" alt="WAKATA logo" width="400" height="384"
                             loading="lazy" decoding="async"></a><a class="cl" style="--i:7"
-                        href="work/lease-ventures.html" aria-label="Lease Ventures case study"
-                        title="Lease Ventures"><img src="assets/img/clients/lease-ventures.webp"
+                        href="{{ url('work/lease-ventures') }}" aria-label="Lease Ventures case study"
+                        title="Lease Ventures"><img src="{{ url('assets/img/clients/lease-ventures.webp') }}"
                             alt="Lease Ventures logo" width="400" height="307" loading="lazy" decoding="async"></a><a
-                        class="cl" style="--i:8" href="work/sozo.html" aria-label="SOZO Property Consultants case study"
-                        title="SOZO Property Consultants"><img src="assets/img/clients/sozo.webp"
+                        class="cl" style="--i:8" href="{{ url('work/sozo') }}" aria-label="SOZO Property Consultants case study"
+                        title="SOZO Property Consultants"><img src="{{ url('assets/img/clients/sozo.webp') }}"
                             alt="SOZO Property Consultants logo" width="240" height="240" loading="lazy"
-                            decoding="async"></a><a class="cl" style="--i:9" href="work/safemom.html"
+                            decoding="async"></a><a class="cl" style="--i:9" href="{{ url('work/safemom') }}"
                         aria-label="SafeMom Uganda case study" title="SafeMom Uganda"><img
-                            src="assets/img/clients/safemom.webp" alt="SafeMom Uganda logo" width="400" height="383"
+                            src="{{ url('assets/img/clients/safemom.webp') }}" alt="SafeMom Uganda logo" width="400" height="383"
                             loading="lazy" decoding="async"></a></div>
             </div>
         </section>
@@ -468,7 +468,7 @@
                     <p>From first workshop to long-term support, one accountable team handles strategy, design,
                         engineering and operations.</p>
                 </div>
-                <div class="grid g3"><a class="card rv d1 tint1" href="services/enterprise-systems.html"
+                <div class="grid g3"><a class="card rv d1 tint1" href="{{ url('services/enterprise-systems') }}"
                         style="text-decoration:none"><span class="num">01</span>
                         <div class="ico"><svg class="i " aria-hidden="true">
                                 <use href="#i-layers" />
@@ -478,7 +478,7 @@
                         </p><span class="tlink">Learn more <svg class="i  fl" aria-hidden="true">
                                 <use href="#i-arrow-right" />
                             </svg></span>
-                    </a><a class="card rv d2 tint2" href="services/web-platforms.html"
+                    </a><a class="card rv d2 tint2" href="{{ url('services/web-platforms') }}"
                         style="text-decoration:none"><span class="num">02</span>
                         <div class="ico"><svg class="i " aria-hidden="true">
                                 <use href="#i-globe" />
@@ -488,7 +488,7 @@
                             class="tlink">Learn more <svg class="i  fl" aria-hidden="true">
                                 <use href="#i-arrow-right" />
                             </svg></span>
-                    </a><a class="card rv d3 tint3" href="services/mobile-apps.html" style="text-decoration:none"><span
+                    </a><a class="card rv d3 tint3" href="{{ url('services/mobile-apps') }}" style="text-decoration:none"><span
                             class="num">03</span>
                         <div class="ico"><svg class="i " aria-hidden="true">
                                 <use href="#i-smartphone" />
@@ -498,7 +498,7 @@
                             class="tlink">Learn more <svg class="i  fl" aria-hidden="true">
                                 <use href="#i-arrow-right" />
                             </svg></span>
-                    </a><a class="card rv d1 tint4" href="services/ui-ux-design.html" style="text-decoration:none"><span
+                    </a><a class="card rv d1 tint4" href="{{ url('services/ui-ux-design') }}" style="text-decoration:none"><span
                             class="num">04</span>
                         <div class="ico"><svg class="i " aria-hidden="true">
                                 <use href="#i-pen" />
@@ -508,7 +508,7 @@
                             class="tlink">Learn more <svg class="i  fl" aria-hidden="true">
                                 <use href="#i-arrow-right" />
                             </svg></span>
-                    </a><a class="card rv d2 tint5" href="services/integrations-api.html"
+                    </a><a class="card rv d2 tint5" href="{{ url('services/integrations-api') }}"
                         style="text-decoration:none"><span class="num">05</span>
                         <div class="ico"><svg class="i " aria-hidden="true">
                                 <use href="#i-plug" />
@@ -518,7 +518,7 @@
                             class="tlink">Learn more <svg class="i  fl" aria-hidden="true">
                                 <use href="#i-arrow-right" />
                             </svg></span>
-                    </a><a class="card rv d3 tint6" href="services/cloud-support.html"
+                    </a><a class="card rv d3 tint6" href="{{ url('services/cloud-support') }}"
                         style="text-decoration:none"><span class="num">06</span>
                         <div class="ico"><svg class="i " aria-hidden="true">
                                 <use href="#i-cloud" />
@@ -556,7 +556,7 @@
                             <div><b>Mobile and notification ready</b><span>Responsive layouts and push notifications
                                     keep everyone in the loop.</span></div>
                         </div>
-                    </div><a class="btn btn-primary" href="services/enterprise-systems.html">Explore enterprise systems
+                    </div><a class="btn btn-primary" href="{{ url('services/enterprise-systems') }}">Explore enterprise systems
                         <svg class="i  fl" aria-hidden="true">
                             <use href="#i-arrow-right" />
                         </svg></a>
@@ -567,11 +567,11 @@
                         <div class="bar"><i></i><i></i><i></i><span class="url"><svg class="i " aria-hidden="true">
                                     <use href="#i-lock" />
                                 </svg> smasa.school/overview</span></div>
-                        <div class="shot"><img src="assets/img/projects/smasa-desktop.png"
+                        <div class="shot"><img src="{{ url('assets/img/projects/smasa-desktop.png') }}"
                                 alt="SMASA school management platform interface" loading="lazy"></div>
                     </div>
                     <div class="phone ov">
-                        <div class="scr real"><img src="assets/img/projects/smasa-mobile.jpg"
+                        <div class="scr real"><img src="{{ url('assets/img/projects/smasa-mobile.jpg') }}"
                                 alt="SMASA mobile app screenshot" loading="lazy"></div>
                     </div>
                 </div>
@@ -592,15 +592,15 @@
                     <span class="wk-count" data-wk-count aria-live="polite"></span>
                 </div>
                 <div class="wk-grid" data-wk-grid>
-                    <a class="wk-card rv d1" data-cat="institutional" href="work/umsc-sharia-directorate.html"
+                    <a class="wk-card rv d1" data-cat="institutional" href="{{ url('work/umsc-sharia-directorate') }}"
                         style="--rgb:18,170,130">
                         <div class="wk-media">
-                            <img class="wk-shot" src="assets/img/showcase/umsc-sharia-directorate-desktop.webp"
+                            <img class="wk-shot" src="{{ url('assets/img/showcase/umsc-sharia-directorate-desktop.webp') }}"
                                 alt="UMSC Sharia Directorate platform on desktop" width="1400" height="626"
                                 decoding="async">
                             <span class="wk-chip">Institutional platform</span>
                             <span class="wk-idx" aria-hidden="true">01</span>
-                            <span class="wk-phone"><img src="assets/img/showcase/umsc-sharia-directorate-mobile.webp"
+                            <span class="wk-phone"><img src="{{ url('assets/img/showcase/umsc-sharia-directorate-mobile.webp') }}"
                                     alt="UMSC Sharia Directorate on mobile" width="420" height="841" loading="lazy"
                                     decoding="async"></span>
                         </div>
@@ -613,14 +613,14 @@
                                     </svg></span></span>
                         </div>
                     </a>
-                    <a class="wk-card rv d2" data-cat="media knowledge" href="work/ugandan-sheikhs.html"
+                    <a class="wk-card rv d2" data-cat="media knowledge" href="{{ url('work/ugandan-sheikhs') }}"
                         style="--rgb:25,150,220">
                         <div class="wk-media">
-                            <img class="wk-shot" src="assets/img/showcase/ugandan-sheikhs-desktop.webp"
+                            <img class="wk-shot" src="{{ url('assets/img/showcase/ugandan-sheikhs-desktop.webp') }}"
                                 alt="Ugandan Sheikhs platform on desktop" width="1400" height="817" decoding="async">
                             <span class="wk-chip">Knowledge & media platform</span>
                             <span class="wk-idx" aria-hidden="true">02</span>
-                            <span class="wk-phone"><img src="assets/img/showcase/ugandan-sheikhs-mobile.webp"
+                            <span class="wk-phone"><img src="{{ url('assets/img/showcase/ugandan-sheikhs-mobile.webp') }}"
                                     alt="Ugandan Sheikhs on mobile" width="420" height="952" loading="lazy"
                                     decoding="async"></span>
                         </div>
@@ -633,15 +633,15 @@
                                     </svg></span></span>
                         </div>
                     </a>
-                    <a class="wk-card rv d3" data-cat="education institutional" href="work/smasa.html"
+                    <a class="wk-card rv d3" data-cat="education institutional" href="{{ url('work/smasa') }}"
                         style="--rgb:123,92,240">
                         <div class="wk-media">
-                            <img class="wk-shot" src="assets/img/showcase/smasa-desktop.webp"
+                            <img class="wk-shot" src="{{ url('assets/img/showcase/smasa-desktop.webp') }}"
                                 alt="SMASA platform on desktop" width="1400" height="641" loading="lazy"
                                 decoding="async">
                             <span class="wk-chip">School management system</span>
                             <span class="wk-idx" aria-hidden="true">03</span>
-                            <span class="wk-phone"><img src="assets/img/showcase/smasa-mobile.webp"
+                            <span class="wk-phone"><img src="{{ url('assets/img/showcase/smasa-mobile.webp') }}"
                                     alt="SMASA on mobile" width="420" height="787" loading="lazy"
                                     decoding="async"></span>
                         </div>
@@ -654,15 +654,15 @@
                                     </svg></span></span>
                         </div>
                     </a>
-                    <a class="wk-card rv d1" data-cat="education" href="work/alhilal-online-academy.html"
+                    <a class="wk-card rv d1" data-cat="education" href="{{ url('work/alhilal-online-academy') }}"
                         style="--rgb:240,88,122">
                         <div class="wk-media">
-                            <img class="wk-shot" src="assets/img/showcase/alhilal-online-academy-desktop.webp"
+                            <img class="wk-shot" src="{{ url('assets/img/showcase/alhilal-online-academy-desktop.webp') }}"
                                 alt="Al-Hilal Online Academy platform on desktop" width="1400" height="635"
                                 loading="lazy" decoding="async">
                             <span class="wk-chip">Online learning platform</span>
                             <span class="wk-idx" aria-hidden="true">04</span>
-                            <span class="wk-phone"><img src="assets/img/showcase/alhilal-online-academy-mobile.webp"
+                            <span class="wk-phone"><img src="{{ url('assets/img/showcase/alhilal-online-academy-mobile.webp') }}"
                                     alt="Al-Hilal Online Academy on mobile" width="420" height="924" loading="lazy"
                                     decoding="async"></span>
                         </div>
@@ -675,15 +675,15 @@
                                     </svg></span></span>
                         </div>
                     </a>
-                    <a class="wk-card rv d2" data-cat="education institutional" href="work/iteb.html"
+                    <a class="wk-card rv d2" data-cat="education institutional" href="{{ url('work/iteb') }}"
                         style="--rgb:36,88,214">
                         <div class="wk-media">
-                            <img class="wk-shot" src="assets/img/projects/iteb-desktop.webp"
+                            <img class="wk-shot" src="{{ url('assets/img/projects/iteb-desktop.webp') }}"
                                 alt="ITEB platform on desktop" width="1800" height="807" loading="lazy"
                                 decoding="async">
                             <span class="wk-chip">Examination board system</span>
                             <span class="wk-idx" aria-hidden="true">05</span>
-                            <span class="wk-phone"><img src="assets/img/projects/iteb-mobile.webp" alt="ITEB on mobile"
+                            <span class="wk-phone"><img src="{{ url('assets/img/projects/iteb-mobile.webp') }}" alt="ITEB on mobile"
                                     width="360" height="796" loading="lazy" decoding="async"></span>
                         </div>
                         <div class="wk-body">
@@ -695,15 +695,15 @@
                                     </svg></span></span>
                         </div>
                     </a>
-                    <a class="wk-card rv d3" data-cat="education institutional" href="work/kamssa.html"
+                    <a class="wk-card rv d3" data-cat="education institutional" href="{{ url('work/kamssa') }}"
                         style="--rgb:18,170,130">
                         <div class="wk-media">
-                            <img class="wk-shot" src="assets/img/projects/kamssa-desktop.webp"
+                            <img class="wk-shot" src="{{ url('assets/img/projects/kamssa-desktop.webp') }}"
                                 alt="KAMSSA platform on desktop" width="1800" height="814" loading="lazy"
                                 decoding="async">
                             <span class="wk-chip">Examinations management system</span>
                             <span class="wk-idx" aria-hidden="true">06</span>
-                            <span class="wk-phone"><img src="assets/img/projects/kamssa-mobile.webp"
+                            <span class="wk-phone"><img src="{{ url('assets/img/projects/kamssa-mobile.webp') }}"
                                     alt="KAMSSA on mobile" width="424" height="904" loading="lazy"
                                     decoding="async"></span>
                         </div>
@@ -716,15 +716,15 @@
                                     </svg></span></span>
                         </div>
                     </a>
-                    <a class="wk-card rv d1" data-cat="commerce education" href="work/wakata.html"
+                    <a class="wk-card rv d1" data-cat="commerce education" href="{{ url('work/wakata') }}"
                         style="--rgb:240,130,60">
                         <div class="wk-media">
-                            <img class="wk-shot" src="assets/img/projects/wakata-desktop.webp"
+                            <img class="wk-shot" src="{{ url('assets/img/projects/wakata-desktop.webp') }}"
                                 alt="WAKATA platform on desktop" width="1800" height="819" loading="lazy"
                                 decoding="async">
                             <span class="wk-chip">Educational e-commerce platform</span>
                             <span class="wk-idx" aria-hidden="true">07</span>
-                            <span class="wk-phone"><img src="assets/img/projects/wakata-mobile.webp"
+                            <span class="wk-phone"><img src="{{ url('assets/img/projects/wakata-mobile.webp') }}"
                                     alt="WAKATA on mobile" width="365" height="788" loading="lazy"
                                     decoding="async"></span>
                         </div>
@@ -737,15 +737,15 @@
                                     </svg></span></span>
                         </div>
                     </a>
-                    <a class="wk-card rv d2" data-cat="automotive commerce" href="work/lease-ventures.html"
+                    <a class="wk-card rv d2" data-cat="automotive commerce" href="{{ url('work/lease-ventures') }}"
                         style="--rgb:240,70,80">
                         <div class="wk-media">
-                            <img class="wk-shot" src="assets/img/projects/lease-ventures-desktop.webp"
+                            <img class="wk-shot" src="{{ url('assets/img/projects/lease-ventures-desktop.webp') }}"
                                 alt="Lease Ventures platform on desktop" width="1800" height="968" loading="lazy"
                                 decoding="async">
                             <span class="wk-chip">Vehicle leasing website</span>
                             <span class="wk-idx" aria-hidden="true">08</span>
-                            <span class="wk-phone"><img src="assets/img/projects/lease-ventures-mobile.webp"
+                            <span class="wk-phone"><img src="{{ url('assets/img/projects/lease-ventures-mobile.webp') }}"
                                     alt="Lease Ventures on mobile" width="378" height="805" loading="lazy"
                                     decoding="async"></span>
                         </div>
@@ -758,14 +758,14 @@
                                     </svg></span></span>
                         </div>
                     </a>
-                    <a class="wk-card rv d3" data-cat="realestate" href="work/sozo.html" style="--rgb:245,165,36">
+                    <a class="wk-card rv d3" data-cat="realestate" href="{{ url('work/sozo') }}" style="--rgb:245,165,36">
                         <div class="wk-media">
-                            <img class="wk-shot" src="assets/img/projects/sozo-desktop.webp"
+                            <img class="wk-shot" src="{{ url('assets/img/projects/sozo-desktop.webp') }}"
                                 alt="SOZO Property Consultants platform on desktop" width="1800" height="817"
                                 loading="lazy" decoding="async">
                             <span class="wk-chip">Real estate management system</span>
                             <span class="wk-idx" aria-hidden="true">09</span>
-                            <span class="wk-phone"><img src="assets/img/projects/sozo-mobile.webp"
+                            <span class="wk-phone"><img src="{{ url('assets/img/projects/sozo-mobile.webp') }}"
                                     alt="SOZO Property Consultants on mobile" width="348" height="797" loading="lazy"
                                     decoding="async"></span>
                         </div>
@@ -778,14 +778,14 @@
                                     </svg></span></span>
                         </div>
                     </a>
-                    <a class="wk-card rv d1" data-cat="ngo" href="work/safemom.html" style="--rgb:230,70,120">
+                    <a class="wk-card rv d1" data-cat="ngo" href="{{ url('work/safemom') }}" style="--rgb:230,70,120">
                         <div class="wk-media">
-                            <img class="wk-shot" src="assets/img/projects/safemom-desktop.webp"
+                            <img class="wk-shot" src="{{ url('assets/img/projects/safemom-desktop.webp') }}"
                                 alt="SafeMom Uganda platform on desktop" width="1800" height="848" loading="lazy"
                                 decoding="async">
                             <span class="wk-chip">NGO website</span>
                             <span class="wk-idx" aria-hidden="true">10</span>
-                            <span class="wk-phone"><img src="assets/img/projects/safemom-mobile.webp"
+                            <span class="wk-phone"><img src="{{ url('assets/img/projects/safemom-mobile.webp') }}"
                                     alt="SafeMom Uganda on mobile" width="407" height="880" loading="lazy"
                                     decoding="async"></span>
                         </div>
@@ -799,7 +799,7 @@
                         </div>
                     </a>
                 </div>
-                <div style="text-align:center;margin-top:50px"><a class="btn btn-light" href="work.html">See all
+                <div style="text-align:center;margin-top:50px"><a class="btn btn-light" href="{{ url('work') }}">See all
                         projects <svg class="i" aria-hidden="true">
                             <use href="#i-arrow-right" />
                         </svg></a></div>
@@ -902,8 +902,8 @@
                 </div>
                 <div class="sx rv" data-sx>
                     <div class="sx-track" data-sx-track tabindex="0" role="region" aria-roledescription="carousel" aria-label="Sectors we serve">
-                        <a class="sx-card" href="solutions/government.html" draggable="false" style="--rgb:36,88,214" aria-label="Government & Public Sector: explore solutions">
-                            <span class="sx-media"><img src="assets/img/sectors/government-card.webp" alt="Government & Public Sector" width="1100" height="619" decoding="async" draggable="false"></span>
+                        <a class="sx-card" href="{{ url('solutions/government') }}" draggable="false" style="--rgb:36,88,214" aria-label="Government & Public Sector: explore solutions">
+                            <span class="sx-media"><img src="{{ url('assets/img/sectors/government-card.webp') }}" alt="Government & Public Sector" width="1100" height="619" decoding="async" draggable="false"></span>
                             <span class="sx-body">
                                 <span class="sx-ic"><svg class="i" aria-hidden="true"><use href="#i-landmark" /></svg></span>
                                 <span class="sx-n" aria-hidden="true">01</span>
@@ -912,8 +912,8 @@
                                 <span class="sx-go">Explore <span class="sx-arr"><svg class="i fl" aria-hidden="true"><use href="#i-arrow-right" /></svg></span></span>
                             </span>
                         </a>
-                        <a class="sx-card" href="solutions/education.html" draggable="false" style="--rgb:25,150,220" aria-label="Education & Universities: explore solutions">
-                            <span class="sx-media"><img src="assets/img/sectors/education-card.webp" alt="Education & Universities" width="1100" height="619" decoding="async" draggable="false"></span>
+                        <a class="sx-card" href="{{ url('solutions/education') }}" draggable="false" style="--rgb:25,150,220" aria-label="Education & Universities: explore solutions">
+                            <span class="sx-media"><img src="{{ url('assets/img/sectors/education-card.webp') }}" alt="Education & Universities" width="1100" height="619" decoding="async" draggable="false"></span>
                             <span class="sx-body">
                                 <span class="sx-ic"><svg class="i" aria-hidden="true"><use href="#i-grad" /></svg></span>
                                 <span class="sx-n" aria-hidden="true">02</span>
@@ -922,8 +922,8 @@
                                 <span class="sx-go">Explore <span class="sx-arr"><svg class="i fl" aria-hidden="true"><use href="#i-arrow-right" /></svg></span></span>
                             </span>
                         </a>
-                        <a class="sx-card" href="solutions/finance.html" draggable="false" style="--rgb:18,170,130" aria-label="Banking & Finance: explore solutions">
-                            <span class="sx-media"><img src="assets/img/sectors/finance-card.webp" alt="Banking & Finance" width="1100" height="619" decoding="async" draggable="false"></span>
+                        <a class="sx-card" href="{{ url('solutions/finance') }}" draggable="false" style="--rgb:18,170,130" aria-label="Banking & Finance: explore solutions">
+                            <span class="sx-media"><img src="{{ url('assets/img/sectors/finance-card.webp') }}" alt="Banking & Finance" width="1100" height="619" decoding="async" draggable="false"></span>
                             <span class="sx-body">
                                 <span class="sx-ic"><svg class="i" aria-hidden="true"><use href="#i-wallet" /></svg></span>
                                 <span class="sx-n" aria-hidden="true">03</span>
@@ -932,8 +932,8 @@
                                 <span class="sx-go">Explore <span class="sx-arr"><svg class="i fl" aria-hidden="true"><use href="#i-arrow-right" /></svg></span></span>
                             </span>
                         </a>
-                        <a class="sx-card" href="solutions/ngo.html" draggable="false" style="--rgb:240,130,60" aria-label="NGOs & Development: explore solutions">
-                            <span class="sx-media"><img src="assets/img/sectors/ngo-card.webp" alt="NGOs & Development" width="1100" height="614" loading="lazy" decoding="async" draggable="false"></span>
+                        <a class="sx-card" href="{{ url('solutions/ngo') }}" draggable="false" style="--rgb:240,130,60" aria-label="NGOs & Development: explore solutions">
+                            <span class="sx-media"><img src="{{ url('assets/img/sectors/ngo-card.webp') }}" alt="NGOs & Development" width="1100" height="614" loading="lazy" decoding="async" draggable="false"></span>
                             <span class="sx-body">
                                 <span class="sx-ic"><svg class="i" aria-hidden="true"><use href="#i-heart" /></svg></span>
                                 <span class="sx-n" aria-hidden="true">04</span>
@@ -942,8 +942,8 @@
                                 <span class="sx-go">Explore <span class="sx-arr"><svg class="i fl" aria-hidden="true"><use href="#i-arrow-right" /></svg></span></span>
                             </span>
                         </a>
-                        <a class="sx-card" href="solutions/community.html" draggable="false" style="--rgb:123,92,240" aria-label="Faith & Community Institutions: explore solutions">
-                            <span class="sx-media"><img src="assets/img/sectors/community-card.webp" alt="Faith & Community Institutions" width="1100" height="614" loading="lazy" decoding="async" draggable="false"></span>
+                        <a class="sx-card" href="{{ url('solutions/community') }}" draggable="false" style="--rgb:123,92,240" aria-label="Faith & Community Institutions: explore solutions">
+                            <span class="sx-media"><img src="{{ url('assets/img/sectors/community-card.webp') }}" alt="Faith & Community Institutions" width="1100" height="614" loading="lazy" decoding="async" draggable="false"></span>
                             <span class="sx-body">
                                 <span class="sx-ic"><svg class="i" aria-hidden="true"><use href="#i-moon" /></svg></span>
                                 <span class="sx-n" aria-hidden="true">05</span>
@@ -969,13 +969,13 @@
                     <div class="phones">
                         <div>
                             <div class="phone">
-                                <div class="scr real"><img src="assets/img/projects/ugandan-sheikhs-mobile.png"
+                                <div class="scr real"><img src="{{ url('assets/img/projects/ugandan-sheikhs-mobile.png') }}"
                                         alt="Ugandan Sheikhs mobile app screenshot" loading="lazy"></div>
                             </div>
                         </div>
                         <div>
                             <div class="phone">
-                                <div class="scr real"><img src="assets/img/projects/alhilal-online-academy-mobile.png"
+                                <div class="scr real"><img src="{{ url('assets/img/projects/alhilal-online-academy-mobile.png') }}"
                                         alt="Al-Hilal Online Academy mobile app screenshot" loading="lazy"></div>
                             </div>
                         </div>
@@ -998,7 +998,7 @@
                         <li><svg class="i " aria-hidden="true">
                                 <use href="#i-check-circle" />
                             </svg>Android release planning when you need the store</li>
-                    </ul><a class="btn btn-primary" href="services/mobile-apps.html">Explore mobile <svg class="i  fl"
+                    </ul><a class="btn btn-primary" href="{{ url('services/mobile-apps') }}">Explore mobile <svg class="i  fl"
                             aria-hidden="true">
                             <use href="#i-arrow-right" />
                         </svg></a>
@@ -1015,25 +1015,25 @@
                 </div>
                 <div class="steps">
                     <div class="step rv d1">
-                        <div class="ph"><span class="n">1</span><img loading="lazy" src="assets/img/flow/define.png"
+                        <div class="ph"><span class="n">1</span><img loading="lazy" src="{{ url('assets/img/flow/define.png') }}"
                                 alt="Define"></div>
                         <h3>Define</h3>
                         <p>We align on goals, users and outcomes before a line of code is written.</p>
                     </div>
                     <div class="step rv d2">
-                        <div class="ph"><span class="n">2</span><img loading="lazy" src="assets/img/flow/build.png"
+                        <div class="ph"><span class="n">2</span><img loading="lazy" src="{{ url('assets/img/flow/build.png') }}"
                                 alt="Build"></div>
                         <h3>Build</h3>
                         <p>We design, develop and iterate together with frequent demos.</p>
                     </div>
                     <div class="step rv d3">
-                        <div class="ph"><span class="n">3</span><img loading="lazy" src="assets/img/flow/launch.png"
+                        <div class="ph"><span class="n">3</span><img loading="lazy" src="{{ url('assets/img/flow/launch.png') }}"
                                 alt="Launch"></div>
                         <h3>Launch</h3>
                         <p>We ship with confidence, then keep improving and supporting.</p>
                     </div>
                 </div>
-                <div style="text-align:center;margin-top:46px"><a class="btn btn-ghost" href="process.html">See the full
+                <div style="text-align:center;margin-top:46px"><a class="btn btn-ghost" href="{{ url('process') }}">See the full
                         process <svg class="i  fl" aria-hidden="true">
                             <use href="#i-arrow-right" />
                         </svg></a></div>
@@ -1050,31 +1050,31 @@
                 </div>
                 <div class="tech">
                     <div class="tc rv">
-                        <div class="ico logo"><img src="assets/img/tech/laravel.svg" alt="" width="30" height="30"
+                        <div class="ico logo"><img src="{{ url('assets/img/tech/laravel.svg') }}" alt="" width="30" height="30"
                                 loading="lazy"></div><b>Laravel</b><span>Framework</span>
                     </div>
                     <div class="tc rv">
-                        <div class="ico logo"><img src="assets/img/tech/php.svg" alt="" width="30" height="30"
+                        <div class="ico logo"><img src="{{ url('assets/img/tech/php.svg') }}" alt="" width="30" height="30"
                                 loading="lazy"></div><b>PHP</b><span>Language</span>
                     </div>
                     <div class="tc rv">
-                        <div class="ico logo"><img src="assets/img/tech/mysql.svg" alt="" width="30" height="30"
+                        <div class="ico logo"><img src="{{ url('assets/img/tech/mysql.svg') }}" alt="" width="30" height="30"
                                 loading="lazy"></div><b>MySQL</b><span>Database</span>
                     </div>
                     <div class="tc rv">
-                        <div class="ico logo"><img src="assets/img/tech/javascript.svg" alt="" width="30" height="30"
+                        <div class="ico logo"><img src="{{ url('assets/img/tech/javascript.svg') }}" alt="" width="30" height="30"
                                 loading="lazy"></div><b>JavaScript</b><span>Frontend</span>
                     </div>
                     <div class="tc rv">
-                        <div class="ico logo"><img src="assets/img/tech/rest-api.svg" alt="" width="30" height="30"
+                        <div class="ico logo"><img src="{{ url('assets/img/tech/rest-api.svg') }}" alt="" width="30" height="30"
                                 loading="lazy"></div><b>REST APIs</b><span>Integration</span>
                     </div>
                     <div class="tc rv">
-                        <div class="ico logo"><img src="assets/img/tech/linux.svg" alt="" width="30" height="30"
+                        <div class="ico logo"><img src="{{ url('assets/img/tech/linux.svg') }}" alt="" width="30" height="30"
                                 loading="lazy"></div><b>Linux</b><span>Servers</span>
                     </div>
                 </div>
-                <div style="text-align:center;margin-top:36px"><a class="tlink" href="technology.html">Explore our
+                <div style="text-align:center;margin-top:36px"><a class="tlink" href="{{ url('technology') }}">Explore our
                         technology approach <svg class="i  fl" aria-hidden="true">
                             <use href="#i-arrow-right" />
                         </svg></a></div>
@@ -1100,7 +1100,7 @@
                     <figure class="tm rv d1">
                         <blockquote>“We no longer chase balances through notebooks. Every sale, payment and receipt is
                             in one place, and the team knows who is due each day.”</blockquote>
-                        <figcaption><span class="cl-mark"><img src="assets/img/clients/sozo.webp" alt="" width="240"
+                        <figcaption><span class="cl-mark"><img src="{{ url('assets/img/clients/sozo.webp') }}" alt="" width="240"
                                     height="240" loading="lazy" decoding="async"></span>
                             <div><b>Director, Sozo Properties</b><span>SOZO Property Consultants</span></div>
                         </figcaption>
@@ -1108,7 +1108,7 @@
                     <figure class="tm rv d2">
                         <blockquote>“Registration, approval and certificates now run through one system, and we can see
                             at a glance which schools are ready.”</blockquote>
-                        <figcaption><span class="cl-mark"><img src="assets/img/clients/iteb.webp" alt="" width="381"
+                        <figcaption><span class="cl-mark"><img src="{{ url('assets/img/clients/iteb.webp') }}" alt="" width="381"
                                     height="387" loading="lazy" decoding="async"></span>
                             <div><b>Director, Prof.Dr.Ziyad Swaleh Lubanga</b><span>ITEB</span></div>
                         </figcaption>
@@ -1116,7 +1116,7 @@
                     <figure class="tm rv d3">
                         <blockquote>“Customers browse the fleet, then message us on WhatsApp straight from the site.
                             Enquiries arrive ready to act on.”</blockquote>
-                        <figcaption><span class="cl-mark"><img src="assets/img/clients/lease-ventures.webp" alt=""
+                        <figcaption><span class="cl-mark"><img src="{{ url('assets/img/clients/lease-ventures.webp') }}" alt=""
                                     width="400" height="307" loading="lazy" decoding="async"></span>
                             <div><b>Director, Mr.Andrew</b><span>Lease Ventures</span></div>
                         </figcaption>
@@ -1170,7 +1170,7 @@
                         </div>
                     </div>
                 </div>
-                <div style="text-align:center;margin-top:34px"><a class="tlink" href="faq.html">View all questions <svg
+                <div style="text-align:center;margin-top:34px"><a class="tlink" href="{{ url('faq') }}">View all questions <svg
                             class="i  fl" aria-hidden="true">
                             <use href="#i-arrow-right" />
                         </svg></a></div>
@@ -1184,10 +1184,10 @@
                         <p>Tell us about your organisation, your users and the outcome you need. We'll respond within
                             one business day with a clear next step.</p>
                     </div>
-                    <div class="acts"><a class="btn btn-light" href="start-project.html">Start a project <svg
+                    <div class="acts"><a class="btn btn-light" href="{{ url('start-project') }}">Start a project <svg
                                 class="i  fl" aria-hidden="true">
                                 <use href="#i-arrow-up-right" />
-                            </svg></a><a class="btn btn-outline-l" href="contact.html">Talk to our team</a></div>
+                            </svg></a><a class="btn btn-outline-l" href="{{ url('contact') }}">Talk to our team</a></div>
                 </div>
             </div>
         </section>
@@ -1195,7 +1195,7 @@
 @endsection
 
 @section('scripts')
-<script src="assets/js/showcase.js" defer></script>
-    <script src="assets/js/work-showcase.js" defer></script>
-    <script src="assets/js/sectors-carousel.js" defer></script>
+<script src="{{ url('assets/js/showcase.js') }}" defer></script>
+    <script src="{{ url('assets/js/work-showcase.js') }}" defer></script>
+    <script src="{{ url('assets/js/sectors-carousel.js') }}" defer></script>
 @endsection

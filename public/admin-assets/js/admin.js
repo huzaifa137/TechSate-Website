@@ -52,9 +52,9 @@ TS.login=function(email,pw,remember){
   if(u.status==='Suspended')u=TS.db.col('users').get('u1');
   var v=JSON.stringify({id:u.id,at:Date.now()});sessionStorage.setItem('tsa:session',v);
   try{if(remember)localStorage.setItem('tsa:remember',v);else localStorage.removeItem('tsa:remember')}catch(e){}return{ok:true}};
-TS.logout=function(){sessionStorage.removeItem('tsa:session');try{localStorage.removeItem('tsa:remember')}catch(e){}location.href='login.html'};
+TS.logout=function(){sessionStorage.removeItem('tsa:session');try{localStorage.removeItem('tsa:remember')}catch(e){}location.href='login'};
 TS.me=function(){var s=TS.session();return s?TS.db.col('users').get(s.id):null};
-if(page!=='login'&&!TS.session()){location.replace('login.html');return}
+if(page!=='login'&&!TS.session()){location.replace('login');return}
 
 /* ---------- toast / modal / confirm ---------- */
 TS.toast=function(msg,err){var h=$('.toasts')||(function(){var e=d.createElement('div');e.className='toasts';e.setAttribute('role','status');B.appendChild(e);return e})();
@@ -127,26 +127,18 @@ TS.statCard=function(o){return'<div class="card stat"><div class="lbl"><span cla
 /* ---------- navigation + shell ---------- */
 var U=TS.db.col('users');
 function badge(k){var n=0;if(k==='leads')n=TS.db.col('leads').all().filter(function(x){return x.stage==='new'}).length;if(k==='tickets')n=TS.db.col('tickets').all().filter(function(x){return x.status==='Open'||x.status==='In progress'}).length;if(k==='messages')n=TS.db.col('messages').all().filter(function(x){return!x.read}).length;return n?'<span class="badge">'+n+'</span>':''}
-var NAV=[
- ['Overview',[['dashboard','index.html','Dashboard','grid'],['analytics','analytics.html','Analytics','activity']]],
- ['Sales & clients',[['leads','leads.html','Leads','target'],['clients','clients.html','Clients','briefcase'],['invoices','invoices.html','Invoices','receipt']]],
- ['Delivery',[['projects','projects.html','Projects','rocket'],['tickets','tickets.html','Support tickets','life'],['messages','messages.html','Inbox','inbox']]],
- ['Website content',[['content','content.html','Site content','file'],['portfolio','portfolio.html','Portfolio','monitor'],['insights','insights.html','Insights','file'],['services','services.html','Services & solutions','layers'],['careers','careers.html','Careers','users'],['seo','seo.html','Pages & SEO','search'],['media','media.html','Media library','image']]],
- ['Organisation',[['team','team.html','Team','user'],['roles','roles.html','Users & roles','key'],['activity','activity.html','Activity log','clock'],['settings','settings.html','Settings','settings']]]
-];
+/* the menu is rendered by Blade (admin/partials/sidebar); read it for the command palette */
+var NAV=[['Pages',$$('.side a[data-nav]').map(function(a){return[a.dataset.nav,a.getAttribute('href'),a.title,a.dataset.icon]})]];
 TS.nav=NAV;
-function shell(){var view=$('#view');if(!view)return;var me=TS.me()||{name:'Guest',role:''};
-  var side='<aside class="side" id="side"><a class="brand" href="index.html"><img src="../assets/img/logo-mark-white.png" alt=""><div><b>Tech<i>Sate</i></b><small>ADMIN CONSOLE</small></div></a><nav aria-label="Admin">'+NAV.map(function(g){return'<div class="grp">'+g[0]+'</div>'+g[1].map(function(i){return'<a href="'+i[1]+'" class="'+(i[0]===page?'on':'')+'" '+(i[0]===page?'aria-current="page"':'')+' title="'+i[2]+'">'+TS.ic(i[3])+'<span>'+i[2]+'</span>'+badge(i[0])+'</a>'}).join('')}).join('')+'</nav><div class="foot"><a class="me" href="settings.html#profile">'+TS.av(me.name)+'<div><b>'+E(me.name)+'</b><small>'+E(me.role)+'</small></div></a></div></aside>';
-  var notes=TS.db.col('notifications').all(),unread=notes.filter(function(n){return!n.read}).length;
-  var top='<header class="top"><button class="icon-btn menu-btn" id="menuBtn" aria-label="Open menu">'+TS.ic('menu')+'</button><button class="icon-btn collapse-btn" id="colBtn" aria-label="Collapse sidebar">'+TS.ic('sidebar')+'</button><button class="search" id="palBtn" aria-label="Search">'+TS.ic('search')+'<span>Search leads, clients, projects…</span><kbd>Ctrl K</kbd></button><div class="grow"></div>'
-   +'<div class="dd hide-m"><button class="btn btn-primary sm" data-dd>'+TS.ic('plus')+'New</button><div class="dd-m"><a href="leads.html?new=1">'+TS.ic('target')+'Lead</a><a href="projects.html?new=1">'+TS.ic('rocket')+'Project</a><a href="invoices.html?new=1">'+TS.ic('receipt')+'Invoice</a><a href="insights.html?new=1">'+TS.ic('file')+'Article</a><a href="tickets.html?new=1">'+TS.ic('life')+'Ticket</a></div></div>'
-   +'<a class="icon-btn hide-m" href="../index.html" target="_blank" rel="noopener" title="View website" aria-label="View website">'+TS.ic('external')+'</a><button class="icon-btn" id="langBtn" aria-label="Switch language">'+(TS.lang==='ar'?'EN':'ع')+'</button><button class="icon-btn" id="themeBtn" aria-label="Toggle theme">'+TS.ic('moon')+'</button>'
-   +'<div class="dd"><button class="icon-btn" data-dd aria-label="Notifications">'+TS.ic('bell')+(unread?'<span class="dot"></span>':'')+'</button><div class="dd-m notif"><div class="nh"><h4>Notifications</h4><button class="btn xs ghost" id="readAll">Mark all read</button></div>'+notes.map(function(n){return'<a class="ni '+(n.read?'':'un')+'" href="'+n.href+'"><span class="ic">'+TS.ic(n.icon)+'</span><div><b>'+E(n.title)+'</b><p>'+E(n.text)+'</p><small class="soft">'+TS.ago(n.at)+'</small></div></a>'}).join('')+'</div></div>'
-   +'<div class="dd"><button class="row" data-dd style="background:none;border:0;cursor:pointer;gap:10px" aria-label="Account menu">'+TS.av(me.name,'sm')+'</button><div class="dd-m"><div style="padding:10px 12px"><b style="font:700 .88rem var(--f1)">'+E(me.name)+'</b><div class="xs soft">'+E(me.email||'')+'</div></div><hr><a href="settings.html#profile">'+TS.ic('user')+'My profile</a><a href="settings.html">'+TS.ic('settings')+'Settings</a><a href="../index.html" target="_blank" rel="noopener">'+TS.ic('external')+'View website</a><hr><button class="dang" id="outBtn">'+TS.ic('logout')+'Sign out</button></div></div></header>';
-  var app=d.createElement('div');app.className='app'+(localStorage.getItem('tsa:col')==='1'?' collapsed':'');app.id='app';
-  app.innerHTML=side+'<div class="main">'+top+'<main class="content" id="main" tabindex="-1"></main></div><div class="scrim" id="scrim"></div>';
-  $('#main',app).appendChild(view);B.insertBefore(app,B.firstChild);
-  d.title=(B.getAttribute('data-title')||'Admin')+' | TechSate Admin';
+function shell(){if(!$('#app'))return;var me=TS.me()||{name:'Guest',role:''};
+  var notes=TS.db.col('notifications').all(),app=$('#app');
+  if(localStorage.getItem('tsa:col')==='1')app.classList.add('collapsed');
+  $$('.side a[data-nav]').forEach(function(a){a.insertAdjacentHTML('beforeend',badge(a.dataset.nav));if(a.classList.contains('on'))a.setAttribute('aria-current','page')});
+  $('#sideMe').innerHTML=TS.av(me.name)+'<div><b>'+E(me.name)+'</b><small>'+E(me.role)+'</small></div>';
+  $('#meBtn').innerHTML=TS.av(me.name,'sm');$('#meName').textContent=me.name;$('#meEmail').textContent=me.email||'';
+  if(TS.lang==='ar')$('#langBtn').textContent='EN';
+  if(notes.some(function(n){return!n.read}))$('#bell').insertAdjacentHTML('beforeend','<span class="dot"></span>');
+  $('#notes').innerHTML=notes.map(function(n){return'<a class="ni '+(n.read?'':'un')+'" href="'+n.href+'"><span class="ic">'+TS.ic(n.icon)+'</span><div><b>'+E(n.title)+'</b><p>'+E(n.text)+'</p><small class="soft">'+TS.ago(n.at)+'</small></div></a>'}).join('');
   $('#menuBtn').onclick=function(){app.classList.add('open')};$('#scrim').onclick=function(){app.classList.remove('open')};
   $('#colBtn').onclick=function(){app.classList.toggle('collapsed');localStorage.setItem('tsa:col',app.classList.contains('collapsed')?'1':'0')};
   $('#themeBtn').onclick=function(){TS.setTheme(d.documentElement.dataset.theme==='dark'?'light':'dark')};
@@ -158,13 +150,13 @@ d.addEventListener('keydown',function(e){if((e.ctrlKey||e.metaKey)&&e.key.toLowe
 
 /* ---------- command palette ---------- */
 function palette(){if($('.pal'))return;var items=[];NAV.forEach(function(g){g[1].forEach(function(i){items.push({g:'Pages',t:i[2],h:i[1],i:i[3],s:g[0]})})});
-  TS.db.col('leads').all().forEach(function(x){items.push({g:'Leads',t:x.name+' · '+x.org,h:'leads.html?open='+x.id,i:'target',s:x.stage})});
-  TS.db.col('clients').all().forEach(function(x){items.push({g:'Clients',t:x.name,h:'clients.html?open='+x.id,i:'briefcase',s:x.sector})});
-  TS.db.col('projects').all().forEach(function(x){items.push({g:'Projects',t:x.name,h:'projects.html?open='+x.id,i:'rocket',s:x.status})});
-  TS.db.col('invoices').all().forEach(function(x){items.push({g:'Invoices',t:x.id+' · '+TS.lookup.client(x.client).name,h:'invoices.html?open='+encodeURIComponent(x.id),i:'receipt',s:x.status})});
-  TS.db.col('tickets').all().forEach(function(x){items.push({g:'Tickets',t:x.id+' · '+x.subject,h:'tickets.html?open='+x.id,i:'life',s:x.status})});
-  TS.db.col('users').all().forEach(function(x){items.push({g:'People',t:x.name,h:'team.html?open='+x.id,i:'user',s:x.role})});
-  [['New lead','leads.html?new=1','plus'],['New project','projects.html?new=1','plus'],['New invoice','invoices.html?new=1','plus'],['Write an article','insights.html?new=1','file'],['Toggle dark mode','#theme','moon'],['Sign out','#out','logout']].forEach(function(a){items.push({g:'Actions',t:a[0],h:a[1],i:a[2],s:''})});
+  TS.db.col('leads').all().forEach(function(x){items.push({g:'Leads',t:x.name+' · '+x.org,h:'leads?open='+x.id,i:'target',s:x.stage})});
+  TS.db.col('clients').all().forEach(function(x){items.push({g:'Clients',t:x.name,h:'clients?open='+x.id,i:'briefcase',s:x.sector})});
+  TS.db.col('projects').all().forEach(function(x){items.push({g:'Projects',t:x.name,h:'projects?open='+x.id,i:'rocket',s:x.status})});
+  TS.db.col('invoices').all().forEach(function(x){items.push({g:'Invoices',t:x.id+' · '+TS.lookup.client(x.client).name,h:'invoices?open='+encodeURIComponent(x.id),i:'receipt',s:x.status})});
+  TS.db.col('tickets').all().forEach(function(x){items.push({g:'Tickets',t:x.id+' · '+x.subject,h:'tickets?open='+x.id,i:'life',s:x.status})});
+  TS.db.col('users').all().forEach(function(x){items.push({g:'People',t:x.name,h:'team?open='+x.id,i:'user',s:x.role})});
+  [['New lead','leads?new=1','plus'],['New project','projects?new=1','plus'],['New invoice','invoices?new=1','plus'],['Write an article','insights?new=1','file'],['Toggle dark mode','#theme','moon'],['Sign out','#out','logout']].forEach(function(a){items.push({g:'Actions',t:a[0],h:a[1],i:a[2],s:''})});
   var ov=d.createElement('div');ov.className='ov';ov.innerHTML='<div class="pal" role="combobox" aria-expanded="true"><input id="palIn" placeholder="Search or run a command…" aria-label="Search" autocomplete="off"><div class="res"></div></div>';B.appendChild(ov);var inp=$('#palIn',ov);requestAnimationFrame(function(){ov.classList.add('on');inp.focus()});
   var _x=0,res=$('.res',ov),sel=0,cur=[];
   function draw(){var q=inp.value.trim().toLowerCase();cur=items.filter(function(x){return!q||(x.t+' '+x.s+' '+x.g).toLowerCase().indexOf(q)>-1}).slice(0,q?30:14);if(sel>=cur.length)sel=0;var last='',h='';cur.forEach(function(x,n){if(x.g!==last){h+='<div class="gh">'+x.g+'</div>';last=x.g}h+='<a href="'+x.h+'" data-n="'+n+'" class="'+(n===sel?'on':'')+'">'+TS.ic(x.i)+E(x.t)+'<small>'+E(x.s)+'</small></a>'});res.innerHTML=h||'<div class="empty"><h4>No results</h4><p class="mb0">Try a client name, project or invoice number.</p></div>'}

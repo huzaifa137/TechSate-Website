@@ -283,133 +283,133 @@
                         aria-hidden="true">
                         <use href="#i-phone" />
                     </svg>+256 702 082 209</a></div>
-            <div class="r"><a href="{{ url('faq.html') }}">FAQ</a><a href="https://github.com/huzaifa137" target="_blank"
+            <div class="r"><a href="{{ url('faq') }}">FAQ</a><a href="https://github.com/huzaifa137" target="_blank"
                     rel="noreferrer"><svg class="i " aria-hidden="true">
                         <use href="#i-github" />
-                    </svg>GitHub</a><a href="{{ url('start-project.html') }}"><b>Start a project</b><svg class="i  fl"
+                    </svg>GitHub</a><a href="{{ url('start-project') }}"><b>Start a project</b><svg class="i  fl"
                         aria-hidden="true">
                         <use href="#i-arrow-right" />
                     </svg></a></div>
         </div>
     </div>
     <header class="hdr">
-        <div class="container nav"><a class="brand" href="{{ url('index.html') }}" class="{{ ($nav ?? '') === 'index.html' ? 'active' : '' }}" aria-label="TechSate home"><img
+        <div class="container nav"><a class="brand" href="{{ url('/') }}" class="{{ ($nav ?? '') === '/' ? 'active' : '' }}" aria-label="TechSate home"><img
                     src="{{ url('assets/img/logo-mark.webp') }}" alt="" width="46"
                     height="42"><span><b>Tech<i>Sate</i></b><small>Technologies</small></span></a>
             <ul class="menu">
-                <li><a href="{{ url('index.html') }}">Home</a></li>
-                <li><a href="{{ url('services.html') }}" class="{{ ($nav ?? '') === 'services.html' ? 'active' : '' }}">Services <svg class="i chev" aria-hidden="true">
+                <li><a href="{{ url('/') }}">Home</a></li>
+                <li><a href="{{ url('services') }}" class="{{ ($nav ?? '') === 'services' ? 'active' : '' }}">Services <svg class="i chev" aria-hidden="true">
                             <use href="#i-chev" />
                         </svg></a>
-                    <div class="drop"><a href="{{ url('services/enterprise-systems.html') }}"><span class="ic"><svg class="i "
+                    <div class="drop"><a href="{{ url('services/enterprise-systems') }}"><span class="ic"><svg class="i "
                                     aria-hidden="true">
                                     <use href="#i-layers" />
                                 </svg></span>
                             <div><b>Enterprise & Management Systems</b><span>Workflow, records and reporting platforms
                                     built around how your organisation actually works.</span></div>
-                        </a><a href="{{ url('services/web-platforms.html') }}"><span class="ic"><svg class="i " aria-hidden="true">
+                        </a><a href="{{ url('services/web-platforms') }}"><span class="ic"><svg class="i " aria-hidden="true">
                                     <use href="#i-globe" />
                                 </svg></span>
                             <div><b>Web Platforms & Portals</b><span>Secure portals, e-learning platforms and
                                     public-facing websites that scale.</span></div>
-                        </a><a href="{{ url('services/mobile-apps.html') }}"><span class="ic"><svg class="i " aria-hidden="true">
+                        </a><a href="{{ url('services/mobile-apps') }}"><span class="ic"><svg class="i " aria-hidden="true">
                                     <use href="#i-smartphone" />
                                 </svg></span>
                             <div><b>Mobile & Progressive Apps</b><span>Installable mobile experiences with push
                                     notifications and offline-friendly design.</span></div>
-                        </a><a href="{{ url('services/ui-ux-design.html') }}"><span class="ic"><svg class="i " aria-hidden="true">
+                        </a><a href="{{ url('services/ui-ux-design') }}"><span class="ic"><svg class="i " aria-hidden="true">
                                     <use href="#i-pen" />
                                 </svg></span>
                             <div><b>Product Design (UI/UX)</b><span>Research-led interfaces and design systems that make
                                     complex tasks feel simple.</span></div>
-                        </a><a href="{{ url('services/integrations-api.html') }}"><span class="ic"><svg class="i "
+                        </a><a href="{{ url('services/integrations-api') }}"><span class="ic"><svg class="i "
                                     aria-hidden="true">
                                     <use href="#i-plug" />
                                 </svg></span>
                             <div><b>Integrations & APIs</b><span>Connect payments, messaging, identity and legacy
                                     systems through clean APIs.</span></div>
-                        </a><a href="{{ url('services/cloud-support.html') }}"><span class="ic"><svg class="i " aria-hidden="true">
+                        </a><a href="{{ url('services/cloud-support') }}"><span class="ic"><svg class="i " aria-hidden="true">
                                     <use href="#i-cloud" />
                                 </svg></span>
                             <div><b>Cloud, Hosting & Support</b><span>Deployment, monitoring, backups and long-term
                                     maintenance you can rely on.</span></div>
                         </a></div>
                 </li>
-                <li><a href="{{ url('solutions.html') }}" class="{{ ($nav ?? '') === 'solutions.html' ? 'active' : '' }}">Solutions <svg class="i chev" aria-hidden="true">
+                <li><a href="{{ url('solutions') }}" class="{{ ($nav ?? '') === 'solutions' ? 'active' : '' }}">Solutions <svg class="i chev" aria-hidden="true">
                             <use href="#i-chev" />
                         </svg></a>
-                    <div class="drop narrow"><a href="{{ url('solutions/government.html') }}"><span class="ic"><svg class="i "
+                    <div class="drop narrow"><a href="{{ url('solutions/government') }}"><span class="ic"><svg class="i "
                                     aria-hidden="true">
                                     <use href="#i-landmark" />
                                 </svg></span>
                             <div><b>Government & Public Sector</b></div>
-                        </a><a href="{{ url('solutions/education.html') }}"><span class="ic"><svg class="i " aria-hidden="true">
+                        </a><a href="{{ url('solutions/education') }}"><span class="ic"><svg class="i " aria-hidden="true">
                                     <use href="#i-grad" />
                                 </svg></span>
                             <div><b>Education & Universities</b></div>
-                        </a><a href="{{ url('solutions/finance.html') }}"><span class="ic"><svg class="i " aria-hidden="true">
+                        </a><a href="{{ url('solutions/finance') }}"><span class="ic"><svg class="i " aria-hidden="true">
                                     <use href="#i-wallet" />
                                 </svg></span>
                             <div><b>Banking & Finance</b></div>
-                        </a><a href="{{ url('solutions/ngo.html') }}"><span class="ic"><svg class="i " aria-hidden="true">
+                        </a><a href="{{ url('solutions/ngo') }}"><span class="ic"><svg class="i " aria-hidden="true">
                                     <use href="#i-heart" />
                                 </svg></span>
                             <div><b>NGOs & Development</b></div>
-                        </a><a href="{{ url('solutions/community.html') }}"><span class="ic"><svg class="i " aria-hidden="true">
+                        </a><a href="{{ url('solutions/community') }}"><span class="ic"><svg class="i " aria-hidden="true">
                                     <use href="#i-moon" />
                                 </svg></span>
                             <div><b>Faith & Community Institutions</b></div>
                         </a></div>
                 </li>
-                <li><a href="{{ url('work.html') }}" class="{{ ($nav ?? '') === 'work.html' ? 'active' : '' }}">Work <svg class="i chev" aria-hidden="true">
+                <li><a href="{{ url('work') }}" class="{{ ($nav ?? '') === 'work' ? 'active' : '' }}">Work <svg class="i chev" aria-hidden="true">
                             <use href="#i-chev" />
                         </svg></a>
-                    <div class="drop narrow"><a href="{{ url('work.html') }}"><span class="ic"><svg class="i " aria-hidden="true">
+                    <div class="drop narrow"><a href="{{ url('work') }}"><span class="ic"><svg class="i " aria-hidden="true">
                                     <use href="#i-briefcase" />
                                 </svg></span>
                             <div><b>Case studies</b><span>Platforms we have designed and built</span></div>
-                        </a><a href="{{ url('demos.html') }}"><span class="ic"><svg class="i " aria-hidden="true">
+                        </a><a href="{{ url('demos') }}"><span class="ic"><svg class="i " aria-hidden="true">
                                     <use href="#i-play" />
                                 </svg></span>
                             <div><b>Live demos</b><span>Click through guided platform tours</span></div>
-                        </a><a href="{{ url('insights.html') }}"><span class="ic"><svg class="i " aria-hidden="true">
+                        </a><a href="{{ url('insights') }}"><span class="ic"><svg class="i " aria-hidden="true">
                                     <use href="#i-book" />
                                 </svg></span>
                             <div><b>Insights</b><span>Notes on engineering and product</span></div>
                         </a></div>
                 </li>
-                <li><a href="{{ url('about.html') }}" class="{{ ($nav ?? '') === 'about.html' ? 'active' : '' }}">Company <svg class="i chev" aria-hidden="true">
+                <li><a href="{{ url('about') }}" class="{{ ($nav ?? '') === 'about' ? 'active' : '' }}">Company <svg class="i chev" aria-hidden="true">
                             <use href="#i-chev" />
                         </svg></a>
-                    <div class="drop end"><a href="{{ url('about.html') }}"><span class="ic"><svg class="i " aria-hidden="true">
+                    <div class="drop end"><a href="{{ url('about') }}"><span class="ic"><svg class="i " aria-hidden="true">
                                     <use href="#i-users" />
                                 </svg></span>
                             <div><b>About TechSate</b><span>Who we are and what we stand for</span></div>
-                        </a><a href="{{ url('process.html') }}"><span class="ic"><svg class="i " aria-hidden="true">
+                        </a><a href="{{ url('process') }}"><span class="ic"><svg class="i " aria-hidden="true">
                                     <use href="#i-refresh" />
                                 </svg></span>
                             <div><b>How We Work</b><span>Our delivery approach, step by step</span></div>
-                        </a><a href="{{ url('technology.html') }}"><span class="ic"><svg class="i " aria-hidden="true">
+                        </a><a href="{{ url('technology') }}"><span class="ic"><svg class="i " aria-hidden="true">
                                     <use href="#i-cpu" />
                                 </svg></span>
                             <div><b>Technology</b><span>The stack behind our systems</span></div>
-                        </a><a href="{{ url('security.html') }}"><span class="ic"><svg class="i " aria-hidden="true">
+                        </a><a href="{{ url('security') }}"><span class="ic"><svg class="i " aria-hidden="true">
                                     <use href="#i-shield" />
                                 </svg></span>
                             <div><b>Security & Quality</b><span>How we protect your data</span></div>
-                        </a><a href="{{ url('capability-statement.html') }}"><span class="ic"><svg class="i " aria-hidden="true">
+                        </a><a href="{{ url('capability-statement') }}"><span class="ic"><svg class="i " aria-hidden="true">
                                     <use href="#i-file" />
                                 </svg></span>
                             <div><b>Capability Statement</b><span>Download for tenders & procurement</span></div>
-                        </a><a href="{{ url('careers.html') }}"><span class="ic"><svg class="i " aria-hidden="true">
+                        </a><a href="{{ url('careers') }}"><span class="ic"><svg class="i " aria-hidden="true">
                                     <use href="#i-award" />
                                 </svg></span>
                             <div><b>Careers</b><span>Join the TechSate team</span></div>
-                        </a><a href="{{ url('faq.html') }}"><span class="ic"><svg class="i " aria-hidden="true">
+                        </a><a href="{{ url('faq') }}"><span class="ic"><svg class="i " aria-hidden="true">
                                     <use href="#i-message" />
                                 </svg></span>
                             <div><b>FAQ</b><span>Answers to common questions</span></div>
-                        </a><a href="{{ url('contact.html') }}"><span class="ic"><svg class="i " aria-hidden="true">
+                        </a><a href="{{ url('contact') }}"><span class="ic"><svg class="i " aria-hidden="true">
                                     <use href="#i-mail" />
                                 </svg></span>
                             <div><b>Contact us</b><span>Talk to our team</span></div>
@@ -424,7 +424,7 @@
                     </svg></button><button class="iconbtn" data-lang-toggle aria-label="Switch language"
                     title="English / العربية"><svg class="i" aria-hidden="true">
                         <use href="#i-globe" />
-                    </svg></button><a class="btn btn-primary sm" href="{{ url('start-project.html') }}">Start a project <svg
+                    </svg></button><a class="btn btn-primary sm" href="{{ url('start-project') }}">Start a project <svg
                         class="i  fl" aria-hidden="true">
                         <use href="#i-arrow-up-right" />
                     </svg></a><button class="burger" aria-label="Open menu" aria-expanded="false"><svg class="i "
@@ -435,44 +435,44 @@
     </header>
     <div class="drawer">
         <div class="panel">
-            <div class="top"><a class="brand" href="{{ url('index.html') }}"><img src="{{ url('assets/img/logo-mark.webp') }}" alt="" width="46"
+            <div class="top"><a class="brand" href="{{ url('/') }}"><img src="{{ url('assets/img/logo-mark.webp') }}" alt="" width="46"
                         height="42"><span><b>Tech<i>Sate</i></b><small>Technologies</small></span></a><button
                     class="burger" style="display:grid" data-close aria-label="Close menu"><svg class="i "
                         aria-hidden="true">
                         <use href="#i-x" />
-                    </svg></button></div><a class="pl" href="{{ url('index.html') }}">Home</a>
+                    </svg></button></div><a class="pl" href="{{ url('/') }}">Home</a>
             <details>
                 <summary>Services <svg class="i chev" aria-hidden="true">
                         <use href="#i-chev" />
-                    </svg></summary><a href="{{ url('services/enterprise-systems.html') }}">Enterprise & Management Systems</a><a
-                    href="{{ url('services/web-platforms.html') }}">Web Platforms & Portals</a><a
-                    href="{{ url('services/mobile-apps.html') }}">Mobile & Progressive Apps</a><a
-                    href="{{ url('services/ui-ux-design.html') }}">Product Design (UI/UX)</a><a
-                    href="{{ url('services/integrations-api.html') }}">Integrations & APIs</a><a
-                    href="{{ url('services/cloud-support.html') }}">Cloud, Hosting & Support</a>
+                    </svg></summary><a href="{{ url('services/enterprise-systems') }}">Enterprise & Management Systems</a><a
+                    href="{{ url('services/web-platforms') }}">Web Platforms & Portals</a><a
+                    href="{{ url('services/mobile-apps') }}">Mobile & Progressive Apps</a><a
+                    href="{{ url('services/ui-ux-design') }}">Product Design (UI/UX)</a><a
+                    href="{{ url('services/integrations-api') }}">Integrations & APIs</a><a
+                    href="{{ url('services/cloud-support') }}">Cloud, Hosting & Support</a>
             </details>
             <details>
                 <summary>Solutions <svg class="i chev" aria-hidden="true">
                         <use href="#i-chev" />
-                    </svg></summary><a href="{{ url('solutions/government.html') }}">Government & Public Sector</a><a
-                    href="{{ url('solutions/education.html') }}">Education & Universities</a><a href="{{ url('solutions/finance.html') }}">Banking
-                    & Finance</a><a href="{{ url('solutions/ngo.html') }}">NGOs & Development</a><a
-                    href="{{ url('solutions/community.html') }}">Faith & Community Institutions</a>
+                    </svg></summary><a href="{{ url('solutions/government') }}">Government & Public Sector</a><a
+                    href="{{ url('solutions/education') }}">Education & Universities</a><a href="{{ url('solutions/finance') }}">Banking
+                    & Finance</a><a href="{{ url('solutions/ngo') }}">NGOs & Development</a><a
+                    href="{{ url('solutions/community') }}">Faith & Community Institutions</a>
             </details>
             <details>
                 <summary>Work <svg class="i chev" aria-hidden="true">
                         <use href="#i-chev" />
-                    </svg></summary><a href="{{ url('work.html') }}">Case studies</a>
-                <a href="{{ url('demos.html') }}">Live demos</a><a href="{{ url('insights.html') }}">Insights</a>
+                    </svg></summary><a href="{{ url('work') }}">Case studies</a>
+                <a href="{{ url('demos') }}">Live demos</a><a href="{{ url('insights') }}">Insights</a>
             </details>
             <details>
                 <summary>Company <svg class="i chev" aria-hidden="true">
                         <use href="#i-chev" />
-                    </svg></summary><a href="{{ url('about.html') }}">About</a><a href="{{ url('process.html') }}">How We Work</a><a
-                    href="{{ url('technology.html') }}">Technology</a><a href="{{ url('security.html') }}">Security & Quality</a><a
-                    href="{{ url('capability-statement.html') }}">Capability Statement</a><a href="{{ url('careers.html') }}">Careers</a><a
-                    href="{{ url('faq.html') }}">FAQ</a>
-                <a href="{{ url('contact.html') }}">Contact us</a>
+                    </svg></summary><a href="{{ url('about') }}">About</a><a href="{{ url('process') }}">How We Work</a><a
+                    href="{{ url('technology') }}">Technology</a><a href="{{ url('security') }}">Security & Quality</a><a
+                    href="{{ url('capability-statement') }}">Capability Statement</a><a href="{{ url('careers') }}">Careers</a><a
+                    href="{{ url('faq') }}">FAQ</a>
+                <a href="{{ url('contact') }}">Contact us</a>
             </details>
             <div class="tools"><button class="iconbtn" data-theme-toggle aria-label="Toggle dark mode"
                     title="Dark / light mode"><svg class="i mn" aria-hidden="true">
@@ -482,7 +482,7 @@
                     </svg></button><button class="iconbtn" data-lang-toggle aria-label="Switch language"
                     title="English / العربية"><svg class="i" aria-hidden="true">
                         <use href="#i-globe" />
-                    </svg></button></div><a class="btn btn-primary" href="{{ url('start-project.html') }}">Start a project <svg
+                    </svg></button></div><a class="btn btn-primary" href="{{ url('start-project') }}">Start a project <svg
                     class="i  fl" aria-hidden="true">
                     <use href="#i-arrow-up-right" />
                 </svg></a>

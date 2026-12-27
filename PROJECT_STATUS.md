@@ -12,7 +12,7 @@ Rules: keep the design and URLs as they are; one `.patch` per step or two; updat
 
 - [x] 1. Laravel skeleton; assets, admin and API moved under `public/`
 - [x] 2. Public site as Blade: `layouts/site`, `partials/header`, `partials/footer`, one view per page in `views/pages`
-- [ ] 3. Admin layout in Blade (sidebar, top bar, partials) and admin pages as views
+- [x] 3. Admin in Blade (`admin/layouts`, `admin/partials`, `admin/pages`); clean URLs everywhere, `.html` redirects. Assets in `public/admin-assets`
 - [ ] 4. Database (MySQL), `users` table, seeders for demo logins
 - [ ] 5. Real sign-in, sign-out, `auth` middleware on `/admin`
 - [ ] 6. Roles and permissions
@@ -26,11 +26,11 @@ Rules: keep the design and URLs as they are; one `.patch` per step or two; updat
     copy .env.example .env
     php artisan key:generate
     php artisan serve
-Open http://127.0.0.1:8000 (admin: /admin/login.html, still the demo sign-in).
+Open http://127.0.0.1:8000 (admin: /admin/login, still the demo sign-in).
 
 ## Notes
-- `admin/content.html` downloads edited static pages; the public pages are Blade now, so its downloads
-  no longer apply. Step 8 replaces it.
+- The static Site content page was removed (it edited `.html` files). Step 8 rebuilds it on the database.
+- Admin menu: edit `resources/views/admin/partials/sidebar.blade.php`.
 - `/admin` is still open demo access until step 5. Do not deploy publicly before then.
 - Point the web server at `public/`, never the project root.
 - PHP 8.2 and Laravel 12 are near the end of security support. Move to PHP 8.3+ and Laravel 13 before launch.

@@ -1,23 +1,11 @@
-<!doctype html>
-<html lang="en" class="nojs">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Sign in | TechSate Admin</title>
-<meta name="robots" content="noindex,nofollow">
-<meta name="theme-color" content="#071836">
-<link rel="icon" type="image/png" href="../assets/img/favicon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/admin.css">
-<script>try{var t=localStorage.getItem('ts-theme')||localStorage.getItem('tsa:theme');document.documentElement.dataset.theme=t==='dark'?'dark':'';if(localStorage.getItem('ts-lang')==='ar'){document.documentElement.lang='ar';document.documentElement.dir='rtl'}}catch(e){}</script>
-</head>
-<body data-page="login" data-title="Sign in">
+@extends('admin.layouts.guest', ['page' => 'login', 'title' => 'Sign in'])
+
+@section('content')
+@verbatim
 <div id="view">
 <div class="auth">
  <section class="art">
-  <a href="../index.html" class="row" style="gap:12px;color:#fff"><img src="../assets/img/logo-mark-white.png" alt="" width="44" height="40" style="object-fit:contain"><span><b style="font:800 1.35rem var(--f1);letter-spacing:-.04em;display:block;line-height:1">Tech<span style="color:var(--cyan)">Sate</span></b><small style="font:600 .58rem var(--f2);letter-spacing:.2em;color:#8ea3d0">ADMIN CONSOLE</small></span></a>
+  <a href="../" class="row" style="gap:12px;color:#fff"><img src="../assets/img/logo-mark-white.png" alt="" width="44" height="40" style="object-fit:contain"><span><b style="font:800 1.35rem var(--f1);letter-spacing:-.04em;display:block;line-height:1">Tech<span style="color:var(--cyan)">Sate</span></b><small style="font:600 .58rem var(--f2);letter-spacing:.2em;color:#8ea3d0">ADMIN CONSOLE</small></span></a>
   <div>
    <h1>Run every project, client and page from one place.</h1>
    <p>Leads, delivery, billing, support and your website content, built for the way TechSate works with institutions.</p>
@@ -46,19 +34,20 @@
     <button class="btn btn-primary" style="width:100%;height:46px" id="go">Sign in</button>
    </form>
    <div class="callout" style="margin-top:22px" id="demo"><svg class="i" aria-hidden="true"><use href="#i-key"/></svg><p><b>Demo mode.</b> Enter any email and password to continue. Data is stored in this browser only.</p></div>
-   <p class="xs soft" style="margin-top:22px;text-align:center"><a href="../index.html">Back to techsate.com</a></p>
+   <p class="xs soft" style="margin-top:22px;text-align:center"><a href="../">Back to techsate.com</a></p>
   </div>
  </section>
 </div>
 </div>
+@endverbatim
+@endsection
 
-<script src="assets/js/data.js"></script>
-<script src="assets/js/sprite.js"></script>
-<script src="assets/js/admin.js"></script>
+@section('scripts')
+@verbatim
 <script>
 (function(){
  var $=TS.$;
- if(TS.session()){location.replace('index.html');return}
+ if(TS.session()){location.replace('dashboard');return}
  var f=$('#lf'),err=$('#err');
  function show(m){$('#errT').textContent=m;err.classList.remove('hide')}
  $('#th').onclick=function(){TS.setTheme(document.documentElement.dataset.theme==='dark'?'light':'dark')};
@@ -69,9 +58,9 @@
  f.onsubmit=function(e){e.preventDefault();err.classList.add('hide');var em=$('#em').value,pw=$('#pw').value;
   if(!em||!pw){show('Enter your email and password.');return}
   var b=$('#go');b.disabled=true;b.textContent='Signing in…';
-  setTimeout(function(){var r=TS.login(em,pw,$('#rm').checked);if(r.ok){location.href='index.html'}else{b.disabled=false;b.textContent='Sign in';show(r.msg)}},500)};
+  setTimeout(function(){var r=TS.login(em,pw,$('#rm').checked);if(r.ok){location.href='dashboard'}else{b.disabled=false;b.textContent='Sign in';show(r.msg)}},500)};
  
 })();
 </script>
-</body>
-</html>
+@endverbatim
+@endsection

@@ -1,21 +1,9 @@
-<!doctype html>
-<html lang="en" class="nojs">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Insights | TechSate Admin</title>
-<meta name="robots" content="noindex,nofollow">
-<meta name="theme-color" content="#071836">
-<link rel="icon" type="image/png" href="../assets/img/favicon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/admin.css">
-<script>try{var t=localStorage.getItem('ts-theme')||localStorage.getItem('tsa:theme');document.documentElement.dataset.theme=t==='dark'?'dark':'';if(localStorage.getItem('ts-lang')==='ar'){document.documentElement.lang='ar';document.documentElement.dir='rtl'}}catch(e){}</script>
-</head>
-<body data-page="insights" data-title="Insights">
+@extends('admin.layouts.app', ['page' => 'insights', 'title' => 'Insights'])
+
+@section('content')
+@verbatim
 <div id="view">
-<div class="ph"><div><div class="crumbs"><a href="index.html">Admin</a><span>/</span><span>Website content</span></div><h1>Insights</h1><p>Write, schedule and publish the articles on the Insights page.</p></div><div class="acts"><a class="btn" href="../insights.html" target="_blank" rel="noopener"><svg class="i"><use href="#i-external"/></svg>View Insights</a><button class="btn btn-primary" id="newBtn"><svg class="i"><use href="#i-plus"/></svg>Write article</button></div></div>
+<div class="ph"><div><div class="crumbs"><a href="dashboard">Admin</a><span>/</span><span>Website content</span></div><h1>Insights</h1><p>Write, schedule and publish the articles on the Insights page.</p></div><div class="acts"><a class="btn" href="../insights" target="_blank" rel="noopener"><svg class="i"><use href="#i-external"/></svg>View Insights</a><button class="btn btn-primary" id="newBtn"><svg class="i"><use href="#i-plus"/></svg>Write article</button></div></div>
 <div class="grid c4" id="kpis" style="margin-bottom:18px"></div>
 <div class="card">
  <div class="tabs" id="tabs" style="padding:0 16px;margin:0"></div>
@@ -23,10 +11,11 @@
  <div id="tbl"></div>
 </div>
 </div>
+@endverbatim
+@endsection
 
-<script src="assets/js/data.js"></script>
-<script src="assets/js/sprite.js"></script>
-<script src="assets/js/admin.js"></script>
+@section('scripts')
+@verbatim
 <script>
 (function(){
  var C=TS.db.col('articles'),$=TS.$,tab='all',tb;
@@ -36,12 +25,12 @@
  function tabs(){var a=C.all();$('#tabs').innerHTML=['all','Published','Scheduled','Draft'].map(function(t){var n=t==='all'?a.length:a.filter(function(x){return x.status===t}).length;return'<button class="'+(tab===t?'on':'')+'" data-t="'+t+'">'+(t==='all'?'All':t)+' <span class="n">'+n+'</span></button>'}).join('')}
  $('#tabs').onclick=function(e){var b=e.target.closest('[data-t]');if(b){tab=b.dataset.t;tabs();tb.render()}};
  tb=TS.table($('#tbl'),{q:$('#q'),filters:[{el:$('#fC'),k:'category'}],search:['title',function(a){return a.tags.join(' ')}],rows:function(){return C.all().filter(function(a){return tab==='all'||a.status===tab})},sort:'date',dir:-1,onRow:function(id){edit(id)},empty:{title:'No articles here',text:'Write your first article to build authority.'},cols:[
-  {k:'title',label:'Article',render:function(a){return'<div class="ent"><div><b style="white-space:normal">'+TS.esc(a.title)+'</b><small>/insights/'+TS.esc(a.slug)+'.html</small></div></div>'}},{k:'category',label:'Category',render:function(a){return'<span class="pill n nd">'+TS.esc(a.category)+'</span>'}},
+  {k:'title',label:'Article',render:function(a){return'<div class="ent"><div><b style="white-space:normal">'+TS.esc(a.title)+'</b><small>/insights/'+TS.esc(a.slug)+'</small></div></div>'}},{k:'category',label:'Category',render:function(a){return'<span class="pill n nd">'+TS.esc(a.category)+'</span>'}},
   {k:'author',label:'Author',val:function(a){return TS.lookup.user(a.author).name},render:function(a){var u=TS.lookup.user(a.author);return'<span class="row gap8">'+TS.av(u.name,'sm')+'<span class="sm">'+TS.esc(u.name.split(' ')[0])+'</span></span>'}},
   {k:'status',label:'Status',render:function(a){return TS.pill(a.status)}},{k:'date',label:'Date',render:function(a){return TS.date(a.date)}},{k:'views',label:'Reads',cls:'right mono',render:function(a){return TS.num(a.views)}}]});
  function refresh(){kpis();tabs();tb.render()}
  function edit(id){var a=id?C.get(id):{status:'Draft',category:'Engineering',author:(TS.me()||{}).id,date:new Date().toISOString().slice(0,10),read:5,tags:[],excerpt:'',body:''};
-  var m=TS.modal({drawer:1,size:'lg',title:id?'Edit article':'Write article',body:'<div class="field"><label for="at">Title</label><input class="in" id="at" value="'+TS.esc(a.title||'')+'" placeholder="A clear, specific headline"></div><div class="field"><label for="as">URL slug</label><input class="in" id="as" value="'+TS.esc(a.slug||'')+'"><span class="hint">Public address: /insights/<span id="sp">'+TS.esc(a.slug||'')+'</span>.html</span></div>'+
+  var m=TS.modal({drawer:1,size:'lg',title:id?'Edit article':'Write article',body:'<div class="field"><label for="at">Title</label><input class="in" id="at" value="'+TS.esc(a.title||'')+'" placeholder="A clear, specific headline"></div><div class="field"><label for="as">URL slug</label><input class="in" id="as" value="'+TS.esc(a.slug||'')+'"><span class="hint">Public address: /insights/<span id="sp">'+TS.esc(a.slug||'')+'</span></span></div>'+
   '<div class="frow"><div class="field"><label for="ac">Category</label><select class="in" id="ac">'+['Engineering','Strategy','Case notes','Company'].map(function(x){return'<option'+(x===a.category?' selected':'')+'>'+x+'</option>'}).join('')+'</select></div><div class="field"><label for="aa">Author</label><select class="in" id="aa">'+authors.map(function(u){return'<option value="'+u.id+'"'+(u.id===a.author?' selected':'')+'>'+TS.esc(u.name)+'</option>'}).join('')+'</select></div><div class="field"><label for="ast">Status</label><select class="in" id="ast">'+['Draft','Scheduled','Published'].map(function(x){return'<option'+(x===a.status?' selected':'')+'>'+x+'</option>'}).join('')+'</select></div><div class="field"><label for="ad">Publish date</label><input class="in" id="ad" type="date" value="'+a.date+'"></div></div>'+
   '<div class="field"><label for="ax">Excerpt <span class="soft" id="exc" style="font-weight:500"></span></label><textarea class="in" id="ax" style="min-height:70px" placeholder="Shown on the Insights page and in search results">'+TS.esc(a.excerpt||'')+'</textarea></div><div class="field"><label>Body</label><div class="editor"><div class="et" role="toolbar" aria-label="Formatting"><button data-c="bold" title="Bold"><b>B</b></button><button data-c="italic" title="Italic"><i>I</i></button><button data-c="formatBlock:h2" title="Heading">H2</button><button data-c="formatBlock:h3" title="Subheading">H3</button><button data-c="insertUnorderedList" title="Bulleted list">'+TS.ic('list')+'</button><button data-c="formatBlock:blockquote" title="Quote">”</button><button data-c="createLink" title="Link">'+TS.ic('link')+'</button></div><div class="ed" id="ab" contenteditable="true" role="textbox" aria-multiline="true">'+(a.body||'<p>Start writing…</p>')+'</div></div></div><div class="field"><label for="atg">Tags (comma separated)</label><input class="in" id="atg" value="'+TS.esc((a.tags||[]).join(', '))+'"></div>'+
   '<div class="card" style="padding:16px;background:var(--surface2)"><p class="xs soft mb0">SEARCH PREVIEW</p><div style="color:#1a0dab;font:500 1rem var(--f2)" id="sg1">'+TS.esc(a.title||'Article title')+' | TechSate Insights</div><div style="color:#0b7a43;font-size:.78rem">techsate.com › insights › <span id="sg2">'+TS.esc(a.slug||'')+'</span></div><div class="sm" id="sg3" style="color:var(--muted)">'+TS.esc(a.excerpt||'')+'</div></div>',
@@ -52,5 +41,5 @@
  $('#newBtn').onclick=function(){edit()};refresh();if(TS.param('new'))edit();if(TS.param('open'))edit(TS.param('open'));
 })();
 </script>
-</body>
-</html>
+@endverbatim
+@endsection

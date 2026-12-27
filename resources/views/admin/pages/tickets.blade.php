@@ -1,21 +1,9 @@
-<!doctype html>
-<html lang="en" class="nojs">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Support tickets | TechSate Admin</title>
-<meta name="robots" content="noindex,nofollow">
-<meta name="theme-color" content="#071836">
-<link rel="icon" type="image/png" href="../assets/img/favicon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/admin.css">
-<script>try{var t=localStorage.getItem('ts-theme')||localStorage.getItem('tsa:theme');document.documentElement.dataset.theme=t==='dark'?'dark':'';if(localStorage.getItem('ts-lang')==='ar'){document.documentElement.lang='ar';document.documentElement.dir='rtl'}}catch(e){}</script>
-</head>
-<body data-page="tickets" data-title="Support tickets">
+@extends('admin.layouts.app', ['page' => 'tickets', 'title' => 'Support tickets'])
+
+@section('content')
+@verbatim
 <div id="view">
-<div class="ph"><div><div class="crumbs"><a href="index.html">Admin</a><span>/</span><span>Support</span></div><h1>Support tickets</h1><p>Client issues and change requests for live systems, with response targets.</p></div><div class="acts"><button class="btn btn-primary" id="newBtn"><svg class="i"><use href="#i-plus"/></svg>New ticket</button></div></div>
+<div class="ph"><div><div class="crumbs"><a href="dashboard">Admin</a><span>/</span><span>Support</span></div><h1>Support tickets</h1><p>Client issues and change requests for live systems, with response targets.</p></div><div class="acts"><button class="btn btn-primary" id="newBtn"><svg class="i"><use href="#i-plus"/></svg>New ticket</button></div></div>
 <div class="grid c4" id="kpis" style="margin-bottom:18px"></div>
 <div class="card">
  <div class="tabs" id="tabs" style="padding:0 16px;margin:0"></div>
@@ -23,10 +11,11 @@
  <div id="tbl"></div>
 </div>
 </div>
+@endverbatim
+@endsection
 
-<script src="assets/js/data.js"></script>
-<script src="assets/js/sprite.js"></script>
-<script src="assets/js/admin.js"></script>
+@section('scripts')
+@verbatim
 <script>
 (function(){
  var C=TS.db.col('tickets'),$=TS.$,tab='active',tb,US=TS.db.col('users').all().filter(function(u){return u.status==='Active'});
@@ -53,5 +42,5 @@
  $('#newBtn').onclick=create;refresh();if(TS.param('new'))create();if(TS.param('open'))openT(TS.param('open'));
 })();
 </script>
-</body>
-</html>
+@endverbatim
+@endsection

@@ -1,29 +1,18 @@
-<!doctype html>
-<html lang="en" class="nojs">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Users & roles | TechSate Admin</title>
-<meta name="robots" content="noindex,nofollow">
-<meta name="theme-color" content="#071836">
-<link rel="icon" type="image/png" href="../assets/img/favicon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/admin.css">
-<script>try{var t=localStorage.getItem('ts-theme')||localStorage.getItem('tsa:theme');document.documentElement.dataset.theme=t==='dark'?'dark':'';if(localStorage.getItem('ts-lang')==='ar'){document.documentElement.lang='ar';document.documentElement.dir='rtl'}}catch(e){}</script>
-</head>
-<body data-page="roles" data-title="Users & roles">
+@extends('admin.layouts.app', ['page' => 'roles', 'title' => 'Users & roles'])
+
+@section('content')
+@verbatim
 <div id="view">
-<div class="ph"><div><div class="crumbs"><a href="index.html">Admin</a><span>/</span><span>Organisation</span></div><h1>Users & roles</h1><p>Who can sign in, and what each role is allowed to do.</p></div><div class="acts"><button class="btn" id="saveP"><svg class="i"><use href="#i-check"/></svg>Save permissions</button></div></div>
+<div class="ph"><div><div class="crumbs"><a href="dashboard">Admin</a><span>/</span><span>Organisation</span></div><h1>Users & roles</h1><p>Who can sign in, and what each role is allowed to do.</p></div><div class="acts"><button class="btn" id="saveP"><svg class="i"><use href="#i-check"/></svg>Save permissions</button></div></div>
 <div class="callout" style="margin-bottom:18px"><svg class="i"><use href="#i-shield"/></svg><p>This matrix is the single source of truth for access. In the backend phase the same table drives Laravel policies, so the server enforces it, not just the interface.</p></div>
 <div class="card" style="margin-bottom:18px"><div class="card-h"><div><h3>Accounts</h3><p>Change a role or status inline</p></div></div><div class="card-b flush mt16" id="tbl"></div></div>
 <div class="card"><div class="card-h"><div><h3>Permission matrix</h3><p>Tick what each role can manage. Super Admin always has full access.</p></div></div><div class="card-b flush mt16 tw" id="mx"></div></div>
 </div>
+@endverbatim
+@endsection
 
-<script src="assets/js/data.js"></script>
-<script src="assets/js/sprite.js"></script>
-<script src="assets/js/admin.js"></script>
+@section('scripts')
+@verbatim
 <script>
 (function(){
  var C=TS.db.col('users'),$=TS.$,ROLES=['Super Admin','Admin','Project Manager','Developer','Designer','Support','Finance','Content Editor'];
@@ -40,5 +29,5 @@
  mx();
 })();
 </script>
-</body>
-</html>
+@endverbatim
+@endsection

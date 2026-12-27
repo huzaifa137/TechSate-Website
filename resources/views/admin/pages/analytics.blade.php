@@ -1,21 +1,9 @@
-<!doctype html>
-<html lang="en" class="nojs">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Analytics | TechSate Admin</title>
-<meta name="robots" content="noindex,nofollow">
-<meta name="theme-color" content="#071836">
-<link rel="icon" type="image/png" href="../assets/img/favicon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/admin.css">
-<script>try{var t=localStorage.getItem('ts-theme')||localStorage.getItem('tsa:theme');document.documentElement.dataset.theme=t==='dark'?'dark':'';if(localStorage.getItem('ts-lang')==='ar'){document.documentElement.lang='ar';document.documentElement.dir='rtl'}}catch(e){}</script>
-</head>
-<body data-page="analytics" data-title="Analytics">
+@extends('admin.layouts.app', ['page' => 'analytics', 'title' => 'Analytics'])
+
+@section('content')
+@verbatim
 <div id="view">
-<div class="ph"><div><div class="crumbs"><a href="index.html">Admin</a><span>/</span><span>Analytics</span></div><h1>Analytics</h1><p>How the website turns visitors into enquiries, and which content earns its keep.</p></div><div class="acts"><div class="seg" id="rng"><button data-r="3">3 months</button><button data-r="6">6 months</button><button class="on" data-r="12">12 months</button></div><button class="btn" id="exp"><svg class="i"><use href="#i-download"/></svg>Export</button></div></div>
+<div class="ph"><div><div class="crumbs"><a href="dashboard">Admin</a><span>/</span><span>Analytics</span></div><h1>Analytics</h1><p>How the website turns visitors into enquiries, and which content earns its keep.</p></div><div class="acts"><div class="seg" id="rng"><button data-r="3">3 months</button><button data-r="6">6 months</button><button class="on" data-r="12">12 months</button></div><button class="btn" id="exp"><svg class="i"><use href="#i-download"/></svg>Export</button></div></div>
 <div class="grid c4" id="kpis" style="margin-bottom:18px"></div>
 <div class="grid c-8-4">
  <div class="card"><div class="card-h"><div><h3>Visitors</h3><p>Unique visitors per month</p></div></div><div class="card-b" id="visChart"></div></div>
@@ -32,10 +20,11 @@
 </div>
 <p class="xs soft mt16">Figures are sample data. Connect Plausible, Google Analytics or your own server logs in the backend phase.</p>
 </div>
+@endverbatim
+@endsection
 
-<script src="assets/js/data.js"></script>
-<script src="assets/js/sprite.js"></script>
-<script src="assets/js/admin.js"></script>
+@section('scripts')
+@verbatim
 <script>
 (function(){
  var S=TS.series,$=TS.$,n=12;
@@ -45,7 +34,7 @@
   TS.chart.area($('#visChart'),{labels:lab,label:'Visitors',series:[{name:'Visitors',data:v,color:'#2458d6'}],fmt:function(x){return x>=1000?(x/1000).toFixed(1)+'k':Math.round(x)}});
   TS.chart.bars($('#enqChart'),{labels:lab,label:'Enquiries and revenue',series:[{name:'Enquiries',data:e,color:'#5b5ff0'},{name:'Revenue ÷4',data:r.map(function(x){return Math.round(x/4)}),color:'#19b6ea'}],fmt:function(x){return Math.round(x)}})}
  var fn=[['Website visitors',4710,'#2458d6'],['Viewed a case study',1840,'#3b7bf2'],['Opened the project wizard',412,'#5b5ff0'],['Submitted a brief',31,'#12b886']];
- $('#funnel').innerHTML=fn.map(function(f,i){return'<div style="margin-bottom:14px"><div class="row between sm" style="margin-bottom:6px"><b>'+f[0]+'</b><span class="mono">'+TS.num(f[1])+(i?' <span class="soft xs">'+Math.round(f[1]/fn[i-1][1]*100)+'%</span>':'')+'</span></div><div class="prog" style="height:12px"><i style="--w:'+Math.max(3,Math.round(f[1]/fn[0][1]*100))+'%;background:'+f[2]+'"></i></div></div>'}).join('')+'<div class="callout"><svg class="i"><use href="#i-zap"/></svg><p>Most visitors drop between case study and wizard. Test a stronger call to action on <b>/work.html</b>.</p></div>';
+ $('#funnel').innerHTML=fn.map(function(f,i){return'<div style="margin-bottom:14px"><div class="row between sm" style="margin-bottom:6px"><b>'+f[0]+'</b><span class="mono">'+TS.num(f[1])+(i?' <span class="soft xs">'+Math.round(f[1]/fn[i-1][1]*100)+'%</span>':'')+'</span></div><div class="prog" style="height:12px"><i style="--w:'+Math.max(3,Math.round(f[1]/fn[0][1]*100))+'%;background:'+f[2]+'"></i></div></div>'}).join('')+'<div class="callout"><svg class="i"><use href="#i-zap"/></svg><p>Most visitors drop between case study and wizard. Test a stronger call to action on <b>/work</b>.</p></div>';
  $('#pages').innerHTML='<table class="t"><thead><tr><th>Page</th><th class="right">Views</th><th class="right">Avg. time</th></tr></thead><tbody>'+S.topPages.map(function(p){return'<tr><td><span class="sm" style="word-break:break-all">'+p[0]+'</span></td><td class="right mono">'+TS.num(p[1])+'</td><td class="right mono">'+p[2]+'</td></tr>'}).join('')+'</tbody></table>';
  var cols=['#2458d6','#19b6ea','#5b5ff0','#12b886','#f5a524'];TS.chart.donut($('#srcDonut'),{data:S.traffic.map(function(t,i){return[t[0],t[1],cols[i]]}),center:'46%',sub:'organic',label:'Traffic sources'});$('#srcLeg').innerHTML=S.traffic.map(function(t,i){return'<span><i style="background:'+cols[i]+'"></i>'+t[0]+'</span>'}).join('');
  bars('#dev',S.devices,'var(--g2)');bars('#cty',S.countries,'var(--g1)');
@@ -54,5 +43,5 @@
  draw();
 })();
 </script>
-</body>
-</html>
+@endverbatim
+@endsection

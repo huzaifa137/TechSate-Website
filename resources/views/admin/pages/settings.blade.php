@@ -1,30 +1,19 @@
-<!doctype html>
-<html lang="en" class="nojs">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Settings | TechSate Admin</title>
-<meta name="robots" content="noindex,nofollow">
-<meta name="theme-color" content="#071836">
-<link rel="icon" type="image/png" href="../assets/img/favicon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/admin.css">
-<script>try{var t=localStorage.getItem('ts-theme')||localStorage.getItem('tsa:theme');document.documentElement.dataset.theme=t==='dark'?'dark':'';if(localStorage.getItem('ts-lang')==='ar'){document.documentElement.lang='ar';document.documentElement.dir='rtl'}}catch(e){}</script>
-</head>
-<body data-page="settings" data-title="Settings">
+@extends('admin.layouts.app', ['page' => 'settings', 'title' => 'Settings'])
+
+@section('content')
+@verbatim
 <div id="view">
-<div class="ph"><div><div class="crumbs"><a href="index.html">Admin</a><span>/</span><span>Organisation</span></div><h1>Settings</h1><p>Your profile, company details, security and integrations.</p></div><div class="acts"></div></div>
+<div class="ph"><div><div class="crumbs"><a href="dashboard">Admin</a><span>/</span><span>Organisation</span></div><h1>Settings</h1><p>Your profile, company details, security and integrations.</p></div><div class="acts"></div></div>
 <div class="grid c-3-9">
  <nav class="card" style="padding:10px;align-self:start;position:sticky;top:90px" id="snav" aria-label="Settings sections"></nav>
  <div id="pane"></div>
 </div>
 </div>
+@endverbatim
+@endsection
 
-<script src="assets/js/data.js"></script>
-<script src="assets/js/sprite.js"></script>
-<script src="assets/js/admin.js"></script>
+@section('scripts')
+@verbatim
 <script>
 (function(){
  var $=TS.$,me=TS.me(),S;try{S=JSON.parse(localStorage.getItem('tsa:settings'))}catch(e){}
@@ -52,5 +41,5 @@
  go((location.hash||'#profile').slice(1).replace(/[^a-z]/g,'')||'profile');if(!V[(location.hash||'#profile').slice(1)])go('profile');
 })();
 </script>
-</body>
-</html>
+@endverbatim
+@endsection

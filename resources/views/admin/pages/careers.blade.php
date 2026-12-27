@@ -1,30 +1,19 @@
-<!doctype html>
-<html lang="en" class="nojs">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Careers | TechSate Admin</title>
-<meta name="robots" content="noindex,nofollow">
-<meta name="theme-color" content="#071836">
-<link rel="icon" type="image/png" href="../assets/img/favicon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/admin.css">
-<script>try{var t=localStorage.getItem('ts-theme')||localStorage.getItem('tsa:theme');document.documentElement.dataset.theme=t==='dark'?'dark':'';if(localStorage.getItem('ts-lang')==='ar'){document.documentElement.lang='ar';document.documentElement.dir='rtl'}}catch(e){}</script>
-</head>
-<body data-page="careers" data-title="Careers">
+@extends('admin.layouts.app', ['page' => 'careers', 'title' => 'Careers'])
+
+@section('content')
+@verbatim
 <div id="view">
-<div class="ph"><div><div class="crumbs"><a href="index.html">Admin</a><span>/</span><span>Website content</span></div><h1>Careers</h1><p>Open roles and the people applying for them.</p></div><div class="acts"><button class="btn btn-primary" id="newBtn"><svg class="i"><use href="#i-plus"/></svg>Post a role</button></div></div>
+<div class="ph"><div><div class="crumbs"><a href="dashboard">Admin</a><span>/</span><span>Website content</span></div><h1>Careers</h1><p>Open roles and the people applying for them.</p></div><div class="acts"><button class="btn btn-primary" id="newBtn"><svg class="i"><use href="#i-plus"/></svg>Post a role</button></div></div>
 <div class="grid c4" id="kpis" style="margin-bottom:18px"></div>
 <div class="tabs" id="tabs"><button class="on" data-t="board">Hiring pipeline</button><button data-t="jobs">Open roles</button></div>
 <div id="pBoard"><div class="row wrap" style="margin-bottom:14px"><select class="in" id="fJ" style="width:auto" aria-label="Role"><option value="all">All roles</option></select></div><div class="kan" id="board"></div></div>
 <div id="pJobs" class="card hide"><div id="jt"></div></div>
 </div>
+@endverbatim
+@endsection
 
-<script src="assets/js/data.js"></script>
-<script src="assets/js/sprite.js"></script>
-<script src="assets/js/admin.js"></script>
+@section('scripts')
+@verbatim
 <script>
 (function(){
  var J=TS.db.col('jobs'),A=TS.db.col('applicants'),$=TS.$,STG=['Applied','Screening','Interview','Offer','Rejected'];
@@ -41,5 +30,5 @@
  $('#newBtn').onclick=function(){editJ()};kpis();board();
 })();
 </script>
-</body>
-</html>
+@endverbatim
+@endsection

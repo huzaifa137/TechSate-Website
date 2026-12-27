@@ -1,21 +1,9 @@
-<!doctype html>
-<html lang="en" class="nojs">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Clients | TechSate Admin</title>
-<meta name="robots" content="noindex,nofollow">
-<meta name="theme-color" content="#071836">
-<link rel="icon" type="image/png" href="../assets/img/favicon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/admin.css">
-<script>try{var t=localStorage.getItem('ts-theme')||localStorage.getItem('tsa:theme');document.documentElement.dataset.theme=t==='dark'?'dark':'';if(localStorage.getItem('ts-lang')==='ar'){document.documentElement.lang='ar';document.documentElement.dir='rtl'}}catch(e){}</script>
-</head>
-<body data-page="clients" data-title="Clients">
+@extends('admin.layouts.app', ['page' => 'clients', 'title' => 'Clients'])
+
+@section('content')
+@verbatim
 <div id="view">
-<div class="ph"><div><div class="crumbs"><a href="index.html">Admin</a><span>/</span><span>Clients</span></div><h1>Clients</h1><p>Institutions you build and support, with their projects, billing and relationship health in one place.</p></div><div class="acts"><button class="btn" id="exp"><svg class="i"><use href="#i-download"/></svg>Export</button><button class="btn btn-primary" id="newBtn"><svg class="i"><use href="#i-plus"/></svg>Add client</button></div></div>
+<div class="ph"><div><div class="crumbs"><a href="dashboard">Admin</a><span>/</span><span>Clients</span></div><h1>Clients</h1><p>Institutions you build and support, with their projects, billing and relationship health in one place.</p></div><div class="acts"><button class="btn" id="exp"><svg class="i"><use href="#i-download"/></svg>Export</button><button class="btn btn-primary" id="newBtn"><svg class="i"><use href="#i-plus"/></svg>Add client</button></div></div>
 <div class="grid c4" id="kpis" style="margin-bottom:18px"></div>
 <div class="row wrap" style="margin-bottom:18px">
  <div class="ig grow" style="max-width:340px"><svg class="i"><use href="#i-search"/></svg><input class="in" id="q" placeholder="Search clients" aria-label="Search clients"></div>
@@ -24,10 +12,11 @@
 </div>
 <div class="grid c3" id="grid"></div>
 </div>
+@endverbatim
+@endsection
 
-<script src="assets/js/data.js"></script>
-<script src="assets/js/sprite.js"></script>
-<script src="assets/js/admin.js"></script>
+@section('scripts')
+@verbatim
 <script>
 (function(){
  var C=TS.db.col('clients'),$=TS.$;
@@ -40,10 +29,10 @@
  ['#q','#fSec','#fSt'].forEach(function(s){$(s).addEventListener(s==='#q'?'input':'change',draw)});
  function openC(id){var c=C.get(id);if(!c)return;var P=TS.db.col('projects').all().filter(function(p){return p.client===id}),I=TS.db.col('invoices').all().filter(function(i){return i.client===id}),T=TS.db.col('tickets').all().filter(function(t){return t.client===id});
   TS.modal({drawer:1,size:'lg',title:c.name,sub:c.sector+' · '+c.city,body:'<div class="row wrap gap8" style="margin-bottom:18px">'+TS.pill(c.status)+'<span class="chip">'+TS.ic('heart')+'Health '+c.health+'%</span><span class="chip">'+TS.ic('dollar')+TS.money(c.revenue)+' lifetime</span></div>'+
-  '<dl class="kv"><dt>Contact</dt><dd>'+TS.esc(c.contact)+'</dd><dt>Email</dt><dd><a href="mailto:'+TS.esc(c.email)+'">'+TS.esc(c.email)+'</a></dd><dt>Phone</dt><dd>'+TS.esc(c.phone||'—')+'</dd><dt>Client since</dt><dd>'+TS.date(c.since)+'</dd>'+(c.slug?'<dt>Case study</dt><dd><a href="../work/'+c.slug+'.html" target="_blank" rel="noopener">View on website '+TS.ic('external')+'</a></dd>':'')+'</dl>'+
-  '<h3 class="mt24" style="margin-bottom:10px">Projects ('+P.length+')</h3>'+(P.map(function(p){return'<a class="row card" style="padding:12px 14px;margin-bottom:8px;color:inherit" href="projects.html?open='+p.id+'"><div class="grow ent"><div><b>'+TS.esc(p.name)+'</b><small>'+p.phase+' · due '+TS.date(p.due)+'</small></div></div>'+TS.pill(p.status)+'</a>'}).join('')||'<p class="sm">No projects yet.</p>')+
-  '<h3 class="mt24" style="margin-bottom:10px">Invoices ('+I.length+')</h3>'+(I.map(function(i){return'<a class="row card" style="padding:12px 14px;margin-bottom:8px;color:inherit" href="invoices.html?open='+encodeURIComponent(i.id)+'"><div class="grow"><b class="sm">'+i.id+'</b><div class="xs soft">Due '+TS.date(i.due)+'</div></div><b class="mono sm">'+TS.money(i.amount)+'</b>'+TS.pill(i.status)+'</a>'}).join('')||'<p class="sm">No invoices yet.</p>')+
-  '<h3 class="mt24" style="margin-bottom:10px">Support tickets ('+T.length+')</h3>'+(T.map(function(t){return'<a class="row card" style="padding:12px 14px;margin-bottom:8px;color:inherit" href="tickets.html?open='+t.id+'"><div class="grow"><b class="sm">'+TS.esc(t.subject)+'</b><div class="xs soft">'+t.id+' · '+TS.ago(t.created)+'</div></div>'+TS.pill(t.status)+'</a>'}).join('')||'<p class="sm">No tickets.</p>'),
+  '<dl class="kv"><dt>Contact</dt><dd>'+TS.esc(c.contact)+'</dd><dt>Email</dt><dd><a href="mailto:'+TS.esc(c.email)+'">'+TS.esc(c.email)+'</a></dd><dt>Phone</dt><dd>'+TS.esc(c.phone||'—')+'</dd><dt>Client since</dt><dd>'+TS.date(c.since)+'</dd>'+(c.slug?'<dt>Case study</dt><dd><a href="../work/'+c.slug+'" target="_blank" rel="noopener">View on website '+TS.ic('external')+'</a></dd>':'')+'</dl>'+
+  '<h3 class="mt24" style="margin-bottom:10px">Projects ('+P.length+')</h3>'+(P.map(function(p){return'<a class="row card" style="padding:12px 14px;margin-bottom:8px;color:inherit" href="projects?open='+p.id+'"><div class="grow ent"><div><b>'+TS.esc(p.name)+'</b><small>'+p.phase+' · due '+TS.date(p.due)+'</small></div></div>'+TS.pill(p.status)+'</a>'}).join('')||'<p class="sm">No projects yet.</p>')+
+  '<h3 class="mt24" style="margin-bottom:10px">Invoices ('+I.length+')</h3>'+(I.map(function(i){return'<a class="row card" style="padding:12px 14px;margin-bottom:8px;color:inherit" href="invoices?open='+encodeURIComponent(i.id)+'"><div class="grow"><b class="sm">'+i.id+'</b><div class="xs soft">Due '+TS.date(i.due)+'</div></div><b class="mono sm">'+TS.money(i.amount)+'</b>'+TS.pill(i.status)+'</a>'}).join('')||'<p class="sm">No invoices yet.</p>')+
+  '<h3 class="mt24" style="margin-bottom:10px">Support tickets ('+T.length+')</h3>'+(T.map(function(t){return'<a class="row card" style="padding:12px 14px;margin-bottom:8px;color:inherit" href="tickets?open='+t.id+'"><div class="grow"><b class="sm">'+TS.esc(t.subject)+'</b><div class="xs soft">'+t.id+' · '+TS.ago(t.created)+'</div></div>'+TS.pill(t.status)+'</a>'}).join('')||'<p class="sm">No tickets.</p>'),
   foot:[{label:'Delete',cls:'btn-danger',icon:'trash',on:function(){TS.confirm({title:'Delete '+c.name+'?',text:'The client record is removed. Projects and invoices stay but lose their link.',ok:'Delete client'}).then(function(y){if(y){C.remove(id);TS.log('deleted client',c.name,'briefcase');draw();TS.toast('Client deleted')}})}},{label:'Edit',icon:'edit',on:function(){setTimeout(function(){edit(id)},320)}},{label:'Email contact',cls:'btn-primary',icon:'mail',on:function(){location.href='mailto:'+c.email}}]})}
  function edit(id){var c=id?C.get(id):{};TS.modal({title:id?'Edit client':'Add client',size:'lg',body:TS.form(spec,c),foot:[{label:'Cancel'},{label:id?'Save changes':'Add client',cls:'btn-primary',on:function(m){if(!TS.valid(m.el,spec))return false;var v=TS.read(m.el,spec);if(id)C.update(id,v);else{v.since=new Date().toISOString().slice(0,10);v.health=75;v.projects=[];v.revenue=0;v.slug='';C.add(v);TS.log('added client',v.name,'briefcase')}draw();TS.toast(id?'Client updated':'Client added')}}]})}
  $('#grid').addEventListener('click',function(e){var a=e.target.closest('[data-id]');if(a)openC(a.dataset.id)});$('#grid').addEventListener('keydown',function(e){if(e.key==='Enter'){var a=e.target.closest('[data-id]');if(a)openC(a.dataset.id)}});
@@ -52,5 +41,5 @@
  draw();if(TS.param('open'))openC(TS.param('open'));
 })();
 </script>
-</body>
-</html>
+@endverbatim
+@endsection

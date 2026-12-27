@@ -1,28 +1,17 @@
-<!doctype html>
-<html lang="en" class="nojs">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Team | TechSate Admin</title>
-<meta name="robots" content="noindex,nofollow">
-<meta name="theme-color" content="#071836">
-<link rel="icon" type="image/png" href="../assets/img/favicon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/admin.css">
-<script>try{var t=localStorage.getItem('ts-theme')||localStorage.getItem('tsa:theme');document.documentElement.dataset.theme=t==='dark'?'dark':'';if(localStorage.getItem('ts-lang')==='ar'){document.documentElement.lang='ar';document.documentElement.dir='rtl'}}catch(e){}</script>
-</head>
-<body data-page="team" data-title="Team">
+@extends('admin.layouts.app', ['page' => 'team', 'title' => 'Team'])
+
+@section('content')
+@verbatim
 <div id="view">
-<div class="ph"><div><div class="crumbs"><a href="index.html">Admin</a><span>/</span><span>Organisation</span></div><h1>Team</h1><p>The people building and supporting TechSate projects.</p></div><div class="acts"><button class="btn btn-primary" id="newBtn"><svg class="i"><use href="#i-plus"/></svg>Invite member</button></div></div>
+<div class="ph"><div><div class="crumbs"><a href="dashboard">Admin</a><span>/</span><span>Organisation</span></div><h1>Team</h1><p>The people building and supporting TechSate projects.</p></div><div class="acts"><button class="btn btn-primary" id="newBtn"><svg class="i"><use href="#i-plus"/></svg>Invite member</button></div></div>
 <div class="row wrap" style="margin-bottom:18px"><div class="ig grow" style="max-width:320px"><svg class="i"><use href="#i-search"/></svg><input class="in" id="q" placeholder="Search people or skills" aria-label="Search team"></div><select class="in" id="fR" style="width:auto" aria-label="Role"><option value="all">All roles</option></select></div>
 <div class="grid c3" id="grid"></div>
 </div>
+@endverbatim
+@endsection
 
-<script src="assets/js/data.js"></script>
-<script src="assets/js/sprite.js"></script>
-<script src="assets/js/admin.js"></script>
+@section('scripts')
+@verbatim
 <script>
 (function(){
  var C=TS.db.col('users'),$=TS.$,ROLES=['Super Admin','Admin','Project Manager','Developer','Designer','Support','Finance','Content Editor'];
@@ -35,5 +24,5 @@
  $('#grid').onclick=function(e){var b=e.target.closest('[data-a]');if(b)edit(b.closest('[data-id]').dataset.id)};$('#newBtn').onclick=function(){edit()};draw();if(TS.param('open'))edit(TS.param('open'));
 })();
 </script>
-</body>
-</html>
+@endverbatim
+@endsection

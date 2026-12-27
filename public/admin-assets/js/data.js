@@ -8,7 +8,7 @@ var TS=window.TS=window.TS||{};
 var DAY=864e5,NOW=Date.now();
 function d(n){return new Date(NOW+n*DAY).toISOString().slice(0,10)}           /* date n days from today */
 function t(n,h){return new Date(NOW+n*DAY-(h||0)*36e5).toISOString()}            /* timestamp */
-var VERSION='1';
+var VERSION='2';
 
 var seed={
 users:[
@@ -171,17 +171,17 @@ activity:[
  {id:'g12',user:'u1',action:'updated setting',target:'Security › Require 2FA for admins',icon:'settings',at:t(-11)}
 ],
 notifications:[
- {id:'n1',icon:'inbox',title:'New lead from the project wizard',text:'Samuel Byamukama · Western Uganda Teachers SACCO',at:t(0,1),read:false,href:'leads.html'},
- {id:'n2',icon:'alert',title:'Invoice overdue',text:'INV-2026-030 · Al-Hilal Online Academy · UGX 18.5M',at:t(0,4),read:false,href:'invoices.html'},
- {id:'n3',icon:'life',title:'Urgent ticket assigned',text:'T-1041 Parents cannot see term 3 report cards',at:t(0,6),read:false,href:'tickets.html'},
- {id:'n4',icon:'briefcase',title:'New application',text:'Andrew Mutebi applied for Laravel / PHP Engineer',at:t(-2),read:true,href:'careers.html'},
- {id:'n5',icon:'rocket',title:'Launch in 9 days',text:'SOZO Property Sales Platform is due ' + d(9),at:t(-2),read:true,href:'projects.html'}
+ {id:'n1',icon:'inbox',title:'New lead from the project wizard',text:'Samuel Byamukama · Western Uganda Teachers SACCO',at:t(0,1),read:false,href:'leads'},
+ {id:'n2',icon:'alert',title:'Invoice overdue',text:'INV-2026-030 · Al-Hilal Online Academy · UGX 18.5M',at:t(0,4),read:false,href:'invoices'},
+ {id:'n3',icon:'life',title:'Urgent ticket assigned',text:'T-1041 Parents cannot see term 3 report cards',at:t(0,6),read:false,href:'tickets'},
+ {id:'n4',icon:'briefcase',title:'New application',text:'Andrew Mutebi applied for Laravel / PHP Engineer',at:t(-2),read:true,href:'careers'},
+ {id:'n5',icon:'rocket',title:'Launch in 9 days',text:'SOZO Property Sales Platform is due ' + d(9),at:t(-2),read:true,href:'projects'}
 ],
 pages:[]
 };
 /* public site pages (for the SEO manager) — derived from the live sitemap structure */
-var P=[['index','Home','/'],['about','About','/about.html'],['services','Services','/services.html'],['solutions','Solutions','/solutions.html'],['work','Work','/work.html'],['process','Process','/process.html'],['technology','Technology','/technology.html'],['security','Security','/security.html'],['insights','Insights','/insights.html'],['careers','Careers','/careers.html'],['contact','Contact','/contact.html'],['start-project','Start a project','/start-project.html'],['faq','FAQ','/faq.html'],['privacy','Privacy','/privacy.html'],['terms','Terms','/terms.html']];
-seed.pages=P.map(function(p,i){return{id:'pg'+i,file:p[0]+'.html',title:p[1]+' | TechSate Technologies',name:p[1],url:p[2],desc:p[1]==='Home'?'TechSate Technologies designs and engineers secure, scalable software for government, education, NGOs, finance and enterprise from Kampala, Uganda.':'',indexed:true,updated:d(-(i*3+2))}});
+var P=[['index','Home','/'],['about','About','/about'],['services','Services','/services'],['solutions','Solutions','/solutions'],['work','Work','/work'],['process','Process','/process'],['technology','Technology','/technology'],['security','Security','/security'],['insights','Insights','/insights'],['careers','Careers','/careers'],['contact','Contact','/contact'],['start-project','Start a project','/start-project'],['faq','FAQ','/faq'],['privacy','Privacy','/privacy'],['terms','Terms','/terms']];
+seed.pages=P.map(function(p,i){return{id:'pg'+i,file:p[0],title:p[1]+' | TechSate Technologies',name:p[1],url:p[2],desc:p[1]==='Home'?'TechSate Technologies designs and engineers secure, scalable software for government, education, NGOs, finance and enterprise from Kampala, Uganda.':'',indexed:true,updated:d(-(i*3+2))}});
 
 /* analytics series (last 12 months) */
 TS.series={
@@ -190,7 +190,7 @@ TS.series={
  visitors:[1820,2110,2480,2390,2860,3120,3340,3690,3510,4120,4380,4710],
  enquiries:[9,12,11,15,14,19,18,23,21,27,26,31],
  traffic:[['Organic search',46],['Direct',24],['Referral',16],['LinkedIn',9],['Other',5]],
- topPages:[['/index.html',9820,'2:14'],['/work.html',4310,'3:05'],['/services/enterprise-systems.html',2870,'1:58'],['/start-project.html',2410,'4:22'],['/insights/why-laravel-for-institutional-platforms.html',1980,'3:41'],['/solutions/education.html',1760,'2:07'],['/contact.html',1520,'1:12']],
+ topPages:[['/index',9820,'2:14'],['/work',4310,'3:05'],['/services/enterprise-systems',2870,'1:58'],['/start-project',2410,'4:22'],['/insights/why-laravel-for-institutional-platforms',1980,'3:41'],['/solutions/education',1760,'2:07'],['/contact',1520,'1:12']],
  devices:[['Mobile',58],['Desktop',37],['Tablet',5]],
  countries:[['Uganda',71],['Kenya',9],['United Kingdom',6],['United States',5],['Tanzania',4],['Other',5]]
 };

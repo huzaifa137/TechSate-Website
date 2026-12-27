@@ -1,4 +1,4 @@
-@extends('layouts.site', ['nav' => 'solutions.html'])
+@extends('layouts.site', ['nav' => 'solutions'])
 
 @section('meta')
 <title>Government &amp; Public Sector Solutions | TechSate Technologies</title>
@@ -16,28 +16,28 @@
     
     
     
-    <link rel="canonical" href="https://www.techsate.com/solutions/government.html"><meta property="og:image" content="https://www.techsate.com/assets/img/og-image.png"><meta property="og:url" content="https://www.techsate.com/solutions/government.html">
-<script type="application/ld+json">{"@@context": "https://schema.org", "@@type": "BreadcrumbList", "itemListElement": [{"@@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.techsate.com/"}, {"@@type": "ListItem", "position": 2, "name": "Solutions", "item": "https://www.techsate.com/solutions.html"}, {"@@type": "ListItem", "position": 3, "name": "Government & Public Sector Solutions", "item": "https://www.techsate.com/solutions/government.html"}]}</script>
+    <link rel="canonical" href="https://www.techsate.com/solutions/government"><meta property="og:image" content="https://www.techsate.com/assets/img/og-image.png"><meta property="og:url" content="https://www.techsate.com/solutions/government">
+<script type="application/ld+json">{"@@context": "https://schema.org", "@@type": "BreadcrumbList", "itemListElement": [{"@@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.techsate.com/"}, {"@@type": "ListItem", "position": 2, "name": "Solutions", "item": "https://www.techsate.com/solutions"}, {"@@type": "ListItem", "position": 3, "name": "Government & Public Sector Solutions", "item": "https://www.techsate.com/solutions/government"}]}</script>
 @endsection
 
 @section('content')
 <main id="main"><section class="ph-hero">
             <div class="container">
                 <div>
-                    <div class="crumbs"><a href="../index.html">Home</a> / <a href="../solutions.html">Solutions</a> /
+                    <div class="crumbs"><a href="{{ url('/') }}">Home</a> / <a href="{{ url('solutions') }}">Solutions</a> /
                         <span>Government & Public Sector</span></div><span class="eyebrow">Solution</span>
                     <h1>Government & Public Sector</h1>
                     <p class="lead">Digital platforms that help public institutions serve citizens faster, with
                         transparency, accountability and security built in.</p>
                     <div class="hero-cta" style="margin:28px 0 0"><a class="btn btn-primary"
-                            href="../start-project.html">Start a project <svg class="i  fl" aria-hidden="true"><use href="#i-arrow-up-right" />
-                            </svg></a><a class="btn btn-ghost" href="../work.html">See related work</a></div>
+                            href="{{ url('start-project') }}">Start a project <svg class="i  fl" aria-hidden="true"><use href="#i-arrow-up-right" />
+                            </svg></a><a class="btn btn-ghost" href="{{ url('work') }}">See related work</a></div>
                 </div>
                 <div class="ph-art">
                     <div class="browser"><div class="bar"><i></i><i></i><i></i><span class="url"><svg class="i " aria-hidden="true">
                                     <use href="#i-lock" />
                                 </svg> sharia.umsc.portal/records</span></div>
-                        <div class="shot"><img src="../assets/img/projects/umsc-sharia-directorate-desktop.png" alt="UMSC Sharia Directorate platform interface" loading="lazy"></div>
+                        <div class="shot"><img src="{{ url('assets/img/projects/umsc-sharia-directorate-desktop.png') }}" alt="UMSC Sharia Directorate platform interface" loading="lazy"></div>
                     </div>
                 </div>
             </div>
@@ -139,7 +139,7 @@
             <div class="container splitimg">
                 <div class="vis rv" style="position:relative">
                     <div class="ph " style="height:540px"><img loading="lazy" 
-                            src="../assets/img/sectors/government-and-public-sector.png" 
+                            src="{{ url('assets/img/sectors/government-and-public-sector.png') }}" 
                             alt="Government &amp; Public Sector">
                         <div class="cap"><svg class="i " aria-hidden="true">
                                 <use href="#i-check-circle" />
@@ -169,7 +169,7 @@
                         <li><svg class="i " aria-hidden="true">
                                 <use href="#i-check-circle" />
                             </svg>Documentation and training for staff</li>
-                    </ul><a class="btn btn-primary" href="../contact.html">Talk to us <svg class="i  fl" aria-hidden="true"><use href="#i-arrow-right" />
+                    </ul><a class="btn btn-primary" href="{{ url('contact') }}">Talk to us <svg class="i  fl" aria-hidden="true"><use href="#i-arrow-right" />
                         </svg></a>
                 </div>
             </div>
@@ -182,8 +182,8 @@
                     </div>
                 </div>
                 <div class="pgrid"><a class="pc rv" data-cat="institutional"
-                        href="../work/umsc-sharia-directorate.html">
-                        <div class="pv real-project-preview"><img src="../assets/img/projects/umsc-sharia-directorate-desktop.png" alt="UMSC Sharia Directorate platform screenshot" loading="lazy"></div>
+                        href="{{ url('work/umsc-sharia-directorate') }}">
+                        <div class="pv real-project-preview"><img src="{{ url('assets/img/projects/umsc-sharia-directorate-desktop.png') }}" alt="UMSC Sharia Directorate platform screenshot" loading="lazy"></div>
                         <div class="pb">
                             <div class="meta"><span>Institutional platform</span><span></span></div>
                             <h3>UMSC Sharia Directorate</h3>
@@ -191,8 +191,8 @@
                                 Supreme Council.</p><span class="tlink">View case study <svg class="i  fl" aria-hidden="true"><use href="#i-arrow-right" />
                                 </svg></span>
                         </div>
-                    </a><a class="pc rv" data-cat="education institutional" href="../work/smasa.html">
-                        <div class="pv real-project-preview"><img src="../assets/img/projects/smasa-desktop.png" alt="SMASA platform screenshot" loading="lazy"></div>
+                    </a><a class="pc rv" data-cat="education institutional" href="{{ url('work/smasa') }}">
+                        <div class="pv real-project-preview"><img src="{{ url('assets/img/projects/smasa-desktop.png') }}" alt="SMASA platform screenshot" loading="lazy"></div>
                         <div class="pb">
                             <div class="meta"><span>School management system</span><span></span></div>
                             <h3>SMASA</h3>
@@ -210,20 +210,20 @@
                         <h2>Also explore.</h2>
                     </div>
                 </div>
-                <div class="grid g3"><a class="card rv tint1" href="../solutions/education.html"
+                <div class="grid g3"><a class="card rv tint1" href="{{ url('solutions/education') }}"
                         style="text-decoration:none">
                         <div class="ico"><svg class="i " aria-hidden="true">
                                 <use href="#i-grad" />
                             </svg></div>
                         <h3>Education & Universities</h3><span class="tlink">Explore <svg class="i  fl" aria-hidden="true"><use href="#i-arrow-right" />
                             </svg></span>
-                    </a><a class="card rv tint2" href="../solutions/finance.html" style="text-decoration:none">
+                    </a><a class="card rv tint2" href="{{ url('solutions/finance') }}" style="text-decoration:none">
                         <div class="ico"><svg class="i " aria-hidden="true">
                                 <use href="#i-wallet" />
                             </svg></div>
                         <h3>Banking & Finance</h3><span class="tlink">Explore <svg class="i  fl" aria-hidden="true"><use href="#i-arrow-right" />
                             </svg></span>
-                    </a><a class="card rv tint3" href="../solutions/ngo.html" style="text-decoration:none">
+                    </a><a class="card rv tint3" href="{{ url('solutions/ngo') }}" style="text-decoration:none">
                         <div class="ico"><svg class="i " aria-hidden="true">
                                 <use href="#i-heart" />
                             </svg></div>
@@ -240,8 +240,8 @@
                         <p>Tell us about your organisation, your users and the outcome you need. We'll respond within
                             one business day with a clear next step.</p>
                     </div>
-                    <div class="acts"><a class="btn btn-light" href="../start-project.html">Start a project <svg class="i  fl" aria-hidden="true"><use href="#i-arrow-up-right" />
-                            </svg></a><a class="btn btn-outline-l" href="../contact.html">Talk to our team</a></div>
+                    <div class="acts"><a class="btn btn-light" href="{{ url('start-project') }}">Start a project <svg class="i  fl" aria-hidden="true"><use href="#i-arrow-up-right" />
+                            </svg></a><a class="btn btn-outline-l" href="{{ url('contact') }}">Talk to our team</a></div>
                 </div>
             </div>
         </section>
