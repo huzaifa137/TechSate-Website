@@ -7,6 +7,7 @@ use App\Http\Controllers\Admin\RecordController;
 use App\Http\Controllers\EnquiryController;
 use App\Http\Controllers\Admin\FaqController;
 use App\Http\Controllers\Admin\JobController;
+use App\Http\Controllers\Admin\OfferingController;
 use App\Http\Controllers\Admin\TestimonialController;
 use App\Http\Middleware\EnsureActive;
 use App\Http\Middleware\EnsureCanOpen;
@@ -14,6 +15,7 @@ use App\Models\Article;
 use App\Models\CaseStudy;
 use App\Models\Faq;
 use App\Models\JobOpening;
+use App\Models\Offering;
 use App\Models\Testimonial;
 use App\Models\User;
 use Illuminate\Support\Facades\DB;
@@ -47,6 +49,7 @@ Route::middleware(['auth', EnsureActive::class])->group(function () {
     Route::resource('admin/articles', ArticleController::class)->only(['store', 'update', 'destroy'])->middleware(EnsureCanOpen::class.':insights');
     Route::resource('admin/jobs', JobController::class)->only(['store', 'update', 'destroy'])->middleware(EnsureCanOpen::class.':careers');
     Route::resource('admin/testimonials', TestimonialController::class)->only(['store', 'update', 'destroy'])->middleware(EnsureCanOpen::class.':testimonials');
+    Route::put('admin/offerings/{offering}', [OfferingController::class, 'update'])->name('offerings.update')->middleware(EnsureCanOpen::class.':services');
     Route::controller(RecordController::class)->prefix('admin/data')->whereIn('type', ['leads', 'messages', 'portfolio'])->group(function () {
         Route::post('{type}', 'store');
         Route::patch('{type}/{id}', 'update');
@@ -80,6 +83,10 @@ Route::get('/insights/{slug}', function (string $slug) {
     return view('pages.insight', ['article' => $article, 'more' => Article::published()->whereKeyNot($article->id)->orderByDesc('published_on')->limit(2)->get()]);
 });
 Route::get('/careers', fn () => view('pages.careers', ['jobs' => JobOpening::where('open', true)->orderBy('position')->get()]));
+foreach (['services', 'solutions'] as $kind) {
+    Route::get("/$kind", fn () => view("pages.$kind", ['offerings' => Offering::where('kind', $kind)->orderBy('position')->get()]));
+    Route::get("/$kind/{slug}", fn (string $slug) => view("pages.$kind.$slug", ['offering' => Offering::where(compact('kind', 'slug'))->firstOrFail()]));
+}
 Route::get('/faq', fn () => view('pages.faq', ['faqs' => Faq::orderBy('position')->orderBy('id')->get()]));
 Route::get('/work', fn () => view('pages.work', ['studies' => CaseStudy::where('published', true)->orderBy('position')->get()]));
 Route::get('/', function () {

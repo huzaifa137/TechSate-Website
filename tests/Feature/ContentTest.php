@@ -85,4 +85,24 @@ class ContentTest extends TestCase
         $this->post('/admin/testimonials', $quote)->assertSessionHasNoErrors();
         $this->get('/')->assertSee('Very good.');
     }
+
+    public function test_services_and_solutions_are_edited_in_admin(): void
+    {
+        foreach (\App\Models\Offering::all() as $o) {
+            $this->get("/$o->kind/$o->slug")->assertOk()->assertSee($o->name);
+        }
+
+        $o = \App\Models\Offering::where('slug', 'cloud-support')->firstOrFail();
+        $data = ['name' => 'Managed Hosting', 'summary' => 'S.', 'lead' => 'L.', 'points' => "One\nTwo", 'position' => 6];
+
+        $this->signIn('mariam');
+        $this->put('/admin/offerings/'.$o->id, $data)->assertForbidden();
+
+        $this->signIn('huzaifa');
+        $this->get('/admin/services')->assertOk();
+        $this->put('/admin/offerings/'.$o->id, $data)->assertSessionHasNoErrors();
+        $this->get('/services')->assertSee('Managed Hosting');
+        $this->get('/services/cloud-support')->assertSee('Managed Hosting');
+        $this->get('/services/nope')->assertNotFound();
+    }
 }

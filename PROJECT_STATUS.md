@@ -17,8 +17,8 @@ Rules: keep the design and URLs as they are; one `.patch` per step or two; updat
 - [x] 5. Real sign-in, sign-out, `auth` middleware on `/admin`
 - [x] 6. Roles and permissions
 - [x] 7. Contact and start-project forms saved as leads and messages (replaces `public/api`)
-- [ ] 8. Website content in the database: portfolio, FAQ, testimonials, clients, insights, services, careers
-  - Done: FAQ, Work page portfolio, home slider, client logos, testimonials, insights, careers. To do: services.
+- [x] 8. Website content in the database: portfolio, FAQ, testimonials, clients, insights, services, careers
+  - Services & solutions: names, introductions, card text and bullets are editable. Detail-page sections, page titles and menu labels stay in Blade.
 - [ ] 9. Business modules: clients, leads, projects, invoices, tickets
 - [ ] 10. Media uploads, settings, activity log, tests, deployment
 

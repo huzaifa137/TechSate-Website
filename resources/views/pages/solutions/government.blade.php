@@ -25,10 +25,9 @@
             <div class="container">
                 <div>
                     <div class="crumbs"><a href="{{ url('/') }}">Home</a> / <a href="{{ url('solutions') }}">Solutions</a> /
-                        <span>Government & Public Sector</span></div><span class="eyebrow">Solution</span>
-                    <h1>Government & Public Sector</h1>
-                    <p class="lead">Digital platforms that help public institutions serve citizens faster, with
-                        transparency, accountability and security built in.</p>
+                        <span>{{ $offering->name }}</span></div><span class="eyebrow">Solution</span>
+                    <h1>{{ $offering->name }}</h1>
+                    <p class="lead">{{ $offering->lead }}</p>
                     <div class="hero-cta" style="margin:28px 0 0"><a class="btn btn-primary"
                             href="{{ url('start-project') }}">Start a project <svg class="i  fl" aria-hidden="true"><use href="#i-arrow-up-right" />
                             </svg></a><a class="btn btn-ghost" href="{{ url('work') }}">See related work</a></div>
