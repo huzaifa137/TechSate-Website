@@ -31,6 +31,9 @@ TS.pill=function(t,c,nd){var k=c!=null?c:(PILL[t]!=null?PILL[t]:'');return'<span
 TS.sum=function(a,f){return a.reduce(function(s,x){return s+(+(f?x[f]:x)||0)},0)};
 TS.csv=function(name,rows){var c=rows.map(function(r){return r.map(function(v){v=String(v==null?'':v);return/[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v}).join(',')}).join('\n');var a=d.createElement('a');a.href=URL.createObjectURL(new Blob([c],{type:'text/csv'}));a.download=name;a.click();setTimeout(function(){URL.revokeObjectURL(a.href)},500);TS.toast('Exported '+name)};
 
+/* ---------- theme: shared with the public site ('ts-theme') ---------- */
+TS.setTheme=function(t){d.documentElement.dataset.theme=t==='dark'?'dark':'';try{localStorage.setItem('ts-theme',t);localStorage.setItem('tsa:theme',t==='dark'?'dark':'')}catch(e){}};
+
 /* ---------- auth ---------- */
 var page=B.getAttribute('data-page')||'';
 TS.session=function(){try{return JSON.parse(sessionStorage.getItem('tsa:session')||'null')}catch(e){return null}};
@@ -139,7 +142,7 @@ function shell(){var view=$('#view');if(!view)return;var me=TS.me()||{name:'Gues
   d.title=(B.getAttribute('data-title')||'Admin')+' | TechSate Admin';
   $('#menuBtn').onclick=function(){app.classList.add('open')};$('#scrim').onclick=function(){app.classList.remove('open')};
   $('#colBtn').onclick=function(){app.classList.toggle('collapsed');localStorage.setItem('tsa:col',app.classList.contains('collapsed')?'1':'0')};
-  $('#themeBtn').onclick=function(){var dk=d.documentElement.dataset.theme==='dark';d.documentElement.dataset.theme=dk?'':'dark';localStorage.setItem('tsa:theme',dk?'':'dark')};
+  $('#themeBtn').onclick=function(){TS.setTheme(d.documentElement.dataset.theme==='dark'?'light':'dark')};
   $('#outBtn').onclick=TS.logout;$('#palBtn').onclick=palette;
   $('#readAll').onclick=function(e){e.stopPropagation();var c=TS.db.col('notifications');c.all().forEach(function(n){c.update(n.id,{read:true})});$$('.notif .un').forEach(function(x){x.classList.remove('un')});var dt=$('.top .dot');if(dt)dt.remove();TS.toast('All caught up')};
 }

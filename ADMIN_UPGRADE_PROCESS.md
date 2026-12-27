@@ -1,0 +1,36 @@
+# Admin upgrade: process and handover
+
+**Next Claude session: read this, then `admin/project_status.md` (architecture and conventions).**
+
+## Goal
+Bring `/admin` to the same feel, modernity and completeness as the public site. Plain HTML/CSS/JS, no build step.
+
+## Workflow (every change)
+1. Clone the latest `main`; never assume earlier patches were applied, check `git log`.
+2. Make one focused change and test it.
+3. Update this file (tick the item, add a log line) inside the same patch.
+4. Deliver one `techsate-<topic>.patch` plus the commands below.
+
+## Apply a patch (Windows, from the repo folder, patch file placed there)
+```
+git pull
+git apply --check NAME.patch
+git apply NAME.patch
+del NAME.patch
+git add -A
+git commit -m "NAME Implemented"
+git push
+```
+In Git Bash or PowerShell, `rm NAME.patch` also works.
+
+## Plan
+- [x] 1. Shell polish (pill buttons, card radius), dashboard hero, platform screenshots, theme shared with public site
+- [ ] 2. Sign-in page matching the public hero
+- [ ] 3. Portfolio manager: screenshot cards, previews, link to case study pages
+- [ ] 4. Website content gaps: audit public pages (demos, FAQ, sectors, testimonials, client logos) against admin managers
+- [ ] 5. Arabic / RTL switch, as on the public site
+- [ ] 6. Page-by-page pass: empty and loading states, mobile, dark mode
+- [ ] 7. Real backend and sign-in (the current login accepts any email and password)
+
+## Log
+- Patch 1, `techsate-admin-v2-dashboard.patch`: item 1.

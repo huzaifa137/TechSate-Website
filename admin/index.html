@@ -11,11 +11,11 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/admin.css">
-<script>try{document.documentElement.dataset.theme=localStorage.getItem('tsa:theme')||''}catch(e){}</script>
+<script>try{var t=localStorage.getItem('ts-theme')||localStorage.getItem('tsa:theme');document.documentElement.dataset.theme=t==='dark'?'dark':''}catch(e){}</script>
 </head>
 <body data-page="dashboard" data-title="Dashboard">
 <div id="view">
-<div class="ph"><div><div class="crumbs"><a href="index.html">Admin</a><span>/</span><span>Dashboard</span></div><h1><span id="greet">Good day</span></h1><p>Here is where TechSate stands today: pipeline, delivery, cash and support.</p></div><div class="acts"><a class="btn" href="analytics.html"><svg class="i"><use href="#i-activity"/></svg>Analytics</a><a class="btn btn-primary" href="leads.html?new=1"><svg class="i"><use href="#i-plus"/></svg>New lead</a></div></div>
+<div class="ph hero"><div><div class="crumbs"><a href="index.html">Admin</a><span>/</span><span>Dashboard</span></div><h1><span id="greet">Good day</span></h1><p>Here is where TechSate stands today: pipeline, delivery, cash and support.</p></div><div class="acts"><a class="btn" href="analytics.html"><svg class="i"><use href="#i-activity"/></svg>Analytics</a><a class="btn btn-primary" href="leads.html?new=1"><svg class="i"><use href="#i-plus"/></svg>New lead</a></div></div>
 <div id="alerts" class="col mb0" style="margin-bottom:18px"></div>
 <div class="grid c4" id="kpis"></div>
 <div class="grid c-8-4 mt16">
@@ -26,6 +26,7 @@
  <div class="card"><div class="card-h"><div><h3>Projects needing attention</h3><p>At risk, delayed or due within 3 weeks</p></div><a class="btn sm" href="projects.html">All projects</a></div><div class="card-b flush mt16"><div class="tw" id="attn"></div></div></div>
  <div class="card"><div class="card-h"><div><h3>Recent activity</h3><p>What the team did lately</p></div><a class="btn sm" href="activity.html">View log</a></div><div class="card-b"><div class="tl" id="feed"></div></div></div>
 </div>
+<div class="card mt16"><div class="card-h"><div><h3>Delivered platforms</h3><p>The work shown on the public website</p></div><a class="btn sm" href="portfolio.html">Manage portfolio</a></div><div class="card-b"><div class="shots" id="shots"></div></div></div>
 <div class="grid c3 mt16">
  <div class="card"><div class="card-h"><div><h3>Latest leads</h3><p>Waiting for a first reply</p></div></div><div class="card-b col" id="newLeads"></div></div>
  <div class="card"><div class="card-h"><div><h3>Website traffic sources</h3><p>Last 30 days</p></div></div><div class="card-b"><div id="trafficDonut"></div><div class="legend mt16" id="trafficLeg" style="justify-content:center"></div></div></div>
@@ -65,6 +66,8 @@
  TS.$('#feed').innerHTML=TS.db.col('activity').all().slice(0,6).map(function(a){var u=TS.lookup.user(a.user);return'<div class="ev"><b>'+TS.esc(u.name.split(' ')[0])+' '+TS.esc(a.action)+'</b><small>'+TS.esc(a.target)+' · '+TS.ago(a.at)+'</small></div>'}).join('');
  /* new leads */
  TS.$('#newLeads').innerHTML=L.filter(function(l){return l.stage==='new'}).map(function(l){return'<a class="row" href="leads.html?open='+l.id+'" style="color:inherit">'+TS.av(l.name)+'<div class="grow ent"><div><b>'+TS.esc(l.name)+'</b><small>'+TS.esc(l.org)+'</small></div></div><div class="right"><b class="sm mono">'+TS.money(l.value)+'</b><div class="xs soft">'+TS.ago(l.created)+'</div></div></a>'}).join('')||'<div class="empty"><h4>Inbox zero</h4><p class="mb0">Every lead has had a first reply.</p></div>';
+ /* delivered platforms: screenshots shared with the public site */
+ TS.$('#shots').innerHTML=TS.db.col('portfolio').all().map(function(w){var src='../assets/img/projects/'+encodeURIComponent(w.slug)+'-desktop.';return'<a class="shot" href="portfolio.html"><span><img loading="lazy" alt="" src="'+src+'webp" onerror="this.onerror=function(){this.remove()};this.src=\''+src+'png\'"></span><b>'+TS.esc(w.title)+'</b><small>'+TS.esc(w.sector)+'</small></a>'}).join('');
  /* traffic */
  var cols=['#2458d6','#19b6ea','#5b5ff0','#12b886','#f5a524'];
  TS.chart.donut(TS.$('#trafficDonut'),{data:S.traffic.map(function(t,i){return[t[0],t[1],cols[i]]}),center:TS.num(S.visitors[11]),sub:'visits',label:'Traffic sources'});
