@@ -19,8 +19,8 @@ Rules: keep the design and URLs as they are; one `.patch` per step or two; updat
 - [x] 7. Contact and start-project forms saved as leads and messages (replaces `public/api`)
 - [x] 8. Website content in the database: portfolio, FAQ, testimonials, clients, insights, services, careers
   - Services & solutions: names, introductions, card text and bullets are editable. Detail-page sections, page titles and menu labels stay in Blade.
-- [ ] 9. Business modules: clients, leads, projects, invoices, tickets
-  - Done: leads, clients, projects. To do: invoices and tickets. Team members in projects and leads are still sample ids.
+- [x] 9. Business modules: clients, leads, projects, invoices, tickets
+  - All in the database. Team members in projects and leads are still sample ids.
 - [ ] 10. Media uploads, settings, activity log, tests, deployment
 
 ## Run locally (Windows, from the project folder)

@@ -1,0 +1,155 @@
+[
+ {
+  "id": "T-1042",
+  "subject": "Marks upload fails for S.4 Mathematics",
+  "client": "c6",
+  "project": "p6",
+  "priority": "High",
+  "status": "Open",
+  "assignee": "u7",
+  "channel": "Email",
+  "created": "2026-12-28T06:00:00.000Z",
+  "updated": "2026-12-28T08:00:00.000Z",
+  "thread": [
+   {
+    "from": "client",
+    "text": "Hello team, when we upload the S.4 Mathematics marks CSV the page shows an error after 20 seconds.",
+    "at": "2026-12-28T06:00:00.000Z"
+   },
+   {
+    "from": "staff",
+    "text": "Thanks. Could you send the file so we can reproduce it? We suspect a row with an empty candidate number.",
+    "at": "2026-12-28T07:00:00.000Z"
+   }
+  ]
+ },
+ {
+  "id": "T-1041",
+  "subject": "Parents cannot see term 3 report cards",
+  "client": "c3",
+  "project": "p3",
+  "priority": "Urgent",
+  "status": "In progress",
+  "assignee": "u4",
+  "channel": "WhatsApp",
+  "created": "2026-12-27T07:00:00.000Z",
+  "updated": "2026-12-28T07:00:00.000Z",
+  "thread": [
+   {
+    "from": "client",
+    "text": "Report cards for P.6 show as “not published” for parents although teachers published them.",
+    "at": "2026-12-27T07:00:00.000Z"
+   },
+   {
+    "from": "staff",
+    "text": "Found a visibility flag on the term record. Patch is in testing.",
+    "at": "2026-12-28T07:00:00.000Z"
+   }
+  ]
+ },
+ {
+  "id": "T-1040",
+  "subject": "Request: add MTN MoMo payment option",
+  "client": "c7",
+  "project": "p7",
+  "priority": "Medium",
+  "status": "Open",
+  "assignee": "u1",
+  "channel": "Portal",
+  "created": "2026-12-26T09:00:00.000Z",
+  "updated": "2026-12-27T09:00:00.000Z",
+  "thread": [
+   {
+    "from": "client",
+    "text": "Can customers pay with MTN MoMo directly at checkout?",
+    "at": "2026-12-26T09:00:00.000Z"
+   }
+  ]
+ },
+ {
+  "id": "T-1039",
+  "subject": "Reset password for registrar account",
+  "client": "c5",
+  "project": "p5",
+  "priority": "Low",
+  "status": "Resolved",
+  "assignee": "u7",
+  "channel": "Email",
+  "created": "2026-12-25T09:00:00.000Z",
+  "updated": "2026-12-25T09:00:00.000Z",
+  "thread": [
+   {
+    "from": "client",
+    "text": "Registrar cannot log in.",
+    "at": "2026-12-25T09:00:00.000Z"
+   },
+   {
+    "from": "staff",
+    "text": "Password reset link sent and confirmed working.",
+    "at": "2026-12-25T09:00:00.000Z"
+   }
+  ]
+ },
+ {
+  "id": "T-1038",
+  "subject": "Certificates show wrong issue date",
+  "client": "c5",
+  "project": "p5",
+  "priority": "High",
+  "status": "Waiting on client",
+  "assignee": "u4",
+  "channel": "Email",
+  "created": "2026-12-24T09:00:00.000Z",
+  "updated": "2026-12-26T09:00:00.000Z",
+  "thread": [
+   {
+    "from": "client",
+    "text": "Certificates generated this week carry last month’s date.",
+    "at": "2026-12-24T09:00:00.000Z"
+   },
+   {
+    "from": "staff",
+    "text": "Which batch were they generated from? We need the batch reference.",
+    "at": "2026-12-26T09:00:00.000Z"
+   }
+  ]
+ },
+ {
+  "id": "T-1037",
+  "subject": "SSL certificate renewal reminder",
+  "client": "c8",
+  "project": "p8",
+  "priority": "Medium",
+  "status": "Resolved",
+  "assignee": "u1",
+  "channel": "System",
+  "created": "2026-12-19T09:00:00.000Z",
+  "updated": "2026-12-20T09:00:00.000Z",
+  "thread": [
+   {
+    "from": "staff",
+    "text": "Certificate renewed and verified.",
+    "at": "2026-12-20T09:00:00.000Z"
+   }
+  ]
+ },
+ {
+  "id": "T-1036",
+  "subject": "Lecture audio buffering on mobile data",
+  "client": "c2",
+  "project": "p2",
+  "priority": "Medium",
+  "status": "Open",
+  "assignee": "u5",
+  "channel": "Email",
+  "created": "2026-12-23T09:00:00.000Z",
+  "updated": "2026-12-24T09:00:00.000Z",
+  "thread": [
+   {
+    "from": "client",
+    "text": "Listeners on 3G report long buffering.",
+    "at": "2026-12-23T09:00:00.000Z"
+   }
+  ]
+ }
+]

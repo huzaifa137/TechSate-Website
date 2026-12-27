@@ -135,4 +135,22 @@ class ContentTest extends TestCase
         $this->postJson('/admin/data/projects', ['name' => 'X'])->assertForbidden();
         $this->get('/admin/clients')->assertOk()->assertSee('SMASA School')->assertDontSee('64200000');
     }
+
+    public function test_invoices_and_tickets_are_numbered_and_guarded(): void
+    {
+        $this->signIn('huzaifa');
+        $invoice = ['id' => 'INV-2026-001', 'client' => 'c3', 'amount' => 500, 'status' => 'Draft', 'items' => [['d' => 'Work', 'q' => 1, 'p' => 500]]];
+        $id = $this->postJson('/admin/data/invoices', $invoice)->assertCreated()->json('id');
+        $this->assertStringEndsWith('-032', $id);
+        $this->patchJson("/admin/data/invoices/$id", ['status' => 'Paid', 'paid' => 500])->assertOk()->assertJsonPath('items.0.d', 'Work');
+
+        $line = ['from' => 'staff', 'text' => 'Looking.', 'at' => now()->toIso8601String()];
+        $ticket = $this->postJson('/admin/data/tickets', ['subject' => 'Help', 'thread' => [$line]])->assertCreated()->json('id');
+        $this->patchJson("/admin/data/tickets/$ticket", ['status' => 'Waiting on client'])->assertOk()->assertJsonPath('status', 'Waiting on client');
+        $this->patchJson("/admin/data/tickets/$ticket", ['status' => 'Resolved'])->assertOk()->assertJsonPath('thread.0.text', 'Looking.');
+
+        $this->signIn('mariam');
+        $this->postJson('/admin/data/invoices', $invoice)->assertForbidden();
+        $this->get('/admin/projects')->assertOk()->assertDontSee($id);
+    }
 }

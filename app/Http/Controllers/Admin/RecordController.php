@@ -5,9 +5,11 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\CaseStudy;
 use App\Models\Client;
+use App\Models\Invoice;
 use App\Models\Lead;
 use App\Models\Message;
 use App\Models\Project;
+use App\Models\Ticket;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Validation\Rule;
@@ -15,7 +17,7 @@ use Illuminate\Validation\Rule;
 /** Saves the console's changes to clients, leads, inbox messages and portfolio. */
 class RecordController extends Controller
 {
-    private const MODELS = ['clients' => Client::class, 'projects' => Project::class, 'leads' => Lead::class, 'messages' => Message::class, 'portfolio' => CaseStudy::class];
+    private const MODELS = ['clients' => Client::class, 'projects' => Project::class, 'invoices' => Invoice::class, 'tickets' => Ticket::class, 'leads' => Lead::class, 'messages' => Message::class, 'portfolio' => CaseStudy::class];
 
     public function store(Request $request, string $type)
     {
@@ -85,6 +87,29 @@ class RecordController extends Controller
                 'team' => 'sometimes|array', 'team.*' => 'string|max:26',
                 'stack' => 'sometimes|array', 'stack.*' => 'string|max:60',
                 'tasks' => 'sometimes|array|max:100', 'tasks.*' => 'array',
+            ]);
+        }
+
+        if ($type === 'invoices') {
+            return $request->validate([
+                'client' => "$need|string|max:26", 'project' => $text,
+                'issued' => 'nullable|date_format:Y-m-d', 'due' => 'nullable|date_format:Y-m-d',
+                'amount' => 'sometimes|integer|min:0', 'paid' => 'sometimes|integer|min:0',
+                'status' => 'sometimes|in:Draft,Sent,Overdue,Partial,Paid',
+                'items' => 'sometimes|array|max:100',
+                'items.*.d' => 'nullable|string|max:300', 'items.*.q' => 'required|numeric|min:0', 'items.*.p' => 'required|numeric|min:0',
+            ]);
+        }
+
+        if ($type === 'tickets') {
+            return $request->validate([
+                'subject' => "$need|string|max:200",
+                'client' => $text, 'project' => $text, 'assignee' => $text, 'channel' => $text,
+                'priority' => 'sometimes|in:Low,Medium,High,Urgent',
+                'status' => 'sometimes|in:Open,In progress,Waiting on client,Resolved,Closed',
+                'created' => 'sometimes|date', 'updated' => 'sometimes|date',
+                'thread' => 'sometimes|array|max:500',
+                'thread.*.from' => 'required|in:client,staff,note', 'thread.*.text' => 'required|string|max:8000', 'thread.*.at' => 'required|date',
             ]);
         }
 

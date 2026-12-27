@@ -1,0 +1,160 @@
+[
+ {
+  "id": "INV-2026-031",
+  "client": "c9",
+  "project": "p9",
+  "issued": "2026-12-20",
+  "due": "2027-01-03",
+  "amount": 21500000,
+  "paid": 0,
+  "status": "Sent",
+  "items": [
+   {
+    "d": "Milestone 4: instalment engine & receipts",
+    "q": 1,
+    "p": 16500000
+   },
+   {
+    "d": "Client training (2 days)",
+    "q": 2,
+    "p": 2500000
+   }
+  ]
+ },
+ {
+  "id": "INV-2026-030",
+  "client": "c4",
+  "project": "p4",
+  "issued": "2026-12-08",
+  "due": "2026-12-23",
+  "amount": 18500000,
+  "paid": 0,
+  "status": "Overdue",
+  "items": [
+   {
+    "d": "Milestone 3: course engine & progress tracking",
+    "q": 1,
+    "p": 18500000
+   }
+  ]
+ },
+ {
+  "id": "INV-2026-029",
+  "client": "c3",
+  "project": "p3",
+  "issued": "2026-12-04",
+  "due": "2026-12-18",
+  "amount": 32000000,
+  "paid": 32000000,
+  "status": "Paid",
+  "items": [
+   {
+    "d": "Milestone 5: parents portal",
+    "q": 1,
+    "p": 32000000
+   }
+  ]
+ },
+ {
+  "id": "INV-2026-028",
+  "client": "c5",
+  "project": "p5",
+  "issued": "2026-11-23",
+  "due": "2026-12-08",
+  "amount": 28000000,
+  "paid": 28000000,
+  "status": "Paid",
+  "items": [
+   {
+    "d": "Milestone 2: registration & approvals",
+    "q": 1,
+    "p": 28000000
+   }
+  ]
+ },
+ {
+  "id": "INV-2026-027",
+  "client": "c6",
+  "project": "p6",
+  "issued": "2026-11-20",
+  "due": "2026-12-05",
+  "amount": 17600000,
+  "paid": 9000000,
+  "status": "Partial",
+  "items": [
+   {
+    "d": "Milestone 1: discovery & design",
+    "q": 1,
+    "p": 17600000
+   }
+  ]
+ },
+ {
+  "id": "INV-2026-026",
+  "client": "c10",
+  "project": "p10",
+  "issued": "2026-12-16",
+  "due": "2026-12-31",
+  "amount": 9600000,
+  "paid": 0,
+  "status": "Sent",
+  "items": [
+   {
+    "d": "Deposit 40%",
+    "q": 1,
+    "p": 9600000
+   }
+  ]
+ },
+ {
+  "id": "INV-2026-025",
+  "client": "c8",
+  "project": "p8",
+  "issued": "2026-10-29",
+  "due": "2026-11-13",
+  "amount": 4200000,
+  "paid": 4200000,
+  "status": "Paid",
+  "items": [
+   {
+    "d": "Annual hosting & support",
+    "q": 1,
+    "p": 4200000
+   }
+  ]
+ },
+ {
+  "id": "INV-2026-024",
+  "client": "c7",
+  "project": "p7",
+  "issued": "2026-10-19",
+  "due": "2026-11-03",
+  "amount": 6800000,
+  "paid": 6800000,
+  "status": "Paid",
+  "items": [
+   {
+    "d": "Annual hosting & support",
+    "q": 1,
+    "p": 6800000
+   }
+  ]
+ },
+ {
+  "id": "INV-2026-023",
+  "client": "c2",
+  "project": "p2",
+  "issued": "2026-12-27",
+  "due": "2027-01-11",
+  "amount": 3600000,
+  "paid": 0,
+  "status": "Draft",
+  "items": [
+   {
+    "d": "Streaming bandwidth & support (Q4)",
+    "q": 1,
+    "p": 3600000
+   }
+  ]
+ }
+]

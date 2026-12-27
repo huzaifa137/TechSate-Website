@@ -10,7 +10,12 @@
     $projects = auth()->user()->canOpen('projects')
         ? ['projects' => \App\Models\Project::latest()->get()->map->toConsole()]
         : ($needsProjects ? ['projects' => \App\Models\Project::latest()->get()->map->toConsole(false)] : []);
-    $records = $clients + $projects + [
+    // Empty, not missing, without access: a missing list would show the browser's sample data.
+    $billing = [
+        'invoices' => auth()->user()->canOpen('invoices') ? \App\Models\Invoice::latest()->orderByDesc('id')->get()->map->toConsole() : [],
+        'tickets' => auth()->user()->canOpen('tickets') ? \App\Models\Ticket::latest()->orderByDesc('id')->get()->map->toConsole() : [],
+    ];
+    $records = $clients + $projects + $billing + [
         'leads' => auth()->user()->canOpen('leads') ? \App\Models\Lead::latest()->get()->map->toConsole() : [],
         'messages' => auth()->user()->canOpen('messages') ? \App\Models\Message::latest()->get()->map->toConsole() : [],
     ] + (auth()->user()->canOpen('portfolio') ? ['portfolio' => \App\Models\CaseStudy::orderBy('position')->get()->map->toConsole()] : []);
